@@ -149,20 +149,43 @@ It is to become capable of solving problems that traditional automation alone co
 
 Rather than trying to learn every AI framework available, start with something you already understand.
 
-Choose an existing automation process and ask yourself:
+Choose an existing automation process and identify where it struggles with exceptions, where contextual reasoning could help, what decisions must remain under human control and how you would measure improvement.
 
-- Which activities are predictable and rule-based?
-- Where does the automation struggle with exceptions?
-- Where would contextual reasoning genuinely help?
-- What data and tools would an AI system require?
-- What decisions should remain under human control?
-- How would I measure whether the new solution is actually better?
+Take the invoice processing example from earlier. You could use that single business problem to develop your engineering capabilities in stages:
 
-Then build a small working implementation.
+### Build the engineering foundations
 
-Start with Python, APIs, structured data, model interaction and tool calling. Learn how to test the system, evaluate its outputs, manage failures and restrict what it can do.
+Move beyond recorder-based automation. Use Python to write reusable functions, REST APIs to retrieve purchase orders and supplier records, and JSON and schema validation to exchange structured data between systems. Use Git to manage your code and automated tests to check your business logic.
 
-Compare the results against your original automation.
+### Learn to work with language models
+
+Experiment with model APIs, prompt design, context management and structured outputs. For example, ask a model to classify an invoice discrepancy and return a validated response containing the discrepancy type, supporting evidence and recommended action.
+
+Learn how model selection, token usage, latency and cost affect your design.
+
+### Give your AI system access to enterprise knowledge and tools
+
+Use retrieval-augmented generation (RAG) to ground recommendations in relevant documents, purchasing policies and historical cases. Learn how tool calling allows a model to request information from an API rather than invent an answer.
+
+Explore how the Model Context Protocol (MCP) can provide a standard interface for connecting AI applications to external tools and resources.
+
+### Build a governed agentic workflow
+
+Combine deterministic logic with model-based decisions. Learn to manage workflow state, conditional routing, retries, timeouts and human approval. For our invoice example, an agent could investigate a discrepancy, but payment execution would remain behind explicit authorisation and financial controls.
+
+Start with a single agent or a simple workflow before introducing multi-agent architectures.
+
+### Make it reliable enough to deploy
+
+Build an evaluation dataset with realistic synthetic cases, including missing documents, ambiguous discrepancies and malicious instructions embedded in documents. Measure accuracy, unsupported recommendations, escalation quality, cost and latency.
+
+Add logging, tracing, secrets management and automated tests. Package the application, expose it through an API and learn how to deploy and monitor it in a controlled environment.
+
+### Think like a Forward Deployed Engineer
+
+Go beyond building a working demo. Understand the user's workflow, define success criteria with stakeholders, assess integration constraints and explain the business case. Use feedback from the intended users to refine the solution.
+
+By the end of this exercise, you should be able to demonstrate an end-to-end system, explain your architectural decisions and show how it performs against the original automation.
 
 Does it improve resolution quality? Does it reduce manual intervention? Is the additional complexity justified? Can it be trusted in production?
 

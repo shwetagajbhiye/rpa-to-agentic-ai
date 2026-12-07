@@ -1,6 +1,8 @@
 # The Agentic Transition
 
-### From RPA to Agentic AI Engineering
+### From Automation to Agency
+
+RPA to Agentic AI Engineering and Forward Deployed Engineering
 
 *Strategy · Technology · People · Execution*
 
@@ -13,6 +15,8 @@ What does this mean for RPA professionals, engineers and enterprise transformati
 This repository explores those questions through practical resources, original frameworks, enterprise architectures and hands-on engineering implementations.
 
 **The objective is not to replace everything we have built. It is to expand what automation can achieve.**
+
+**Transform the workforce, not just the workflow.**
 
 ## Start here
 
@@ -62,9 +66,11 @@ Each implementation will include source code, architecture diagrams, setup instr
 
 | Repository | Focus |
 |---|---|
-| [Executive Portfolio](https://github.com/shwetagajbhiye/executive-portfolio) | AI transformation leadership |
-| [Enterprise AI Playbook](https://github.com/shwetagajbhiye/enterprise-ai-playbook) | Transformation strategy and execution |
-| [Agentic AI Governance](https://github.com/shwetagajbhiye/agentic-ai-governance) | Responsible autonomy and enterprise controls |
+| Leadership portfolio | Executive perspective and transformation leadership |
+| Enterprise transformation methodology | Strategy, business value, people, process and governance |
+| Applied transformation demonstrations | Practical engineering, responsible autonomy and enterprise controls |
+
+Companion portfolio resources are in development and will be linked here once they are publicly available.
 
 ## About this initiative
 

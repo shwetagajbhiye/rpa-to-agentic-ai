@@ -25,6 +25,7 @@ I explore those questions in this repository through practical resources, origin
 | [From RPA to Agentic AI: What Comes Next?](./from-rpa-to-agentic-ai.md) | The future of automation, hybrid architectures and what the transition means for your career |
 | [RPA, Copilot or AI Agent?](./rpa-copilot-or-agent.md) | A practical enterprise decision framework with three worked scenarios and pilot acceptance criteria |
 | [Identifying Agentic AI Opportunities](./identifying-agentic-ai-opportunities.md) | Assess existing workflows, identify opportunities and prioritise a first pilot using a practical worksheet |
+| [What Skills Do RPA Developers Need for Agentic AI?](./rpa-agentic-ai-skills.md) | Map existing RPA skills to engineering capabilities, learning projects and demonstrable readiness |
 
 ## What I am building
 

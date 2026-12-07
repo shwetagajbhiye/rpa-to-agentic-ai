@@ -23,6 +23,7 @@ I explore those questions in this repository through practical resources, origin
 | Resource | What you will learn |
 |---|---|
 | [From RPA to Agentic AI: What Comes Next?](./from-rpa-to-agentic-ai.md) | The future of automation, hybrid architectures and what the transition means for your career |
+| [RPA, Copilot or AI Agent?](./rpa-copilot-or-agent.md) | A practical enterprise decision framework with three worked scenarios and pilot acceptance criteria |
 
 ## What I am building
 

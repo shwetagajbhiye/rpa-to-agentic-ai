@@ -2,7 +2,7 @@
 
 *The future of automation and what it means for your career.*
 
-**Shweta Gajbhiye | 7 December 2026**
+**Shweta Gajbhiye**
 
 ---
 
@@ -20,7 +20,7 @@ And for RPA professionals, that creates an interesting opportunity.
 
 RPA helped enterprises solve a fundamental problem: getting work done across fragmented systems without requiring humans to perform every repetitive activity.
 
-It also helped develop something more valuable than bots — an understanding of how enterprise processes actually work.
+It also helped develop something more valuable than bots: an understanding of how enterprise processes actually work.
 
 Think about the capabilities you have developed as an automation professional:
 
@@ -137,7 +137,7 @@ Your existing experience gives you a useful foundation. The next step is to exte
 | Bot monitoring | Agent observability |
 | Business requirements | Problem discovery and solution architecture |
 
-This combination also creates a potential pathway towards Forward Deployed Engineering — roles that bring engineering capabilities closer to customer problems and real-world implementation.
+This combination also creates a potential pathway towards Forward Deployed Engineering, a field that includes roles that bring engineering capabilities closer to customer problems and real-world implementation.
 
 The responsibilities of these roles vary across organisations, but the underlying intersection of business understanding, technical execution and problem-solving is particularly interesting for experienced automation professionals.
 
@@ -196,12 +196,12 @@ The next article will explore how to assess an organisation's readiness for Agen
 
 ## Further reading
 
-- [Building Effective Agents — Anthropic](https://www.anthropic.com/research/building-effective-agents)
-- [AI Risk Management Framework — NIST](https://www.nist.gov/itl/ai-risk-management-framework)
+- [Building Effective Agents (Anthropic)](https://www.anthropic.com/research/building-effective-agents)
+- [AI Risk Management Framework (NIST)](https://www.nist.gov/itl/ai-risk-management-framework)
 
 ---
 
-*Part of The Agentic Transition — an independent, vendor-neutral exploration of the future of enterprise automation.*
+*Part of The Agentic Transition, an independent, vendor-neutral exploration of the future of enterprise automation.*
 
 *The invoice scenario is an illustrative architecture, not a claim of a tested production deployment.*
 

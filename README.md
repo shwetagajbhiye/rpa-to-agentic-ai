@@ -12,9 +12,9 @@ What happens to traditional automation in a world where software can reason, ada
 
 What does this mean for RPA professionals, engineers and enterprise transformation leaders?
 
-This repository explores those questions through practical resources, original frameworks, enterprise architectures and hands-on engineering implementations.
+I explore those questions in this repository through practical resources, original frameworks, enterprise architectures and hands-on engineering implementations.
 
-**The objective is not to replace everything we have built. It is to expand what automation can achieve.**
+**My objective is not to replace existing automation. It is to expand what automation can achieve.**
 
 **Transform the workforce, not just the workflow.**
 
@@ -24,7 +24,7 @@ This repository explores those questions through practical resources, original f
 |---|---|
 | [From RPA to Agentic AI: What Comes Next?](./from-rpa-to-agentic-ai.md) | The future of automation, hybrid architectures and what the transition means for your career |
 
-## What we are building
+## What I am building
 
 | Explore | Focus |
 |---|---|
@@ -53,7 +53,7 @@ This repository explores those questions through practical resources, original f
 
 Each implementation will include source code, architecture diagrams, setup instructions, automated tests and documented limitations.
 
-## Our principles
+## My guiding principles
 
 - Start with the business problem, not the technology.
 - Preserve deterministic automation where it works best.
@@ -62,7 +62,7 @@ Each implementation will include source code, architecture diagrams, setup instr
 - Demonstrate engineering through working implementations.
 - Remain curious, keep learning and challenge assumptions.
 
-## Explore the broader portfolio
+## Explore my broader portfolio
 
 | Repository | Focus |
 |---|---|
@@ -70,15 +70,15 @@ Each implementation will include source code, architecture diagrams, setup instr
 | Enterprise transformation methodology | Strategy, business value, people, process and governance |
 | Applied transformation demonstrations | Practical engineering, responsible autonomy and enterprise controls |
 
-Companion portfolio resources are in development and will be linked here once they are publicly available.
+I will link my companion portfolio resources here once they are publicly available.
 
 ## About this initiative
 
-The Agentic Transition is an independent, vendor-neutral initiative exploring the evolution of enterprise automation.
+I am developing The Agentic Transition as an independent, vendor-neutral initiative exploring the evolution of enterprise automation.
 
-Resources distinguish research, original perspectives, illustrative examples and tested engineering implementations.
+I distinguish research, original perspectives, illustrative examples and tested engineering implementations.
 
-Constructive feedback, alternative perspectives and technical contributions are welcome.
+I welcome constructive feedback, alternative perspectives and technical contributions.
 
 **Shweta Gajbhiye**
 

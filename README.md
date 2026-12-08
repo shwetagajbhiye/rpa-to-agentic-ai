@@ -26,6 +26,7 @@ I explore those questions in this repository through practical resources, origin
 | [RPA, Copilot or AI Agent?](./rpa-copilot-or-agent.md) | A practical enterprise decision framework with three worked scenarios and pilot acceptance criteria |
 | [Identifying Agentic AI Opportunities](./identifying-agentic-ai-opportunities.md) | Assess existing workflows, identify opportunities and prioritise a first pilot using a practical worksheet |
 | [What Skills Do RPA Developers Need for Agentic AI?](./rpa-agentic-ai-skills.md) | Map existing RPA skills to engineering capabilities, learning projects and demonstrable readiness |
+| [How to Design Your First AI Agent](./design-your-first-ai-agent.md) | Understand agent anatomy, tool contracts, execution state, architecture and engineering tests through a worked example |
 
 ## What I am building
 

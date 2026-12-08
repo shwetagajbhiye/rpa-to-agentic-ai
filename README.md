@@ -44,11 +44,18 @@ I explore those questions in this repository through practical resources, origin
 
 ## Coming next
 
-- How Ready Is Your Organisation for Agentic AI?
-- What Skills Do RPA Developers Need in the AI Era?
-- When Should You Replace an RPA Bot with an AI Agent?
-- How Much Autonomy Should You Give an AI Agent?
-- Is Your AI Agent Actually Delivering Business Value?
+*Exception Handling and Human-Agent Collaboration*
+
+Having explored how to identify, design and evaluate AI agents, I am now exploring how to engineer systems that handle uncertainty, exceptions and human intervention in enterprise environments.
+
+| Upcoming article | What you will learn |
+|---|---|
+| How to Design Exception Handling for AI Agents | Design resilient agentic systems that manage different failure conditions |
+| How an AI Agent Investigates a Duplicate Invoice | Combine deterministic checks with intelligent investigation |
+| Building an Exception Management Contract for AI Agents | Design structured, reusable exception management interfaces |
+| How to Design Human-in-the-Loop Workflows for AI Agents | Manage human intervention, workflow state and execution resumption |
+
+*My focus is on engineering systems that work beyond the happy path.*
 
 ## Hands-on engineering
 

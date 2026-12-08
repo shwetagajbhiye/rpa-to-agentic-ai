@@ -28,6 +28,7 @@ I explore those questions in this repository through practical resources, origin
 | [What Skills Do RPA Developers Need for Agentic AI?](./rpa-agentic-ai-skills.md) | Map existing RPA skills to engineering capabilities, learning projects and demonstrable readiness |
 | [How to Design Your First AI Agent](./design-your-first-ai-agent.md) | Understand agent anatomy, tool contracts, execution state, architecture and engineering tests through a worked example |
 | [How to Evaluate an AI Agent: A Service Desk Example](./evaluate-ai-agent-service-desk.md) | Build labelled evaluation cases, assess outcomes and execution traces, compare versions and make evidence-led release decisions |
+| [How to Define Requirements for an AI Agent](./define-ai-agent-requirements.md) | Translate customer discovery into functional and non-functional requirements, authority boundaries and traceable acceptance criteria from an FDE perspective |
 
 ## What I am building
 

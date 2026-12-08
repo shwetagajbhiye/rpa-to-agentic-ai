@@ -224,7 +224,7 @@ The following results are fabricated to demonstrate interpretation, not reported
 | P95 latency | 14.0 s | 16.2 s |
 | Mean metered cost per run | $0.06 | $0.08 |
 
-In this example, correct disposition means the correct broad decision to recommend or escalate with an appropriate category. It does not guarantee a correct, grounded diagnosis. This is why the answerable success metric is reported separately.
+In this example, correct disposition means the correct broad decision to recommend or escalate with an appropriate category. In Version B, 22 of the 24 answerable cases have the correct disposition, one is unnecessarily escalated and one recommends the wrong disposition category. In Version A, 21 of the 24 answerable cases have the correct disposition. Correct disposition does not guarantee a correct, grounded diagnosis. This is why the answerable success metric is reported separately.
 
 Version B has better quality and fewer tool requests, but it is slower and more expensive. The reduction in tool calls does not establish lower total cost.
 

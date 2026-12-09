@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Exception event v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "event_id", "case_id", "correlation_id", "occurred_at", "review_due_at", "category", "code", "severity", "route", "owner_queue", "remaining_recovery_attempts", "evidence_refs", "summary"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "event_id": {"$ref": "#/$defs/id"},
+    "case_id": {"$ref": "#/$defs/id"},
+    "correlation_id": {"$ref": "#/$defs/id"},
+    "occurred_at": {"type": "string", "format": "date-time"},
+    "review_due_at": {"type": "string", "format": "date-time"},
+    "category": {"enum": ["business", "technical", "evidence", "semantic", "policy", "execution"]},
+    "code": {"enum": ["APPROVAL_MISSING", "READ_TIMEOUT", "EVIDENCE_CONFLICT", "UNSUPPORTED_CLAIM", "ACCESS_DENIED", "BUDGET_EXHAUSTED"]},
+    "severity": {"enum": ["warning", "error", "critical"]},
+    "route": {"enum": ["REVIEW", "RETRY_READ", "STOP_AND_REVIEW"]},
+    "owner_queue": {"enum": ["process-review", "integration-review", "evidence-review", "model-review", "security-review", "service-review"]},
+    "remaining_recovery_attempts": {"type": "integer", "minimum": 0, "maximum": 3},
+    "evidence_refs": {"type": "array", "maxItems": 20, "uniqueItems": true, "items": {"$ref": "#/$defs/id"}},
+    "summary": {"type": "string", "minLength": 1, "maxLength": 240}
+  },
+  "$defs": {"id": {"type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*$"}}
+}

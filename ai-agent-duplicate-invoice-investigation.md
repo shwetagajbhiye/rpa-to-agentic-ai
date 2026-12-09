@@ -203,7 +203,7 @@ for row in results:
 print("8 checks passed")
 ```
 
-The expected output is four candidates. H-101 and H-104 have reference similarity 1.0; H-102 and H-103 have 0.857. These values are string similarity, not confidence scores. The same score for H-102 and H-103 shows why reference similarity cannot distinguish a suspected duplicate from a recurring charge.
+The equivalent candidate generator and eight checks were executed locally during article preparation with Python 3.13.5, using only the synthetic fixtures above. All eight checks passed. The observed output contained four candidates: H-101, H-102, H-103 and H-104. No model or external tool was invoked. H-101 and H-104 have reference similarity 1.0; H-102 and H-103 have 0.857. These values are string similarity, not confidence scores. The same score for H-102 and H-103 shows why reference similarity cannot distinguish a suspected duplicate from a recurring charge.
 
 The eighth check verifies the toy function's supplier mismatch guard. It does not establish enterprise access-control assurance.
 
@@ -366,6 +366,6 @@ The real value of AI here is not a more convincing duplicate score. It is a more
 
 *Part of The Agentic Transition, an independent, vendor-neutral exploration of the future of enterprise automation.*
 
-*All invoice records, evidence, investigation traces and recommendations are synthetic. The candidate generator is a teaching example; the adaptive investigation, integrations and financial controls are proposed designs, not tested implementations.*
+*All invoice records, evidence, investigation traces and recommendations are synthetic. The equivalent teaching candidate generator passed eight local synthetic checks; the adaptive investigation, integrations and financial controls are proposed designs, not tested implementations.*
 
 [Back to the repository](./README.md)

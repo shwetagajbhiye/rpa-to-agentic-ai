@@ -30,6 +30,7 @@ I explore those questions in this repository through practical resources, origin
 | [How to Evaluate an AI Agent: A Service Desk Example](./evaluate-ai-agent-service-desk.md) | Build labelled evaluation cases, assess outcomes and execution traces, compare versions and make evidence-led release decisions |
 | [How to Define Requirements for an AI Agent](./define-ai-agent-requirements.md) | Translate customer discovery into functional and non-functional requirements, authority boundaries and traceable acceptance criteria from an FDE perspective |
 | [When You Should NOT Use Agentic AI](./when-not-to-use-agentic-ai.md) | Implement predictable validation, test business invariants and design hybrid workflows with a deterministic control boundary |
+| [How to Design Exception Handling for AI Agents](./design-exception-handling-ai-agents.md) | Classify business, technical and semantic failures, design bounded recovery and preserve operational accountability |
 
 ## What I am building
 
@@ -50,7 +51,6 @@ Having explored how to identify, design and evaluate AI agents, I am now explori
 
 | Upcoming article | What you will learn |
 |---|---|
-| How to Design Exception Handling for AI Agents | Design resilient agentic systems that manage different failure conditions |
 | How an AI Agent Investigates a Duplicate Invoice | Combine deterministic checks with intelligent investigation |
 | Building an Exception Management Contract for AI Agents | Design structured, reusable exception management interfaces |
 | How to Design Human-in-the-Loop Workflows for AI Agents | Manage human intervention, workflow state and execution resumption |

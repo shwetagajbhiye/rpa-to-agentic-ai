@@ -33,6 +33,7 @@ I explore those questions in this repository through practical resources, origin
 | [How to Design Exception Handling for AI Agents](./design-exception-handling-ai-agents.md) | Classify business, technical and semantic failures, design bounded recovery and preserve operational accountability |
 | [How an AI Agent Investigates a Duplicate Invoice](./ai-agent-duplicate-invoice-investigation.md) | Implement exact and fuzzy candidate retrieval, enrich evidence and distinguish suspected duplicates from recurring obligations |
 | [Building an Exception Management Contract for AI Agents](./building-exception-management-contract.md) | Define versioned JSON Schema interfaces, typed Python events and executable structural and semantic validation tests |
+| [How to Design Human-in-the-Loop Workflows for AI Agents](./design-human-in-the-loop-workflows.md) | Implement persistent review state, versioned human decisions and idempotent read-only recheck reservations |
 
 ## What I am building
 
@@ -47,15 +48,7 @@ I explore those questions in this repository through practical resources, origin
 
 ## Coming next
 
-*Exception Handling and Human-Agent Collaboration*
-
-Having explored how to identify, design and evaluate AI agents, I am now exploring how to engineer systems that handle uncertainty, exceptions and human intervention in enterprise environments.
-
-| Upcoming article | What you will learn |
-|---|---|
-| How to Design Human-in-the-Loop Workflows for AI Agents | Manage human intervention, workflow state and execution resumption |
-
-*My focus is on engineering systems that work beyond the happy path.*
+I will share the next set of topics after reviewing the completed exception handling and human-agent collaboration series.
 
 ## Hands-on engineering
 

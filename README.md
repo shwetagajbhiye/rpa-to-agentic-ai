@@ -32,6 +32,7 @@ I explore those questions in this repository through practical resources, origin
 | [When You Should NOT Use Agentic AI](./when-not-to-use-agentic-ai.md) | Implement predictable validation, test business invariants and design hybrid workflows with a deterministic control boundary |
 | [How to Design Exception Handling for AI Agents](./design-exception-handling-ai-agents.md) | Classify business, technical and semantic failures, design bounded recovery and preserve operational accountability |
 | [How an AI Agent Investigates a Duplicate Invoice](./ai-agent-duplicate-invoice-investigation.md) | Implement exact and fuzzy candidate retrieval, enrich evidence and distinguish suspected duplicates from recurring obligations |
+| [Building an Exception Management Contract for AI Agents](./building-exception-management-contract.md) | Define versioned JSON Schema interfaces, typed Python events and executable structural and semantic validation tests |
 
 ## What I am building
 
@@ -52,7 +53,6 @@ Having explored how to identify, design and evaluate AI agents, I am now explori
 
 | Upcoming article | What you will learn |
 |---|---|
-| Building an Exception Management Contract for AI Agents | Design structured, reusable exception management interfaces |
 | How to Design Human-in-the-Loop Workflows for AI Agents | Manage human intervention, workflow state and execution resumption |
 
 *My focus is on engineering systems that work beyond the happy path.*

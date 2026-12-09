@@ -48,7 +48,18 @@ I explore those questions in this repository through practical resources, origin
 
 ## Coming next
 
-I will share the next set of topics after reviewing the completed exception handling and human-agent collaboration series.
+*Forward Deployed Engineering and Enterprise AI Delivery*
+
+Building an AI agent is only part of the challenge. I am now exploring what it takes to translate engineering capabilities into solutions that work within real enterprise environments.
+
+| Upcoming article | What you will learn |
+|---|---|
+| What Does a Forward Deployed Engineer Actually Do? | Understand the role, responsibilities and engineering capabilities |
+| How a Forward Deployed Engineer Takes an AI Prototype to an Enterprise Pilot | Navigate customer-facing implementation and delivery challenges |
+| How to Validate Enterprise Integrations Before Building an AI Agent | Establish reliable interfaces, data contracts and integration readiness |
+| Your First FDE Project: A Seven-Day Challenge for RPA Developers | Develop demonstrable engineering capabilities through a practical project |
+
+*My focus is on bridging the gap between building AI technology and delivering enterprise outcomes.*
 
 ## Hands-on engineering
 

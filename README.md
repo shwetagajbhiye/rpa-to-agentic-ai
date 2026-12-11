@@ -36,6 +36,7 @@ I explore those questions in this repository through practical resources, origin
 | [How to Design Human-in-the-Loop Workflows for AI Agents](./design-human-in-the-loop-workflows.md) | Implement persistent review state, versioned human decisions and idempotent read-only recheck reservations |
 | [What Does a Forward Deployed Engineer Actually Do?](./what-does-a-forward-deployed-engineer-do.md) | Understand customer-facing engineering, deployment responsibilities, product feedback and evidence for an RPA-to-FDE transition |
 | [How a Forward Deployed Engineer Takes an AI Prototype to an Enterprise Pilot](./fde-prototype-to-enterprise-pilot.md) | Resolve enterprise delivery blockers, stage deployment, assess release evidence and prepare operational handover |
+| [How to Validate Enterprise Integrations Before Building an AI Agent](./validate-enterprise-integrations.md) | Build read-only API adapters, validate source contracts and scope, handle missing and stale evidence and execute mock HTTP integration tests |
 
 ## What I am building
 
@@ -56,7 +57,6 @@ Building an AI agent is only part of the challenge. I am now exploring what it t
 
 | Upcoming article | What you will learn |
 |---|---|
-| How to Validate Enterprise Integrations Before Building an AI Agent | Establish reliable interfaces, data contracts and integration readiness |
 | Your First FDE Project: A Seven-Day Challenge for RPA Developers | Develop demonstrable engineering capabilities through a practical project |
 
 *My focus is on bridging the gap between building AI technology and delivering enterprise outcomes.*

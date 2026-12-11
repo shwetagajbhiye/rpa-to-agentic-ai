@@ -100,17 +100,18 @@ The proposed pilot covers delayed-order investigations for a nominated planner g
 The existing order-management system remains authoritative. No automatic communication or write connector is included.
 
 ```mermaid
-flowchart LR
-    A[Authenticated planner] --> B[Case scope and application policy]
-    B --> C[Read-only order adapter]
-    B --> D[Read-only shipment adapter]
-    C --> E[Canonical evidence and freshness checks]
+%%{init: {"themeVariables": {"fontSize": "16px"}}}%%
+flowchart TD
+    A["Authenticated planner"] --> B["Case scope and policy"]
+    B --> C["Read-only order<br/>adapter"]
+    B --> D["Read-only shipment<br/>adapter"]
+    C --> E["Canonical evidence<br/>and freshness checks"]
     D --> E
-    E --> F[Fixed summary or bounded AI investigation]
-    F --> G[Evidence and output validation]
-    G --> H[Planner review]
-    H --> I[Existing manual resolution process]
-    G --> J[Exception and diagnostic records]
+    E --> F["Fixed summary or<br/>bounded AI investigation"]
+    F --> G["Evidence and output<br/>validation"]
+    G --> H["Planner review"]
+    H --> I["Existing manual<br/>resolution process"]
+    G --> J["Exception and<br/>diagnostic records"]
     B --> J
 ```
 

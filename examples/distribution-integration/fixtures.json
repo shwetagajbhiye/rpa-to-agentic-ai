@@ -1,0 +1,7 @@
+{
+  "O-401": {"order": {"orderNumber":"O-401","regionCode":"NORTH","dispatchState":"DISPATCHED","promiseUtc":"2026-06-02T18:00:00Z"}, "shipment": {"linkedOrder":"O-401","region":"NORTH","movement":"IN_TRANSIT","etaUtc":"2026-06-02T14:00:00Z","eventUtc":"2026-06-01T09:45:00Z"}},
+  "O-402": {"order": {"orderNumber":"O-402","regionCode":"NORTH","dispatchState":"DISPATCHED","promiseUtc":"2026-06-01T18:00:00Z"}, "shipment": {"linkedOrder":"O-402","region":"NORTH","movement":null,"eventUtc":"2026-06-01T09:50:00Z"}},
+  "O-403": {"order": {"orderNumber":"O-403","regionCode":"NORTH","dispatchState":"DISPATCHED","promiseUtc":"2026-06-01T18:00:00Z"}, "shipment": {"linkedOrder":"O-403","region":"NORTH","movement":"IN_TRANSIT","etaUtc":"2026-06-01T16:00:00Z","eventUtc":"2026-06-01T06:00:00Z"}},
+  "O-404": {"order": {"orderNumber":"O-404","regionCode":"NORTH","dispatchState":"DISPATCHED","promiseUtc":"2026-06-01T18:00:00Z"}, "shipment": {"linkedOrder":"O-404","region":"NORTH","movement":"WEATHER_DELAY","etaUtc":"2026-06-02T10:00:00Z","eventUtc":"2026-06-01T09:40:00Z"}},
+  "O-405": {"order": {"orderNumber":"O-405","regionCode":"SOUTH","dispatchState":"DISPATCHED","promiseUtc":"2026-06-02T18:00:00Z"}, "shipment": {"linkedOrder":"O-405","region":"SOUTH","movement":"IN_TRANSIT","etaUtc":"2026-06-02T14:00:00Z","eventUtc":"2026-06-01T09:45:00Z"}}
+}

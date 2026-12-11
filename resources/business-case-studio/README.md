@@ -1,6 +1,6 @@
 # AI Business Case Studio | product and methodology review
 
-Status: v0.1 review prototype. Not a released enterprise financial product. The Agentic Transition, Shweta Gajbhiye.
+Status: v0.2 review prototype. Not a released enterprise financial product. The Agentic Transition, Shweta Gajbhiye.
 
 ## Try the standalone tool
 
@@ -8,9 +8,75 @@ Status: v0.1 review prototype. Not a released enterprise financial product. The 
 
 [Engine source](../../docs/business-case-calculator/engine.js) | [Verification script](../../docs/business-case-calculator/verify.cjs).
 
-The case opens with a conspicuously labelled fictional sample. Change the baseline, then edit each alternative by its tab. Use one currency; changing the currency label does not convert values. Complete the detailed consumption inputs, save the case as JSON and export monthly data or a draft forecast. Print or save the result to PDF through the browser.
+The case opens with a conspicuously labelled fictional sample. Change the baseline, then edit each alternative by its tab. Use USD for every monetary input. Schema version 2 rejects legacy case files and currencies other than USD; independently establish USD values rather than relabelling old amounts. Complete the detailed consumption inputs, save the case as JSON and export monthly data or a draft forecast. Print or save the result to PDF through the browser.
 
 The page makes no network calls, uses no automatic storage or analytics, and requires no registration. Hosting would still involve ordinary page retrieval from GitHub Pages. Local files may contain sensitive inputs: use only information authorized for your device and environment.
+
+## Starting assumptions — USD, not market benchmarks
+
+The sample is a newly constructed USD planning case, not an exchange-rate conversion of the previous example. Every value below is fictional. None is a claim about prevailing salaries, provider rates, implementation quotes, achievable quality or comparative performance. Replace inputs with the evidence listed before using a result for a decision.
+
+| Common assumption | Starting value | Required real-world basis |
+|---|---:|---|
+| Eligible investigations per month | 1,000 | Deduplicated eligible population from process data |
+| Horizon / annual growth | 12 months / 0% | Planning horizon and demand forecast |
+| Annual discount rate | 10% | Finance-approved discount rate |
+| Baseline active minutes per case | 12 | Time study including rework and fallback |
+| Loaded labour value per hour | $30 | Finance-approved fully loaded resource cost |
+| Productive hours per FTE/month | 160 | Actual productive availability |
+| Baseline final correctness | 89.5% | Adjudicated representative final outcomes |
+| Residual loss per incorrect outcome | $20 | Validated incremental impact; exclude counted labour |
+| Baseline variable/fixed tech | $0 / $0 | Enter current avoidable or retained technology expense |
+| Capacity converted to paid savings | 0% | Approved and evidenced displacement plan |
+| Avoided paid labour rate | $40/hour | Actual avoidable rate, only used with nonzero conversion |
+| Added paid labour rate / separate incremental contribution | $0 / $0 | Evidence of incremental expense or net cash benefit |
+
+| Candidate input | RPA | Copilot | Hybrid | Agentic |
+|---|---:|---:|---:|---:|
+| Mature adoption | 60% | 80% | 80% | 85% |
+| Ramp months | 3 | 3 | 3 | 3 |
+| Fixed expense/month | $300 | $350 | $600 | $900 |
+| Setup, month zero | $3,000 | $2,500 | $6,000 | $10,000 |
+| Billable calls per assisted case | 0 | 1 | 2 | 5 |
+| Uncached input tokens per call | 2,500 | 2,500 | 2,500 | 6,000 |
+| Cached tokens per call | 0 | 0 | 0 | 0 |
+| Output tokens per call | 500 | 500 | 500 | 1,000 |
+| Tool charge per assisted case | $0.04 | $0.03 | $0.05 | $0.15 |
+
+Illustrative token rates are $2 per million uncached input, $0.50 per million cached input and $8 per million output. They are not sourced provider quotes. Token counts have no cost effect when calls are zero. Other variable technology costs are zero for all options. Gate statuses start Open and evidence maturity starts Illustrative.
+
+Each path cell below is **share of assisted cases / active minutes / final correctness / residual loss per incorrect outcome (USD)**. These are hypotheses that require independent evaluation, not inherent properties of an architecture.
+
+| Candidate | Straight-through | Human review/correction | Fallback/unresolved |
+|---|---|---|---|
+| RPA | 55% / 0 / 96% / $20 | 25% / 5 / 95% / $20 | 20% / 14 / 89.5% / $20 |
+| Copilot | 0% / 0 / 100% / $20 | 85% / 8 / 95% / $20 | 15% / 14 / 89.5% / $20 |
+| Hybrid | 20% / 0 / 95% / $20 | 65% / 7 / 96% / $20 | 15% / 16 / 89.5% / $20 |
+| Agentic | 40% / 0 / 93% / $30 | 45% / 8 / 95% / $30 | 15% / 18 / 89.5% / $20 |
+
+Zero-minute paths assume no active planner effort for the defined case; they do not confer authority for external actions. Establish whether such paths are actually permissible. The zero-share copilot path's other values have no effect. Validate adoption with usage data, path shares with representative execution traces, minutes with observed effort, quality with reviewed final dispositions, losses with impact evidence, and technology and setup costs with quotes and actual metering. The current sample does not establish any of these.
+
+## Worked independent reconciliation
+
+Baseline monthly economic cost = 1,000 × (12/60 × $30 + 10.5% × $20) = $8,100. Twelve months = $97,200.
+
+Hybrid mature month:
+- 800 assisted, 200 non-assisted; assisted minutes = 20% × 0 + 65% × 7 + 15% × 16 = 6.95.
+- Total hours = (800 × 6.95 + 200 × 12)/60 = 132.6667; valued labour = $3,980. Released capacity = 67.3333 hours.
+- Expected correct = 800 × (20% × 95% + 65% × 96% + 15% × 89.5%) + 200 × 89.5% = 937.6. Expected residual loss = (1,000 − 937.6) × $20 = $1,248.
+- Model charge = 800 × 2 × (2,500 × $2 + 500 × $8)/1,000,000 = $14.40. Tools = 800 × $0.05 = $40.
+- Monthly economic cost = $3,980 + $1,248 + $14.40 + $40 + $600 = $5,882.40. Monthly incremental cash flow = −$654.40, with no cash conversion, incremental contribution or baseline tech savings.
+- Adoption in months 1 and 2 is 26.6667% and 53.3333%; months 3–12 are 80%. Total assisted-case equivalents = 8,800 (not 9,600). Horizon cost = $49,780 labour + $15,828 expected loss + $158.40 model + $440 tools + $7,200 fixed + $6,000 setup = $79,406.40. Net cash = −$13,798.40. Economic advantage = $17,793.60, not a cash saving.
+
+| 12-month result (USD) | Existing baseline | RPA | Copilot | Hybrid | Agentic |
+|---|---:|---:|---:|---:|---:|
+| Economic cost | $97,200 | $71,295 | $82,375.20 | $79,406.40 | $91,165.50 |
+| Net incremental cash | Reference | −$6,864 | −$7,043.20 | −$13,798.40 | −$23,137.50 |
+| Cash NPV (10% annual) | Reference | −$6,670.01 | −$6,814.99 | −$13,406.65 | −$22,472.78 |
+
+All four forecasts have zero gross incremental cash benefit in the sample. Their cash ROI is −100% and no cash payback occurs within the horizon. This is not a conclusion that AI cannot deliver cash value; the sample deliberately has no evidenced cash-conversion or commercial-benefit assumption. RPA's lowest modeled economic cost does not establish fitness or superior real-world performance.
+
+The annual economic and net cash totals were cross-checked with separate exact rational arithmetic in Python, independently of the JavaScript engine. That checks numerical reconciliation, not empirical inputs or independent professional financial assurance.
 
 ## Product principles
 
@@ -20,9 +86,9 @@ The page makes no network calls, uses no automatic storage or analytics, and req
 - Each assumption requires a source, owner and evidence maturity for a real business case. The current interface captures a scenario-level maturity declaration, not field-level provenance.
 - Mandatory control status is self-reported, not an actual release approval. Keep critical outcome and authorization checks outside monetary trade-offs.
 
-## Calculation contract v1
+## Calculation contract v2
 
-All monetary inputs use a single user-selected currency. Values are forecasts, not observed results. Financial amounts use JavaScript double precision; the UI rounds for display, exports preserve calculated precision. Mature economic parity is an approximate integer threshold, not cash payback. Validate actual finance cases independently.
+All monetary inputs and outputs use USD. Values are forecasts, not observed results. Financial amounts use JavaScript double precision; the UI rounds for display, exports preserve calculated precision. Mature economic parity is an approximate integer threshold, not cash payback. Validate actual finance cases independently.
 
 ### Population and processing paths
 
@@ -71,17 +137,17 @@ Sensitivity varies six inputs independently, using ±20% relative changes except
 
 ## Decision exhibits
 
-The comparison includes all five architectures, cost composition, cash NPV, ROI, payback, expected correct outcomes and declared gate status. The selected alternative shows a cumulative cash curve starting at setup, a component-level economic bridge, and an NPV sensitivity range with precise values. Each chart answers a decision question and retains the underlying figures. Charts use 16px labels and horizontal scrolling on narrow screens instead of compressing them.
+Before the results, a live assumptions snapshot records every input for all four candidates and the baseline, including when printed. The comparison includes all five architectures, cost composition, cash NPV, ROI, payback, expected correct outcomes and declared gate status. The selected alternative shows a cumulative cash curve starting at setup, a component-level economic bridge, and an NPV sensitivity range with precise values. Each chart answers a decision question and retains the underlying figures. Charts use 16px labels and horizontal scrolling on narrow screens instead of compressing them.
 
 ## Forecast interoperability
 
-Case export uses schema version 1 with the complete editable inputs. Import validates the supported fields, bounds, adoption rates and path shares before replacing the current case. The draft forecast export uses schema agentic-transition-draft-forecast-v1, status DRAFT_NOT_APPROVED, the selected alternative, complete assumptions, monthly population and capacity/cash/quality projections and month-zero setup. It is NOT an approved business case or a verified benefits ledger. The future Workbench will explicitly accept and version an approved baseline; it does not yet consume this export.
+Case export uses schema version 2 with the complete editable inputs. Import validates the supported fields, bounds, adoption rates and path shares before replacing the current case. The draft forecast export uses schema agentic-transition-draft-forecast-v2, status DRAFT_NOT_APPROVED, the selected alternative, complete assumptions, monthly population and capacity/cash/quality projections and month-zero setup. It is NOT an approved business case or a verified benefits ledger. The future Workbench will explicitly accept and version an approved baseline; it does not yet consume this export.
 
 CSV export provides numeric monthly forecast records, including month zero. CSV is not an Excel formula workbook. Browser print is not a controlled executive approval record.
 
 ## Verification and release checklist
 
-Executed on the committed calculation source in a V8 JavaScript environment: 23 deterministic regression checks passed. The HTML was checked for engine embedding and JavaScript syntax; a simulated DOM exercise verified comparison rendering, chart generation, zero-adoption quality, invalid input blocking, reset, architecture tabs and self-test wiring. This is not real browser execution or independent financial assurance.
+Executed on the committed calculation source in a V8 JavaScript environment: 27 deterministic regression checks passed. The HTML was checked for engine embedding and JavaScript syntax; a simulated DOM exercise verified comparison rendering, chart generation, zero-adoption quality, invalid input blocking, reset, architecture tabs and self-test wiring. This is not real browser execution or independent financial assurance.
 
 Reproduce locally with Node.js 20+:
 

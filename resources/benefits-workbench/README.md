@@ -1,5 +1,7 @@
 # Benefits Realisation Workbench | v0.1 review
 
+> **Optional advanced reference.** The [developer calculator](../../docs/business-case-calculator/index.html) now includes pilot tracking and an executive report. This more detailed journal prototype remains available for technical reference; no separate benefits Excel workbook is planned.
+
 The Agentic Transition, Shweta Gajbhiye.
 
 This is a standalone, browser-based companion to the [AI Business Case Studio](../business-case-studio/README.md). It uses USD throughout. It is a review prototype, not an audited enterprise financial or approval system.
@@ -73,4 +75,4 @@ Both the exact Studio and Workbench engine sources are embedded in the standalon
 
 Current scope is three built-in measures (capacity, final correctness and cash) derived from a complete Studio forecast. User-defined service and commercial benefit definitions, independent blank-project creation, calendar-period alignment, multiple action records per period, multi-user authorization, secure persistence and genuine portfolio-level deduplication are future work. The journal is editable JSON, not signed, append-only storage. Local entry order and references do not constitute an audit trail acceptable to an enterprise auditor.
 
-Next increments: formula-driven USD Excel companion, independent verification of measurement contracts, real desktop/mobile browser and accessibility tests, actual download and print testing, custom benefits and controlled forecast handoff, editorial revisions of #18–20, licensing and GitHub Pages publishing. No article, licence or public hosting setting is changed by this prototype.
+Future work is limited to justified needs after user feedback. Real browser, accessibility, financial methodology review and release checks remain pending. The separate benefits Excel workbook has been cancelled. No article, licence or public hosting setting is changed by this prototype.

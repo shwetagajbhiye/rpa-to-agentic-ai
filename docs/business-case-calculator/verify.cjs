@@ -4,7 +4,7 @@ const path = require('node:path');
 const assert = require('node:assert/strict');
 const root = __dirname;
 const engine = fs.readFileSync(path.join(root, 'engine.js'), 'utf8');
-const htmlPath = path.join(root, 'index.html');
+const htmlPath = path.join(root, 'advanced.html');
 let html = fs.readFileSync(htmlPath, 'utf8');
 if (process.argv.includes('--sync')) {
   html = html.replace(/<script>[\s\S]*?<\/script>/, () => '<script>\n' + engine + '\n</script>');

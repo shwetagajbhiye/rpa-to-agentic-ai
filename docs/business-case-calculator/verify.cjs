@@ -13,8 +13,8 @@ if (process.argv.includes('--sync')) {
 const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]);
 assert.equal(scripts.length, 2);
 assert.ok(scripts[0].includes(engine), 'Inline engine must match engine.js; run with --sync');
-const api = new Function(engine + '\nreturn {sample,calculate,runTests};')();
-const tests = api.runTests();
+const api = new Function(engine + '\nreturn {sample,calculate,extendedTests};')();
+const tests = api.extendedTests();
 for (const t of tests) console.log((t.pass ? 'PASS ' : 'FAIL ') + t.name + (t.error ? ': ' + t.error : ''));
 assert.ok(tests.every(t => t.pass));
 const elements = {};
@@ -33,7 +33,7 @@ const document = {
   createElement() { return { click() {} }; }
 };
 const ui = new Function('document', 'window', 'confirm',
-  scripts.join('\n') + '\nreturn {state:()=>state,computed:()=>computed,selected:()=>selected};'
+  scripts.join('\n') + '\nreturn {state:()=>state,computed:()=>computed,selected:()=>selected,scenario:()=>scenario,workspace:()=>workspace};'
 )(document, { print() {} }, () => true);
 assert.equal(ui.computed().length, 4);
 assert.ok(el('comparison-child').innerHTML.includes('Traditional RPA'));
@@ -42,12 +42,27 @@ assert.ok(el('sensitivity').innerHTML.includes('<svg'));
 assert.ok(el('assumptionSnapshot').innerHTML.includes('USD'));
 assert.ok(el('assumptionSnapshot').innerHTML.includes('Fallback/unresolved'));
 assert.ok(!el('common').innerHTML.includes('data-key="currency"'));
-assert.equal(ui.state().version, 2);
+assert.equal(ui.state().version, 3);
+assert.ok(el("detailSnapshot").innerHTML.includes("Setup / security"));
+assert.ok(el("scenarioComparison").innerHTML.includes("Pessimistic"));
+assert.ok(el("evidenceSnapshot").innerHTML.includes("unassessed"));
+el("scenarioTabs").click({target:{dataset:{scenario:"pessimistic"}}});
+assert.equal(ui.state().volume,800);
+assert.equal(ui.workspace().base.volume,1000);
+el("scenarioTabs").click({target:{dataset:{scenario:"base"}}});
+ui.state().provenance.labour={owner:"Finance",source:"Example",status:"Estimated"};
+document.input({target:{dataset:{key:"labour"},type:"number",value:"31"}});
+assert.equal(ui.state().provenance.labour,undefined);
+el("reset").onclick();
+el("blank").onclick();
+assert.equal(ui.computed(),null);
+el("reset").onclick();
+assert.equal(ui.computed()[2].tco,79406.4);
 document.input({ target: { dataset: { key: 'options.2.adoption' }, type: 'number', value: '0' } });
 assert.equal(ui.computed()[2].correctRate, 89.5);
 document.input({ target: { dataset: { key: 'options.2.paths.0.share' }, type: 'number', value: '1' } });
 assert.equal(ui.computed(), null);
-assert.equal(el('export').disabled, true);
+assert.equal(el('forecast').disabled, true);
 el('reset').onclick();
 assert.equal(ui.state().options[2].adoption, 80);
 el('tabs').click({ target: { dataset: { tab: '0' } } });

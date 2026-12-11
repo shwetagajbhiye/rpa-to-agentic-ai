@@ -37,7 +37,7 @@ function quickCalc(q){
 
 function quickPilotBlank(){return {months:3,eligible:null,assisted:null,minutes:null,comparatorMinutes:null,correct:null,comparatorCorrect:null,setup:null,benefits:null,expenses:null,finance:"Pending",financeRef:"",observationRef:"",comparatorRef:"",gate:"Open",action:""};}
 
-function quickPilotSample(){return {...quickPilotBlank(),months:3,eligible:3000,assisted:1600,minutes:29200,comparatorMinutes:11.6,correct:2770,comparatorCorrect:90.26666666666667,setup:6200,benefits:800,expenses:2100,finance:"Pending",observationRef:"SIM-OBS-M1-M3",comparatorRef:"SIM-CMP-M1-M3",gate:"Open",action:"Investigate the capacity shortfall, reconcile finance evidence and close the mandatory controls."};}
+function quickPilotSample(){return {...quickPilotBlank(),months:3,eligible:3000,assisted:1600,minutes:29200,comparatorMinutes:11.6,correct:2766,comparatorCorrect:90.1,setup:6200,benefits:800,expenses:2100,finance:"Pending",observationRef:"SIM-OBS-M1-M3",comparatorRef:"SIM-CMP-M1-M3",gate:"Open",action:"Investigate the capacity shortfall, reconcile finance evidence and close the mandatory controls."};}
 
 function quickPilot(q,p){
  const r=quickCalc(q);
@@ -72,7 +72,7 @@ function quickTests(){
  test("Partial quality inputs and unsupported loss rejected",()=>{let q=quickSample();q.assistedCorrect=null;reject(()=>quickCalc(q));q.baselineCorrect=null;reject(()=>quickCalc(q));});
  test("Cash disadvantage when assisted effort rises",()=>{let q=quickSample();q.assistedMinutes=24;q.extraRate=40;let r=quickCalc(q);qAssert(r.released<0&&r.cash< -13798.4,"Expected added paid effort")});
  test("Zero volume still includes fixed and setup",()=>{let q=quickSample();q.volume=0;let r=quickCalc(q);near(r.cash,-13200);eq(r.costPerCorrect,null);});
- test("Pilot sample separates observed and attributed capacity",()=>{let x=quickPilot(quickSample(),quickPilotSample());near(x.planCapacity,134.6666666667);near(x.observed,113.3333333333);near(x.attributed,93.3333333333);near(x.cash,-7500);eq(x.acceptedCash,null);});
+ test("Pilot sample separates observed and attributed capacity",()=>{let x=quickPilot(quickSample(),quickPilotSample());near(x.planCapacity,134.6666666667);near(x.observed,113.3333333333);near(x.attributed,93.3333333333);near(x.cash,-7500);near(x.observedQuality,2.7);near(x.attributedQuality,2.1);eq(x.acceptedCash,null);});
  test("Missing observation and comparator reference withholds attribution",()=>{let p=quickPilotSample();p.comparatorRef="";eq(quickPilot(quickSample(),p).attributed,null);});
  test("Finance acceptance requires evidence and all cash inputs",()=>{let p=quickPilotSample();p.finance="Accepted";reject(()=>quickPilot(quickSample(),p));p.financeRef="SIM-FIN";near(quickPilot(quickSample(),p).acceptedCash,-7500);p.setup=null;reject(()=>quickPilot(quickSample(),p));});
  test("Pilot invalid counts and zero-volume quality",()=>{let p=quickPilotSample();p.correct=3001;reject(()=>quickPilot(quickSample(),p));p.eligible=p.assisted=p.correct=p.minutes=0;eq(quickPilot(quickSample(),p).observedQuality,null);});

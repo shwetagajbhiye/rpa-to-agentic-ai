@@ -40,6 +40,7 @@ I explore those questions in this repository through practical resources, origin
 | [Your First FDE Project: A Seven-Day Challenge for RPA Developers](./seven-day-fde-project-challenge.md) | Build a small customer-facing engineering demonstration through daily deliverables, evaluation, operational documentation and an evidence-based self-assessment |
 | [How to Measure the Business Value of Agentic AI Beyond FTE Savings](./measure-agentic-ai-business-value.md) | Distinguish released capacity from financial savings and measure quality, service, risk and commercial outcomes through a worked value assessment |
 | [The Economics of an AI Agent: From Token Costs to Break-even](./ai-agent-economics.md) | Calculate model, labour, tool and risk-adjusted economic costs, compare architectures and run a tested break-even calculator |
+| [How to Build an AI Benefits Realisation Framework](./ai-benefits-realisation-framework.md) | Establish benefit ownership, baseline contracts, attribution and verification with reusable registers and a three-period worked example |
 
 ## What I am building
 
@@ -60,7 +61,6 @@ Building intelligent systems is only part of enterprise transformation. I am now
 
 | Upcoming article | What you will learn |
 |---|---|
-| How to Build an AI Benefits Realisation Framework | Establish baselines, benefit ownership and measurable outcomes |
 | When a Successful AI Pilot Should NOT Be Scaled | Make investment decisions using economics, evidence and risk |
 
 *My focus is on connecting engineering decisions to sustainable enterprise value.*

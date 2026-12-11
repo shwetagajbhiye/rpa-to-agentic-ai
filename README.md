@@ -34,6 +34,7 @@ I explore those questions in this repository through practical resources, origin
 | [How an AI Agent Investigates a Duplicate Invoice](./ai-agent-duplicate-invoice-investigation.md) | Implement exact and fuzzy candidate retrieval, enrich evidence and distinguish suspected duplicates from recurring obligations |
 | [Building an Exception Management Contract for AI Agents](./building-exception-management-contract.md) | Define versioned JSON Schema interfaces, typed Python events and executable structural and semantic validation tests |
 | [How to Design Human-in-the-Loop Workflows for AI Agents](./design-human-in-the-loop-workflows.md) | Implement persistent review state, versioned human decisions and idempotent read-only recheck reservations |
+| [What Does a Forward Deployed Engineer Actually Do?](./what-does-a-forward-deployed-engineer-do.md) | Understand customer-facing engineering, deployment responsibilities, product feedback and evidence for an RPA-to-FDE transition |
 
 ## What I am building
 
@@ -54,7 +55,6 @@ Building an AI agent is only part of the challenge. I am now exploring what it t
 
 | Upcoming article | What you will learn |
 |---|---|
-| What Does a Forward Deployed Engineer Actually Do? | Understand the role, responsibilities and engineering capabilities |
 | How a Forward Deployed Engineer Takes an AI Prototype to an Enterprise Pilot | Navigate customer-facing implementation and delivery challenges |
 | How to Validate Enterprise Integrations Before Building an AI Agent | Establish reliable interfaces, data contracts and integration readiness |
 | Your First FDE Project: A Seven-Day Challenge for RPA Developers | Develop demonstrable engineering capabilities through a practical project |

@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>AI Business Case Studio | The Agentic Transition</title>
+<style>
+:root{color-scheme:light;--ink:#182321;--muted:#52615d;--green:#17634c;--line:#dce5e0;--paper:#fff;--bg:#f4f7f5;--blue:#315e9b;--warn:#925217}
+*{box-sizing:border-box}body{font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);margin:0}
+header,main,footer{max-width:1200px;margin:auto;padding:24px}header{padding-top:36px;padding-bottom:12px}
+.eyebrow{font-size:16px;color:var(--green);font-weight:650;letter-spacing:.02em}h1{font-size:clamp(28px,5vw,44px);line-height:1.12;letter-spacing:-.04em;margin:8px 0 12px}h2{font-size:24px;letter-spacing:-.02em;line-height:1.2;margin:0 0 12px}h3{font-size:19px;margin:20px 0 10px}p{margin:8px 0 16px}.muted,small{color:var(--muted);font-size:16px}button,select,input{font:inherit}button{padding:10px 15px;border:1px solid var(--line);border-radius:8px;background:white;color:var(--ink);font-weight:600;cursor:pointer}button.primary{background:var(--green);color:white;border-color:var(--green)}button:disabled{opacity:.45;cursor:not-allowed}button:hover:not(:disabled){filter:brightness(.96)}:focus-visible{outline:3px solid #91c7af;outline-offset:3px}.actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:16px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}.field{display:flex;flex-direction:column;gap:5px;min-width:0}.field label{font-weight:550}.field input,.field select{width:100%;min-width:0;padding:8px 10px;border:1px solid #bfcfc6;border-radius:7px;background:#fff;color:var(--ink)}.field small{line-height:1.35}.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:16px}th,td{text-align:left;vertical-align:top;padding:12px 10px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}thead th{background:#f4f7f5}td.num,th.num{text-align:right;white-space:nowrap}.pathgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}.path{border:1px solid var(--line);border-radius:10px;padding:12px}.path h3{margin-top:0}.path .field{margin-bottom:10px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.tabs button.active{border-color:var(--green);color:var(--green);background:#eaf4ed}.metric{padding:15px;border:1px solid var(--line);border-radius:10px}.metric strong{display:block;font-size:clamp(21px,3vw,29px);letter-spacing:-.03em;overflow-wrap:anywhere}.metric span{color:var(--muted)}.notice{border-left:4px solid #a8773b;padding:12px 15px;background:#faf7ef}.error{color:#9c2626;background:#fff1ef;padding:12px;border:1px solid #f0c8c4;border-radius:8px}.negative{color:#a63030}.positive{color:var(--green)}.hidden{display:none!important}details{margin-top:15px;border-top:1px solid var(--line);padding-top:10px}summary{font-size:17px;font-weight:650;cursor:pointer;margin-bottom:12px}.chart{margin:14px 0;overflow:auto}.chart svg{display:block;min-width:760px;width:100%;height:auto}.barrow{margin:10px 0}.bartrack{display:flex;background:#eef3ef;height:20px;border-radius:5px;overflow:hidden}.legend{display:flex;flex-wrap:wrap;gap:12px}.swatch{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:5px}.hint{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}footer{color:var(--muted)}@media(max-width:640px){header,main,footer{padding:16px}.panel{padding:16px}}@media print{body{background:white}header,main,footer{padding:0}.actions,.editor,.tabs,#status,#selftest{display:none!important}.panel{break-inside:avoid;border:1px solid #aaa}.chart svg{min-width:0}table{font-size:12px}.tablewrap{overflow:visible}button{display:none}}
+</style>
+</head>
+<body>
+<header>
+<div class="eyebrow">THE AGENTIC TRANSITION · SHWETA GAJBHIYE</div>
+<h1>AI Business Case Studio · Advanced reference</h1><p>This detailed modelling prototype is optional. <a href="index.html">Return to the developer calculator</a>.</p>
+<p>Compare five operating models on economic cost, quality, workforce capacity and incremental cash flow. Start with the sample or enter your own evidence-based assumptions.</p>
+<p class="notice"><strong>Review prototype · v0.3.</strong> All amounts are USD. Starting values are newly constructed fictional USD assumptions, not converted prices or benchmarks. This is a planning model, not an approval engine or accounting system. Your inputs stay in this page; save a local file before closing it. No automatic storage or network calls. Workspace export requires three complete cases; complete the base case and use Rebuild downside/upside to initialise the others.</p>
+<div class="actions"><button id="blank">Start blank case</button><button id="reset">Reset synthetic example</button><button id="import">Import workspace / case JSON</button><input id="file" class="hidden" type="file" accept=".json,application/json"><button id="export" class="primary">Export completed workspace JSON</button><button id="forecast">Export draft benefit forecast</button><button id="csv">Export monthly CSV</button><button id="print">Print / save PDF</button></div>
+<p id="status" role="status" class="muted"></p>
+</header>
+<main>
+<section class="panel"><h2>Read first: assumptions and calculation basis</h2><p><strong>Purpose:</strong> compare alternative delivery designs, not predict actual ROI. The fictional defaults below are not observed productivity, provider prices, or market benchmarks. No architecture has an inherent success rate.</p><p><strong>Economic cost</strong> = valued human effort + technology costs + expected residual loss + setup. <strong>Incremental cash</strong> = evidenced or forecast paid labour displacement + net technology savings + separate incremental contribution − additional paid expense − setup. Capacity released is not cash. With zero conversion, no commercial gain and additional technology expenditure, negative cash returns are expected.</p><p><strong>Population:</strong> non-adoption retains the baseline; assisted cases split into mutually exclusive straight-through, review/correction and fallback paths. Each path has its own effort, final correctness and loss assumptions. Monthly volume grows at the entered annual rate; adoption ramps linearly. Setup is paid at month zero. NPV discounts month-end flows. ROI uses incremental outflows, not total economic cost. Parity is a mature-volume approximation, not cash payback.</p><p><strong>Evidence and limits:</strong> all sample values are invented. Replace them with process observations, actual invoices/quotes and owner-approved cash displacement. No taxes, seasonality, stepwise staffing, provider billing tiers or financing. Control gates remain separate from financial returns. Independent finance review and real-browser verification are pending.</p></section>
+<section class="panel editor"><h2>Scenario workspace</h2><p class="muted">Edit each scenario independently. Initial downside/upside cases vary volume, adoption, review effort, token prices and fixed/setup costs by 20% (adoption capped at 100%). They are illustrative stress cases, not probabilities or automatically ordered financial outcomes.</p><div class="tabs" id="scenarioTabs"></div><div class="actions"><button id="regenerate">Rebuild downside/upside from base</button></div><p id="scenarioStatus" class="muted"></p></section>
+<section class="panel editor"><h2>1. Define the process and baseline</h2><p class="muted">All monetary fields are USD. Use the same business outcome and eligible population for every option. Enter independently verified USD equivalents where necessary; no currency conversion is performed.</p><div id="common" class="grid"></div><h3>Current operating model</h3><div id="baseline" class="grid"></div></section>
+<section class="panel editor"><h2>2. Configure alternative architectures</h2><p class="muted">All four alternatives are editable. Non-assisted cases retain baseline behaviour and variable expense. Model usage averages include billed attempts, retries and failures. Choose an option to edit; all four remain in the comparison.</p><div id="tabs" class="tabs"></div><div id="option"></div></section>
+<section class="panel editor"><h2>Assumption evidence and ownership</h2><p class="muted">Select a numeric assumption from the current case and record its owner, source and maturity. Missing records are explicitly unassessed. Editing a value clears its prior evidence declaration. A declaration is not independent validation.</p><div id="evidenceEditor"></div></section><div id="error" role="alert" class="error hidden"></div>
+<div id="results">
+<section class="panel"><h2>Assumptions used in these results (USD)</h2><p class="muted">Live snapshot of all calculation inputs, including inactive architecture tabs and detailed pricing. This table is included when printing. Detailed cost items and model lines are listed below. Sample inputs are illustrative; self-reported evidence status does not establish accuracy.</p><div id="assumptionSnapshot" class="tablewrap"></div><h3>Detailed cost and model inputs</h3><div id="detailSnapshot" class="tablewrap"></div><h3>Evidence register</h3><div id="evidenceSnapshot" class="tablewrap"></div></section>
+<section class="panel"><h2>3. Compare the decision options</h2><p id="context" class="muted"></p><p class="notice">Economic advantage includes valued labour and expected loss. Cash NPV includes only explicitly modelled incremental cash flows. Evidence and control statuses are user declarations, not independent verification. No option is recommended automatically.</p><div class="tablewrap"><table id="comparison"><thead><tr><th>Operating model</th><th class="num">Horizon cost</th><th class="num">Economic advantage</th><th class="num">Cash NPV</th><th class="num">Cash ROI</th><th class="num">Payback</th><th class="num">Correct outcomes</th><th>Release evidence</th></tr></thead><tbody></tbody></table></div><h3>Scenario comparison — selected architecture</h3><p class="muted">Compare the same architecture slot across complete cases. Each row has its own demand and assumptions; keep the architecture labels consistent when editing. Incomplete cases have no calculated result.</p><div id="scenarioComparison" class="tablewrap"></div><h3>What drives total economic cost?</h3><div id="costbars"></div><div id="legend" class="legend"></div></section>
+<section class="panel"><h2 id="detailtitle">4. Selected option</h2><div id="metrics" class="grid"></div><h3>Cumulative incremental cash flow</h3><p class="muted">Includes the month-zero setup payment. The horizontal zero line is cash recovery, not economic break-even. No payback beyond the chosen horizon is assumed.</p><div id="cashchart" class="chart"></div><h3>Economic cost bridge over the horizon</h3><div id="bridge" class="tablewrap"></div><h3>Sensitivity: what changes cash NPV?</h3><p class="muted">Each driver changes independently by 20% in either direction (cash conversion changes by 20 percentage points; adoption and conversion are capped). These are scenarios, not statistical intervals. Quality and loss inputs stay fixed within each processing path.</p><div id="sensitivity" class="tablewrap"></div></section>
+<section class="panel"><h2>5. Monthly forecast</h2><p class="muted">Selected option. A positive cash forecast is not a verified benefit. Capacity includes negative values when workload increases.</p><div class="tablewrap"><table id="monthly"><thead><tr><th>Month</th><th>Cases</th><th>Adoption</th><th>Hours released</th><th>Hours monetised</th><th>Cash flow</th><th>Cumulative cash</th></tr></thead><tbody></tbody></table></div></section>
+</div>
+<section class="panel"><h2>Model boundaries and validation</h2><p>Monthly volume grows smoothly from the initial value; adoption ramps linearly to its mature rate. Path mix, unit costs and outcome probabilities remain constant. Two editable effective model price lines are supported per architecture; provider billing tiers and arbitrary routing are not modelled. Fixed costs are entered explicitly; stepwise staffing, seasonality, taxes and debt financing are not yet modelled. Use USD throughout and avoid counting the same benefit as both cash conversion and commercial contribution.</p><button id="selftest">Run calculation checks</button><div id="testresults" role="status"></div><p class="hint">See the repository methodology for formula definitions, release gates and pending validation. No real provider rates or customer outcomes are embedded.</p></section>
+</main>
+<footer>The Agentic Transition · From Automation to Agency · Independent, vendor-neutral learning resource</footer>
+<script>
+function sample(){
+  const path=(share,minutes,correct,loss)=>({share,minutes,correct,loss});
+  // Fictional USD planning inputs, not currency conversions or market benchmarks.
+  const common={adoption:80,ramp:3,calls:2,input:2500,cached:0,output:500,inputPrice:2,cachedPrice:0.5,outputPrice:8,tools:0.05,otherVariable:0,fixed:600,setup:6000,cashPercent:0,cashRate:40,extraLabourRate:0,margin:0,gate:"Open",evidence:"Illustrative"};
+  return {version:2,project:"Order investigation (synthetic USD example)",currency:"USD",volume:1000,growth:0,horizon:12,discount:10,labour:30,fteHours:160,baseline:{minutes:12,correct:89.5,loss:20,variable:0,fixed:0},options:[
+    {...common,name:"Traditional RPA",adoption:60,calls:0,tools:0.04,fixed:300,setup:3000,paths:[path(55,0,96,20),path(25,5,95,20),path(20,14,89.5,20)]},
+    {...common,name:"AI copilot",adoption:80,calls:1,tools:0.03,fixed:350,setup:2500,paths:[path(0,0,100,20),path(85,8,95,20),path(15,14,89.5,20)]},
+    {...common,name:"Hybrid RPA + AI",paths:[path(20,0,95,20),path(65,7,96,20),path(15,16,89.5,20)]},
+    {...common,name:"Agentic AI",adoption:85,calls:5,input:6000,output:1000,tools:0.15,fixed:900,setup:10000,paths:[path(40,0,93,30),path(45,8,95,30),path(15,18,89.5,20)]}
+  ]};
+}
+
+function validate(s){
+  function n(v,min,max,key,integer=false){if(typeof v!=="number"||!Number.isFinite(v)||v<min||v>max||(integer&&!Number.isInteger(v)))throw Error("Invalid "+key);}
+  function label(v,key){if(typeof v!=="string"||!v.trim()||v.length>100)throw Error("Invalid "+key);}
+  function money(v,key){n(v,0,1e12,key);}
+  function rate(v,key){n(v,0,100,key);}
+  if(!s||s.version!==2)throw Error("Unsupported case schema");
+  label(s.project,"project");if(s.currency!=="USD")throw Error("Only USD cases (schema version 2) are supported; do not relabel old currency values.");
+  n(s.volume,0,1e9,"monthly volume",true);n(s.growth,-90,200,"annual growth");n(s.horizon,1,60,"horizon",true);n(s.discount,0,100,"discount rate");money(s.labour,"labour rate");n(s.fteHours,1,744,"productive FTE hours");
+  const b=s.baseline;n(b.minutes,0,10080,"baseline minutes");rate(b.correct,"baseline correctness");["loss","variable","fixed"].forEach(k=>money(b[k],"baseline "+k));
+  if(!Array.isArray(s.options)||s.options.length!==4)throw Error("Four candidate architectures required");
+  const names=new Set();for(const o of s.options){label(o.name,"architecture");if(names.has(o.name))throw Error("Duplicate architecture name");names.add(o.name);rate(o.adoption,"adoption");n(o.ramp,0,60,"ramp months",true);["calls","input","cached","output"].forEach(k=>n(o[k],0,1e9,k));["inputPrice","cachedPrice","outputPrice","tools","otherVariable","fixed","setup","cashRate","extraLabourRate","margin"].forEach(k=>money(o[k],k));rate(o.cashPercent,"cash conversion");if(!["Open","Pass","Fail"].includes(o.gate)||!["Illustrative","Estimated","Measured"].includes(o.evidence))throw Error("Invalid evidence or gate status");if(!Array.isArray(o.paths)||o.paths.length!==3)throw Error("Three processing paths required");let sum=0;for(const p of o.paths){rate(p.share,"path share");sum+=p.share;n(p.minutes,0,10080,"path minutes");rate(p.correct,"path correctness");money(p.loss,"residual loss per incorrect outcome");}if(Math.abs(sum-100)>1e-7)throw Error(o.name+": path shares must sum to 100%");}
+  return s;
+}
+
+function unit(s,o,adoption){
+  const b=s.baseline,a=adoption/100;
+  const minutes=o.paths.reduce((v,p)=>v+p.share/100*p.minutes,0);
+  const correct=o.paths.reduce((v,p)=>v+p.share/100*p.correct/100,0);
+  const loss=o.paths.reduce((v,p)=>v+p.share/100*(1-p.correct/100)*p.loss,0);
+  const tokens=o.calls*(o.input*o.inputPrice+o.cached*o.cachedPrice+o.output*o.outputPrice)/1e6;
+  return {minutes:(1-a)*b.minutes+a*minutes,correct:(1-a)*b.correct/100+a*correct,loss:(1-a)*(1-b.correct/100)*b.loss+a*loss,tokens:a*tokens,tools:a*o.tools,other:(1-a)*b.variable+a*o.otherVariable};
+}
+
+function project(s,o){
+  const b=s.baseline,baselineUnit=b.minutes*s.labour/60+b.variable+(1-b.correct/100)*b.loss;
+  const result={name:o.name,gate:o.gate,evidence:o.evidence,setup:o.setup,rows:[],baselineTco:0,tco:o.setup,cashBenefits:0,cashExpenses:o.setup,npv:-o.setup,cash:-o.setup,eligible:0,correct:0,released:0,displaced:0,parts:{labour:0,model:0,tools:0,other:0,fixed:0,loss:0,setup:o.setup}};
+  let lastNegative=o.setup>0?0:-1;
+  for(let m=1;m<=s.horizon;m++){
+    const volume=Math.round(s.volume*Math.pow(1+s.growth/100,(m-1)/12));
+    const adoption=o.adoption*(o.ramp?Math.min(1,m/o.ramp):1);
+    const u=unit(s,o,adoption);
+    const baseline=volume*baselineUnit+b.fixed,labour=volume*u.minutes*s.labour/60,model=volume*u.tokens,tools=volume*u.tools,other=volume*u.other,loss=volume*u.loss,tech=model+tools+other+o.fixed,baselineTech=volume*b.variable+b.fixed;
+    const total=labour+tech+loss,hrs=volume*(b.minutes-u.minutes)/60,displaced=Math.max(0,hrs)*o.cashPercent/100;
+    const deltaTech=tech-baselineTech,margin=volume*adoption/100*o.margin,extraLabour=Math.max(0,-hrs)*o.extraLabourRate;
+    const benefits=displaced*o.cashRate+Math.max(0,-deltaTech)+margin,expenses=Math.max(0,deltaTech)+extraLabour;
+    const cash=benefits-expenses;result.cash+=cash;result.npv+=cash/Math.pow(1+s.discount/100,m/12);
+    if(result.cash < -1e-7)lastNegative=m;
+    result.baselineTco+=baseline;result.tco+=total;result.cashBenefits+=benefits;result.cashExpenses+=expenses;result.eligible+=volume;result.correct+=volume*u.correct;result.released+=hrs;result.displaced+=displaced;
+    for(const [k,v] of Object.entries({labour,model,tools,other,fixed:o.fixed,loss}))result.parts[k]+=v;
+    result.rows.push({month:m,volume,adoption,baseline,total,labour,model,tools,other,fixed:o.fixed,loss,correct:volume*u.correct,hours:hrs,displaced,benefits,expenses,cash,cumulative:result.cash});
+  }
+  const u=unit(s,o,o.adoption),candidateUnit=u.minutes*s.labour/60+u.tokens+u.tools+u.other+u.loss,delta=baselineUnit-candidateUnit,fixed=o.fixed-b.fixed+o.setup/s.horizon;
+  result.economicAdvantage=result.baselineTco-result.tco;
+  result.roi=result.cashExpenses>0?result.cash/result.cashExpenses*100:null;
+  result.payback=lastNegative===s.horizon?null:lastNegative+1;
+  result.costPerCorrect=result.correct>0?result.tco/result.correct:null;
+  result.correctRate=result.eligible>0?result.correct/result.eligible*100:null;
+  result.parity=delta>1e-9?Math.max(0,Math.ceil(fixed/delta-1e-9)):Math.abs(delta)<=1e-9&&fixed<=0?0:null;
+  return result;
+}
+
+function calculate(s){validate(s);return s.options.map(o=>project(s,o));}
+
+function sensitivity(s,index){
+  const base=calculate(s)[index];
+  const drivers=[
+    ["Starting volume",x=>x.volume=Math.round(x.volume*0.8),x=>x.volume=Math.round(x.volume*1.2)],
+    ["Mature adoption",x=>x.options[index].adoption*=0.8,x=>x.options[index].adoption=Math.min(100,x.options[index].adoption*1.2)],
+    ["Review effort",x=>x.options[index].paths[1].minutes*=0.8,x=>x.options[index].paths[1].minutes*=1.2],
+    ["Token rates",x=>["inputPrice","cachedPrice","outputPrice"].forEach(k=>x.options[index][k]*=0.8),x=>["inputPrice","cachedPrice","outputPrice"].forEach(k=>x.options[index][k]*=1.2)],
+    ["Fixed operating cost",x=>x.options[index].fixed*=0.8,x=>x.options[index].fixed*=1.2],
+    ["Cash conversion",x=>x.options[index].cashPercent=Math.max(0,x.options[index].cashPercent-20),x=>x.options[index].cashPercent=Math.min(100,x.options[index].cashPercent+20)]
+  ];
+  return drivers.map(([name,lo,hi])=>{let a=JSON.parse(JSON.stringify(s)),b=JSON.parse(JSON.stringify(s));lo(a);hi(b);try{return {name,low:calculate(a)[index].npv,high:calculate(b)[index].npv,base:base.npv};}catch{return {name,low:null,high:null,base:base.npv};}}).sort((a,b)=>Math.abs((b.high??b.base)-(b.low??b.base))-Math.abs((a.high??a.base)-(a.low??a.base)));
+}
+
+function runTests(){
+  const results=[];const near=(a,b)=>{if(Math.abs(a-b)>1e-6*Math.max(1,Math.abs(b)))throw Error(a+" != "+b);};const eq=(a,b)=>{if(a!==b)throw Error(a+" != "+b);};
+  function test(name,fn){try{fn();results.push({name,pass:true});}catch(e){results.push({name,pass:false,error:e.message});}}
+  function one(change){const s=sample();s.horizon=1;s.options[0].ramp=0;change(s,s.options[0]);return [s,calculate(s)[0]];}
+  test("Zero adoption preserves baseline effort and quality",()=>{const [s,r]=one((s,o)=>o.adoption=0);near(r.released,0);near(r.correctRate,s.baseline.correct);near(r.rows[0].loss,s.volume*(1-s.baseline.correct/100)*s.baseline.loss);near(r.rows[0].model,0);});
+  test("Full adoption weights path quality and effort",()=>{const [s,r]=one((s,o)=>{o.adoption=100;o.paths=[{share:50,minutes:0,correct:90,loss:100},{share:30,minutes:10,correct:80,loss:200},{share:20,minutes:20,correct:100,loss:0}];});near(r.correctRate,89);near(r.rows[0].labour,3500);near(r.rows[0].loss,17000);});
+  test("Nonadoption retains baseline variable costs",()=>{const [s,r]=one((s,o)=>{s.baseline.variable=2;o.adoption=50;o.otherVariable=6;});near(r.rows[0].other,4000);});
+  test("Cached, uncached and output token pricing",()=>{const [s,r]=one((s,o)=>{o.adoption=100;o.calls=2;o.input=1000;o.cached=2000;o.output=500;o.inputPrice=200;o.cachedPrice=50;o.outputPrice=800;});near(r.rows[0].model,1400);});
+  test("Shares must add to 100",()=>{let s=sample();s.options[0].paths[0].share=0;let bad=false;try{calculate(s);}catch{bad=true;}eq(bad,true);});
+  test("Invalid negative, nonfinite and missing values rejected",()=>{for(const v of [-1,Infinity,NaN,undefined]){let s=sample();s.volume=v;let bad=false;try{calculate(s);}catch{bad=true;}eq(bad,true);}});
+  test("Zero volume still incurs fixed and setup",()=>{const [s,r]=one((s,o)=>s.volume=0);near(r.tco,s.options[0].fixed+s.options[0].setup);eq(r.costPerCorrect,null);eq(r.correctRate,null);});
+  test("Released capacity does not create cash automatically",()=>{const [s,r]=one((s,o)=>{o.cashPercent=0;o.margin=0;});eq(r.cashBenefits,0);if(r.released<=0)throw Error("Expected released capacity");});
+  test("Cash displacement limited to configured fraction",()=>{const [s,r]=one((s,o)=>o.cashPercent=25);near(r.displaced,r.released*.25);near(r.cashBenefits,r.displaced*s.options[0].cashRate);});
+  test("Slower process adds cash cost only at entered rate",()=>{const [s,r]=one((s,o)=>{o.adoption=100;o.paths.forEach(p=>p.minutes=24);o.extraLabourRate=500;});near(r.released,-200);near(r.cashExpenses,s.options[0].setup+s.options[0].fixed+1000*s.options[0].tools+100000);});
+  test("Cash reconciliation and NPV at zero discount",()=>{let s=sample();s.discount=0;let r=calculate(s)[2];near(r.cash,r.cashBenefits-r.cashExpenses);near(r.npv,r.cash);});
+  test("NPV discounts month-end flow",()=>{const [s,r]=one((s,o)=>{s.discount=12;});near(r.npv,-r.setup+r.rows[0].cash/Math.pow(1.12,1/12));});
+  test("Ramp affects coverage and model spend",()=>{let s=sample();s.horizon=3;let r=calculate(s)[2];near(r.rows[0].adoption,80/3);near(r.rows[2].adoption,80);near(r.rows[0].model*3,r.rows[2].model);});
+  test("Growth changes later volume",()=>{let s=sample();s.growth=100;s.horizon=13;let r=calculate(s)[0];eq(r.rows[12].volume,2000);});
+  test("Setup excluded from recurring cash, included once in TCO",()=>{let s=sample();let r=calculate(s)[2];near(r.tco,r.setup+r.rows.reduce((v,m)=>v+m.total,0));near(r.cash,-r.setup+r.rows.reduce((v,m)=>v+m.cash,0));});
+  test("Payback after last negative month",()=>{const [s,r]=one((s,o)=>{o.setup=100;o.fixed=0;o.tools=0;o.adoption=100;o.margin=1;});eq(r.payback,1);});
+  test("No payback with negative end balance",()=>{let r=calculate(sample())[2];eq(r.payback,null);});
+  test("Zero incremental expense produces undefined ROI",()=>{const [s,r]=one((s,o)=>{o.setup=0;o.fixed=0;o.tools=0;o.adoption=0;});eq(r.roi,null);eq(r.payback,0);});
+  test("Break-even exact simple boundary",()=>{const [s,r]=one((s,o)=>{s.baseline={minutes:12,correct:100,loss:0,variable:0,fixed:0};o.adoption=100;o.paths=[{share:100,minutes:6,correct:100,loss:0},{share:0,minutes:0,correct:100,loss:0},{share:0,minutes:0,correct:100,loss:0}];o.setup=0;o.fixed=300;o.tools=0;});eq(r.parity,100);});
+  test("Zero correct outcomes leaves unit cost undefined",()=>{const [s,r]=one((s,o)=>{o.adoption=100;o.paths.forEach(p=>p.correct=0);});eq(r.costPerCorrect,null);});
+  test("Cost composition reconciles with total",()=>{for(const r of calculate(sample()))near(Object.values(r.parts).reduce((a,b)=>a+b,0),r.tco);});
+  test("Scenario sensitivity does not mutate inputs",()=>{const s=sample(),before=JSON.stringify(s);eq(sensitivity(s,2).length,6);eq(JSON.stringify(s),before);});
+  test("Invalid evidence gate rejected",()=>{let s=sample();s.options[0].gate="Automatic";let bad=false;try{calculate(s);}catch{bad=true;}eq(bad,true);});
+  test("USD-only schema rejects legacy and non-USD inputs",()=>{for(const change of [s=>s.version=1,s=>s.currency="INR",s=>s.currency="EUR"]){const s=sample();change(s);let bad=false;try{calculate(s);}catch{bad=true;}eq(bad,true);}});
+  test("USD sample baseline hand calculation",()=>{near(calculate(sample())[2].baselineTco,97200);});
+  test("USD hybrid mature month independently calculated",()=>{const m=calculate(sample())[2].rows[2];near(m.adoption,80);near(m.labour,3980);near(m.model,14.4);near(m.tools,40);near(m.loss,1248);near(m.total,5882.4);near(m.cash,-654.4);near(m.hours,67.33333333333333);near(m.correct,937.6);});
+  test("USD sample annual horizon cost and cash reconcile to separate hand totals",()=>{const r=calculate(sample());const expected=[[71295,-6864],[82375.2,-7043.2],[79406.4,-13798.4],[91165.5,-23137.5]];r.forEach((v,i)=>{near(v.tco,expected[i][0]);near(v.cash,expected[i][1]);});});
+  return results;
+}
+
+
+function setupKeys(){return ["discovery","build","integration","evaluation","security","training","transition","other"];}
+
+function fixedKeys(){return ["licences","hosting","storage","monitoring","support","governance","other"];}
+
+function copyCase(s){return JSON.parse(JSON.stringify(s));}
+
+function upgradeCase(s){
+  const c=copyCase(s);c.version=3;
+  c.provenance=c.provenance||{};
+  for(const o of c.options){
+    if(!o.setupItems)o.setupItems=Object.fromEntries(setupKeys().map(k=>[k,k==="other"?o.setup:0]));
+    if(!o.fixedItems)o.fixedItems=Object.fromEntries(fixedKeys().map(k=>[k,k==="other"?o.fixed:0]));
+    if(!o.models)o.models=[{label:"Effective model 1",calls:o.calls,input:o.input,cached:o.cached,output:o.output,inputPrice:o.inputPrice,cachedPrice:o.cachedPrice,outputPrice:o.outputPrice},{label:"Effective model 2",calls:0,input:0,cached:0,output:0,inputPrice:0,cachedPrice:0,outputPrice:0}];
+  }
+  return c;
+}
+
+function blankCase(){
+  const s=upgradeCase(sample());s.project="";
+  for(const k of ["volume","growth","horizon","discount","labour","fteHours"])s[k]=null;
+  for(const k of Object.keys(s.baseline))s.baseline[k]=null;
+  for(const o of s.options){for(const k of ["adoption","ramp","tools","otherVariable","cashPercent","cashRate","extraLabourRate","margin"])o[k]=null;
+    for(const k of setupKeys())o.setupItems[k]=null;
+    for(const k of fixedKeys())o.fixedItems[k]=null;
+    for(const p of o.paths)for(const k of Object.keys(p))p[k]=null;
+    for(const m of o.models)for(const k of ["calls","input","cached","output","inputPrice","cachedPrice","outputPrice"])m[k]=null;
+    o.evidence="Estimated";o.gate="Open";
+  }return s;
+}
+
+function detailedSample(){
+  const s=upgradeCase(sample());
+  // Illustrative breakdowns sum to the previously reviewed totals.
+  const setup=[[300,900,600,300,250,250,200,200],[250,700,500,300,250,250,150,100],[600,1600,1400,800,600,400,300,300],[1000,2800,2300,1300,1000,600,500,500]];
+  const fixed=[[70,40,10,30,100,30,20],[70,50,10,40,120,40,20],[100,100,30,70,200,70,30],[150,150,50,100,300,100,50]];
+  s.options.forEach((o,i)=>{o.setupItems=Object.fromEntries(setupKeys().map((k,j)=>[k,setup[i][j]]));o.fixedItems=Object.fromEntries(fixedKeys().map((k,j)=>[k,fixed[i][j]]));});
+  return s;
+}
+
+function scenarioSet(s){
+  const base=copyCase(s),down=copyCase(s),up=copyCase(s);
+  down.volume=Math.round(s.volume*.8);up.volume=Math.round(s.volume*1.2);
+  for(const o of down.options){o.adoption*=.8;o.paths[1].minutes*=1.2;for(const k of fixedKeys())o.fixedItems[k]*=1.2;for(const k of setupKeys())o.setupItems[k]*=1.2;for(const m of o.models)for(const k of ["inputPrice","cachedPrice","outputPrice"])m[k]*=1.2;}
+  for(const o of up.options){o.adoption=Math.min(100,o.adoption*1.2);o.paths[1].minutes*=.8;for(const k of fixedKeys())o.fixedItems[k]*=.8;for(const k of setupKeys())o.setupItems[k]*=.8;for(const m of o.models)for(const k of ["inputPrice","cachedPrice","outputPrice"])m[k]*=.8;}
+  return {base,pessimistic:down,optimistic:up};
+}
+
+function detailedValidate(s){
+  if(!s||s.version!==3||s.currency!=="USD")throw Error("USD detailed case schema 3 required");
+  const n=(v,k,max=1e12)=>{if(typeof v!=="number"||!Number.isFinite(v)||v<0||v>max)throw Error("Complete valid input: "+k);return v;};
+  if(!s.provenance||typeof s.provenance!=="object"||Array.isArray(s.provenance))throw Error("Assumption provenance object required");
+  if(Object.keys(s.provenance).length>1000)throw Error("Too many evidence records");
+  for(const [key,v] of Object.entries(s.provenance)){if(!/^(?:volume|growth|horizon|discount|labour|fteHours|baseline\.[a-zA-Z]+|options\.[0-3]\.(?:[a-zA-Z]+|(?:setupItems|fixedItems)\.[a-zA-Z]+|paths\.[0-2]\.[a-zA-Z]+|models\.[0-1]\.[a-zA-Z]+))$/.test(key)||!v||!["Unknown","Illustrative","Estimated","Measured"].includes(v.status)||typeof v.owner!=="string"||typeof v.source!=="string"||v.owner.length>200||v.source.length>500)throw Error("Invalid assumption evidence record");}
+  const c=copyCase(s);c.version=2;
+  if(!Array.isArray(c.options)||c.options.length!==4)throw Error("Four architectures required");
+  for(const o of c.options){
+    o.setup=setupKeys().reduce((sum,k)=>sum+n(o.setupItems?.[k],"setup "+k),0);
+    o.fixed=fixedKeys().reduce((sum,k)=>sum+n(o.fixedItems?.[k],"fixed "+k),0);
+    if(!Array.isArray(o.models)||o.models.length!==2)throw Error("Two model lines required");
+    let token=0;
+    for(const m of o.models){
+      if(typeof m.label!=="string"||!m.label.trim()||m.label.length>100)throw Error("Model label required");
+      for(const k of ["calls","input","cached","output"])n(m[k],m.label+" "+k,1e9);
+      for(const k of ["inputPrice","cachedPrice","outputPrice"])n(m[k],m.label+" "+k);
+      token+=m.calls*(m.input*m.inputPrice+m.cached*m.cachedPrice+m.output*m.outputPrice)/1e6;
+    }
+    // Core engine receives one equivalent cost per assisted case. No double counting.
+    o.calls=1;o.input=1e6;o.cached=0;o.output=0;o.inputPrice=token;o.cachedPrice=0;o.outputPrice=0;
+  }
+  return validate(c);
+}
+
+function detailedCalculate(s){return calculate(detailedValidate(s));}
+
+function detailedSensitivity(s,index){
+  const base=detailedCalculate(s)[index],drivers=[
+    ["Starting volume",x=>x.volume=Math.round(x.volume*.8),x=>x.volume=Math.round(x.volume*1.2)],
+    ["Mature adoption",x=>x.options[index].adoption*=.8,x=>x.options[index].adoption=Math.min(100,x.options[index].adoption*1.2)],
+    ["Review effort",x=>x.options[index].paths[1].minutes*=.8,x=>x.options[index].paths[1].minutes*=1.2],
+    ["Token rates",x=>x.options[index].models.forEach(m=>["inputPrice","cachedPrice","outputPrice"].forEach(k=>m[k]*=.8)),x=>x.options[index].models.forEach(m=>["inputPrice","cachedPrice","outputPrice"].forEach(k=>m[k]*=1.2))],
+    ["Fixed operating cost",x=>fixedKeys().forEach(k=>x.options[index].fixedItems[k]*=.8),x=>fixedKeys().forEach(k=>x.options[index].fixedItems[k]*=1.2)],
+    ["Cash conversion",x=>x.options[index].cashPercent=Math.max(0,x.options[index].cashPercent-20),x=>x.options[index].cashPercent=Math.min(100,x.options[index].cashPercent+20)]
+  ];
+  return drivers.map(([name,lo,hi])=>{const a=copyCase(s),b=copyCase(s);lo(a);hi(b);try{return {name,low:detailedCalculate(a)[index].npv,high:detailedCalculate(b)[index].npv,base:base.npv};}catch{return {name,low:null,high:null,base:base.npv};}}).sort((a,b)=>Math.abs((b.high??b.base)-(b.low??b.base))-Math.abs((a.high??a.base)-(a.low??a.base)));
+}
+
+function extendedTests(){
+ const results=runTests();const near=(a,b)=>{if(Math.abs(a-b)>1e-7*Math.max(1,Math.abs(b)))throw Error(a+" != "+b);};const eq=(a,b)=>{if(a!==b)throw Error(a+" != "+b);};function test(name,fn){try{fn();results.push({name,pass:true});}catch(e){results.push({name,pass:false,error:e.message});}}
+ test("Detailed cost categories preserve all reviewed USD totals",()=>{const a=calculate(sample()),b=detailedCalculate(detailedSample());b.forEach((v,i)=>{near(v.tco,a[i].tco);near(v.cash,a[i].cash);near(v.npv,a[i].npv);});});
+ test("Multiple model lines add billable charges without duplication",()=>{const s=detailedSample();s.options[2].models[1]={label:"Verifier",calls:1,input:1000,cached:2000,output:500,inputPrice:2,cachedPrice:.5,outputPrice:8};const r=detailedCalculate(s)[2];near(r.parts.model,158.4+8800*.007);});
+ test("Setup item changes affect month zero once",()=>{const s=detailedSample();s.options[2].setupItems.security+=123;const r=detailedCalculate(s)[2];near(r.setup,6123);near(r.tco,79529.4);near(r.cash,-13921.4);});
+ test("Fixed item changes affect every month",()=>{const s=detailedSample();s.options[2].fixedItems.support+=10;const r=detailedCalculate(s)[2];near(r.parts.fixed,7320);near(r.cash,-13918.4);});
+ test("Blank case cannot produce numbers until completed",()=>{let bad=false;try{detailedCalculate(blankCase());}catch{bad=true;}eq(bad,true);});
+ test("Blank numeric field is not silently zero",()=>{const s=detailedSample();s.options[2].setupItems.security=null;let bad=false;try{detailedCalculate(s);}catch{bad=true;}eq(bad,true);});
+ test("Scenario copies are independent",()=>{const s=detailedSample(),set=scenarioSet(s);set.optimistic.options[2].paths[1].minutes=100;eq(set.base.options[2].paths[1].minutes,7);eq(s.options[2].paths[1].minutes,7);});
+ test("Scenario ranges calculate with shared methodology",()=>{const set=scenarioSet(detailedSample());eq(set.pessimistic.volume,800);eq(set.optimistic.volume,1200);for(const c of Object.values(set))eq(detailedCalculate(c).length,4);});
+ test("Provenance is not a financial override",()=>{const s=detailedSample();s.provenance["labour"]={owner:"Finance",source:"Illustration",status:"Measured"};near(detailedCalculate(s)[2].tco,79406.4);});
+ test("Malformed provenance rejected",()=>{const s=detailedSample();s.provenance["labour"]={owner:"Finance",source:"",status:"Verified"};let bad=false;try{detailedCalculate(s);}catch{bad=true;}eq(bad,true);});
+ test("Detailed sensitivity does not change saved case",()=>{const s=detailedSample(),before=JSON.stringify(s);eq(detailedSensitivity(s,2).length,6);eq(JSON.stringify(s),before);});
+ return results;
+}
+
+if (typeof module !== 'undefined' && module.exports) module.exports={sample,validate,calculate,sensitivity,runTests,detailedSample,blankCase,scenarioSet,detailedValidate,detailedCalculate,detailedSensitivity,extendedTests,upgradeCase,setupKeys,fixedKeys};
+
+</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const clone=x=>JSON.parse(JSON.stringify(x));
+const esc=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+let workspace=scenarioSet(detailedSample()),scenario="base",state=workspace.base,selected=2,computed=null,evidenceKey="labour";
+const scenarioLabels={base:"Base",pessimistic:"Pessimistic",optimistic:"Optimistic"};
+const currency=()=>"USD";
+const fmt=(v,d=0)=>v===null||!Number.isFinite(v)?"N/A":new Intl.NumberFormat("en-US",{maximumFractionDigits:d,minimumFractionDigits:d}).format(v);
+const money=v=>v===null||!Number.isFinite(v)?"N/A":new Intl.NumberFormat("en-US",{style:"currency",currency:currency(),maximumFractionDigits:0}).format(v);
+const val=key=>key.split(".").reduce((o,k)=>o[k],state);
+function assign(key,value){const parts=key.split("."),last=parts.pop();parts.reduce((o,k)=>o[k],state)[last]=value;}
+function field(key,label,help="",type="number",choices=[]){
+ const id="f-"+key.replaceAll(".","-"),v=val(key);let control;
+ if(type==="select")control='<select id="'+id+'" data-key="'+key+'">'+choices.map(c=>'<option'+(v===c?' selected':'')+'>'+esc(c)+'</option>').join("")+'</select>';
+ else control='<input id="'+id+'" data-key="'+key+'" type="'+type+'" '+(type==="number"?'step="any" inputmode="decimal"':'maxlength="100"')+' value="'+esc(v===null||Number.isNaN(v)?"":v)+'">';
+ return '<div class="field"><label for="'+id+'">'+esc(label)+'</label>'+control+(help?'<small>'+esc(help)+'</small>':'')+'</div>';
+}
+function fields(prefix,defs){return defs.map(([key,label,help])=>field(prefix+key,label,help)).join("");}
+function drawEditor(){
+ $("scenarioTabs").innerHTML=Object.keys(scenarioLabels).map(k=>'<button data-scenario="'+k+'" aria-pressed="'+(k===scenario)+'" class="'+(k===scenario?"active":"")+'">'+scenarioLabels[k]+'</button>').join("");
+ $("scenarioStatus").textContent="Editing "+scenarioLabels[scenario]+" scenario";
+ $("common").innerHTML=field("project","Case name","","text")+fields("",[["volume","Initial monthly eligible cases"],["growth","Annual volume growth (%)","Constant compounded growth, -90 to 200%"],["horizon","Horizon (months)","1–60; setup paid in month zero"],["discount","Annual discount rate (%)"],["labour","Loaded labour cost per hour"],["fteHours","Productive hours per FTE per month"]]);
+ $("baseline").innerHTML=fields("baseline.",[["minutes","Active minutes per eligible case"],["correct","Correct final outcomes (%)"],["loss","Expected residual loss per incorrect outcome","Exclude effort and other costs already included."],["variable","Existing variable tech cost / case"],["fixed","Existing fixed monthly technology expense"]]);
+ $("tabs").innerHTML=state.options.map((o,i)=>'<button type="button" data-tab="'+i+'" class="'+(i===selected?"active":"")+'" aria-pressed="'+(i===selected)+'">'+esc(o.name)+'</button>').join("");
+ const p="options."+selected+".";
+ $("option").innerHTML='<div class="grid">'+field(p+"name","Architecture label","","text")+fields(p,[["adoption","Mature adoption (%)","Share of eligible cases attempting this option"],["ramp","Adoption ramp (months)","0 = mature rate immediately"],["cashPercent","Released hours converted to paid savings (%)","Default zero; enter only defensible displacement."],["cashRate","Incremental paid cost avoided / hour"],["extraLabourRate","Incremental cash cost / extra hour","0 if added effort does not increase paid costs."],["margin","Additional net cash contribution / assisted case","Exclude labour displacement and technology cost already counted."]])+field(p+"gate","Mandatory control status","Self-declared, not a release approval.","select",["Open","Pass","Fail"])+field(p+"evidence","Assumption maturity","Self-declared assessment.","select",["Illustrative","Estimated","Measured"])+'</div><h3>Processing paths within assisted cases</h3><p class="muted">The three shares must sum to 100%. Minutes include all effort, including unsuccessful work before fallback. Correctness is the final outcome after any review.</p><div class="pathgrid">'+["Straight-through","Human review / correction","Manual fallback / unresolved"].map((name,i)=>'<section class="path"><h3>'+name+'</h3>'+fields(p+"paths."+i+".",[["share","Share of assisted cases (%)"],["minutes","Total active human minutes"],["correct","Correct final outcomes (%)"],["loss","Residual loss / incorrect outcome"]])+'</section>').join("")+'</div><details open><summary>One-time setup costs (USD)</summary><div class="grid">'+fields(p+"setupItems.",setupKeys().map(k=>[k,k[0].toUpperCase()+k.slice(1)]))+'</div></details><details open><summary>Monthly fixed technology and operating costs (USD)</summary><p class="muted">Include retained baseline expenses; do not include human effort already valued in processing paths.</p><div class="grid">'+fields(p+"fixedItems.",fixedKeys().map(k=>[k,k[0].toUpperCase()+k.slice(1)]))+'</div></details><details id="techdetails"><summary>Model consumption and variable costs</summary><p class="muted">Set unused model lines to zero. Billable averages include retries. Do not charge the same call on both lines.</p><div class="pathgrid">'+[0,1].map(i=>'<section class="path"><h3>Model '+(i+1)+'</h3>'+field(p+"models."+i+".label","Model / billing category","","text")+fields(p+"models."+i+".",[["calls","Billable calls / assisted case"],["input","Uncached input tokens / call"],["cached","Cached input tokens / call"],["output","Output tokens / call"],["inputPrice","Uncached input USD / million"],["cachedPrice","Cached input USD / million"],["outputPrice","Output USD / million"]])+'</section>').join("")+'</div><div class="grid">'+fields(p,[["tools","Metered tool USD / assisted case"],["otherVariable","Other technology USD / assisted case"]])+'</div></details>';
+ drawEvidenceEditor();
+}
+
+function evidenceFields(){
+ const rows=[["volume","Initial monthly volume"],["growth","Annual growth"],["horizon","Horizon"],["discount","Discount rate"],["labour","Loaded labour rate"],["fteHours","Productive hours per FTE"]];
+ Object.keys(state.baseline).forEach(k=>rows.push(["baseline."+k,"Baseline — "+k]));
+ state.options.forEach((o,i)=>{const p="options."+i+".",n=o.name+" — ";
+ ["adoption","ramp","tools","otherVariable","cashPercent","cashRate","extraLabourRate","margin"].forEach(k=>rows.push([p+k,n+k]));
+ setupKeys().forEach(k=>rows.push([p+"setupItems."+k,n+"setup / "+k]));
+ fixedKeys().forEach(k=>rows.push([p+"fixedItems."+k,n+"fixed / "+k]));
+ o.paths.forEach((x,j)=>Object.keys(x).forEach(k=>rows.push([p+"paths."+j+"."+k,n+"path "+(j+1)+" / "+k])));
+ o.models.forEach((x,j)=>["calls","input","cached","output","inputPrice","cachedPrice","outputPrice"].forEach(k=>rows.push([p+"models."+j+"."+k,n+"model "+(j+1)+" / "+k])));
+ });return rows;
+}
+function drawEvidenceEditor(){
+ const rows=evidenceFields();const v=state.provenance[evidenceKey]||{status:"Unknown",owner:"",source:""};
+ $("evidenceEditor").innerHTML='<div class="field"><label for="evidenceSelect">Assumption</label><select id="evidenceSelect">'+rows.map(([k,n])=>'<option value="'+esc(k)+'" '+(k===evidenceKey?'selected':'')+'>'+esc(n)+'</option>').join("")+'</select></div><div class="grid"><div class="field"><label for="evStatus">Evidence maturity</label><select id="evStatus">'+["Unknown","Illustrative","Estimated","Measured"].map(x=>'<option '+(x===v.status?'selected':'')+'>'+x+'</option>').join("")+'</select></div><div class="field"><label for="evOwner">Accountable owner</label><input id="evOwner" maxlength="200" value="'+esc(v.owner)+'"></div><div class="field"><label for="evSource">Evidence reference / rationale</label><input id="evSource" maxlength="500" value="'+esc(v.source)+'"></div></div><div class="actions"><button id="evSave">Record evidence</button></div>';
+ $("evidenceSelect").onchange=()=>{evidenceKey=$("evidenceSelect").value;drawEvidenceEditor();};
+ $("evSave").onclick=()=>{const status=$("evStatus").value,owner=$("evOwner").value.trim(),source=$("evSource").value.trim();if(status!=="Unknown"&&(!owner||!source)){$("status").textContent="Enter an owner and evidence reference.";return;}state.provenance[evidenceKey]={status,owner,source};drawResults();$("status").textContent="Evidence recorded for "+evidenceKey;};
+}
+function td(v,cls=""){return '<td class="'+cls+'">'+esc(v)+'</td>';}
+function signed(v){return v>0?"positive":v<0?"negative":"";}
+const palette={labour:"#426b5c",model:"#597fbd",tools:"#8e9cc4",other:"#8c9c98",fixed:"#a47b43",loss:"#b86767",setup:"#706b89"};
+const labels={labour:"Labour value",model:"Model",tools:"Tools",other:"Other variable",fixed:"Fixed",loss:"Expected loss",setup:"Setup"};
+function drawResults(){
+ try{computed=detailedCalculate(state);$("error").classList.add("hidden");$("results").classList.remove("hidden");["forecast","csv","print"].forEach(id=>$(id).disabled=false);}
+ catch(e){computed=null;$("error").textContent=e.message;$("error").classList.remove("hidden");$("results").classList.add("hidden");["forecast","csv","print"].forEach(id=>$(id).disabled=true);return;}
+ const r=computed[selected],o=state.options[selected],normalized=detailedValidate(state),b=state.baseline,vol=r.eligible,baseParts={labour:vol*b.minutes*state.labour/60,model:0,tools:0,other:vol*b.variable,fixed:b.fixed*state.horizon,loss:vol*(1-b.correct/100)*b.loss,setup:0};
+ $("context").textContent=state.project+" · "+state.horizon+" months · "+currency()+" · "+fmt(vol)+" eligible cases forecast";
+ const commonRows=[["Currency","USD"],["Initial monthly volume",state.volume],["Annual volume growth (%)",state.growth],["Horizon (months)",state.horizon],["Annual discount (%)",state.discount],["Loaded labour ($/hour)",state.labour],["Productive FTE hours/month",state.fteHours],["Baseline active minutes",b.minutes],["Baseline final correct (%)",b.correct],["Baseline loss per incorrect ($)",b.loss],["Baseline variable tech ($/case)",b.variable],["Baseline fixed tech ($/month)",b.fixed]];
+ const defs=[["adoption","Mature adoption (%)"],["ramp","Ramp (months)"],["fixed","Future fixed tech ($/month)"],["setup","Upfront setup ($)"],["cashPercent","Cash conversion (%)"],["cashRate","Avoided paid cost ($/hour)"],["extraLabourRate","Added paid cost ($/hour)"],["margin","Separate net contribution ($/assisted case)"],["tools","Tools ($/assisted case)"],["otherVariable","Other tech ($/assisted case)"],["gate","Declared control status"],["evidence","Assumption maturity"]];
+ const paths=["Straight-through","Review/correction","Fallback/unresolved"];
+ const pathFields=[["share","share (%)"],["minutes","active minutes"],["correct","final correct (%)"],["loss","loss/incorrect ($)"]];
+ const show=v=>typeof v==="number"?String(v):v;
+ $("assumptionSnapshot").innerHTML='<h3>Common baseline</h3><table><thead><tr><th>Input</th><th>Value</th></tr></thead><tbody>'+commonRows.map(([k,v])=>'<tr>'+td(k)+td(show(v))+'</tr>').join("")+'</tbody></table><h3>Candidate assumptions</h3><table><thead><tr><th>Input</th>'+state.options.map(x=>'<th>'+esc(x.name)+'</th>').join("")+'</tr></thead><tbody>'+defs.map(([k,label])=>'<tr>'+td(label)+normalized.options.map(x=>td(show(x[k]))).join("")+'</tr>').join("")+paths.map((label,i)=>pathFields.map(([k,desc])=>'<tr>'+td(label+' — '+desc)+state.options.map(x=>td(show(x.paths[i][k]))).join("")+'</tr>').join("")).join("")+'</tbody></table>';
+
+
+ $("detailSnapshot").innerHTML='<table><thead><tr><th>Cost / model assumption</th>'+state.options.map(o=>'<th>'+esc(o.name)+'</th>').join("")+'</tr></thead><tbody>'+[...setupKeys().map(k=>["Setup / "+k,o=>o.setupItems[k]]),...fixedKeys().map(k=>["Monthly / "+k,o=>o.fixedItems[k]]),...[0,1].flatMap(i=>["label","calls","input","cached","output","inputPrice","cachedPrice","outputPrice"].map(k=>["Model "+(i+1)+" / "+k,o=>o.models[i][k]]))].map(([name,get])=>'<tr>'+td(name)+state.options.map(o=>td(get(o))).join("")+'</tr>').join("")+'</tbody></table>';
+ const evidenceRows=evidenceFields(),recorded=evidenceRows.filter(([k])=>state.provenance[k]&&state.provenance[k].status!=="Unknown"&&state.provenance[k].source&&state.provenance[k].owner).length;
+ $("evidenceSnapshot").innerHTML='<p>'+recorded+' of '+evidenceRows.length+' numeric assumptions have owner/source/maturity recorded. Remaining assumptions are unassessed. These are user declarations.</p><details><summary>All numeric assumptions and evidence</summary><table><thead><tr><th>Assumption</th><th>Value</th><th>Maturity</th><th>Owner</th><th>Source</th></tr></thead><tbody>'+evidenceRows.map(([k,name])=>{const ev=state.provenance[k]||{};return '<tr>'+td(name)+td(val(k))+td(ev.status||"Unknown")+td(ev.owner||"—")+td(ev.source||"—")+'</tr>';}).join("")+'</tbody></table></details>';
+ $("scenarioComparison").innerHTML='<table><thead><tr><th>Scenario</th><th>Eligible cases</th><th>Economic advantage</th><th>Net cash</th><th>Cash NPV</th><th>Payback</th></tr></thead><tbody>'+Object.entries(workspace).map(([k,c])=>{try{const x=detailedCalculate(c)[selected];return '<tr>'+td(scenarioLabels[k])+td(fmt(x.eligible))+td(money(x.economicAdvantage))+td(money(x.cash))+td(money(x.npv))+td(x.payback===null?"Not in horizon":x.payback+" mo")+'</tr>';}catch{return '<tr>'+td(scenarioLabels[k])+td("Incomplete")+td("N/A")+td("N/A")+td("N/A")+td("N/A")+'</tr>';}}).join("")+'</tbody></table>';
+ $("comparison").querySelector("tbody").innerHTML='<tr>'+td("Current manual / existing")+td(money(r.baselineTco),"num")+td("Reference","num")+td("Reference","num")+td("N/A","num")+td("N/A","num")+td(vol?fmt(b.correct,1)+"%":"N/A","num")+td("Current reference")+'</tr>'+computed.map(x=>'<tr>'+td(x.name)+td(money(x.tco),"num")+td(money(x.economicAdvantage),"num "+signed(x.economicAdvantage))+td(money(x.npv),"num "+signed(x.npv))+td(x.roi===null?"N/A":fmt(x.roi,1)+"%","num")+td(x.payback===null?"Not in horizon":x.payback+" mo","num")+td(x.correctRate===null?"N/A":fmt(x.correctRate,1)+"%","num")+td(x.gate+" · "+x.evidence)+'</tr>').join("");
+ const bars=[{name:"Current reference",parts:baseParts,tco:r.baselineTco},...computed],max=Math.max(1,...bars.map(x=>x.tco));
+ $("costbars").innerHTML=bars.map(x=>'<div class="barrow"><strong>'+esc(x.name)+'</strong> · '+esc(money(x.tco))+'<div class="bartrack" role="img" aria-label="'+esc(Object.entries(x.parts).map(([k,v])=>labels[k]+": "+money(v)).join("; "))+'">'+Object.entries(x.parts).map(([k,v])=>'<span title="'+esc(labels[k]+": "+money(v))+'" style="width:'+v/max*100+'%;background:'+palette[k]+'"></span>').join("")+'</div></div>').join("");
+ $("legend").innerHTML=Object.entries(labels).map(([k,v])=>'<span><span class="swatch" style="background:'+palette[k]+'"></span>'+v+'</span>').join("");
+ $("detailtitle").textContent="4. Selected option · "+o.name;
+ const metrics=[["Economic advantage",money(r.economicAdvantage),signed(r.economicAdvantage)],["Cash NPV",money(r.npv),signed(r.npv)],["Net cash impact",money(r.cash),signed(r.cash)],["Capacity released",fmt(r.released,1)+" hrs",signed(r.released)],["Average FTE-equivalent released",fmt(r.released/state.horizon/state.fteHours,2),signed(r.released)],["Forecast monetised hours",fmt(r.displaced,1)+" hrs",""],["Economic cost per correct outcome",money(r.costPerCorrect),""],["Mature economic parity",r.parity===null?"No sustained parity":fmt(r.parity)+" cases/mo",""]];
+ $("metrics").innerHTML=metrics.map(([label,v,cls])=>'<div class="metric"><span>'+esc(label)+'</span><strong class="'+cls+'">'+esc(v)+'</strong></div>').join("");
+ const series=[-r.setup,...r.rows.map(m=>m.cumulative)],low=Math.min(0,...series),high=Math.max(0,...series),range=Math.max(1,high-low),Y=v=>230-(v-low)/range*185,X=i=>150+i/state.horizon*550;
+ const compact=v=>currency()+' '+new Intl.NumberFormat('en-US',{notation:'compact',maximumFractionDigits:1}).format(v);const yTicks=Array.from(new Set([low,low+range/4,low+range/2,low+range*3/4,high,0])).filter(v=>v>=low&&v<=high).sort((a,b)=>a-b).filter((v,i,a)=>i===0||Math.abs(v-a[i-1])>range/12);const xTicks=Array.from(new Set([0,Math.round(state.horizon/4),Math.round(state.horizon/2),Math.round(state.horizon*3/4),state.horizon]));
+ const points=series.map((v,i)=>X(i)+","+Y(v)).join(" ");
+ $("cashchart").innerHTML='<svg viewBox="0 0 760 280" role="img" aria-label="Cumulative cash starts at '+esc(money(-r.setup))+' and ends at '+esc(money(r.cash))+'">'+yTicks.map(v=>'<line x1="150" y1="'+Y(v)+'" x2="700" y2="'+Y(v)+'" stroke="#dce5e0"/><text x="140" y="'+(Y(v)+5)+'" text-anchor="end" font-size="16" fill="#52615d">'+esc(compact(v))+'</text>').join("")+'<line x1="150" y1="'+Y(0)+'" x2="700" y2="'+Y(0)+'" stroke="#a47b43" stroke-width="2" stroke-dasharray="6 4"/><polyline points="'+points+'" fill="none" stroke="#17634c" stroke-width="3" stroke-linejoin="round"/>'+series.map((v,i)=>'<circle cx="'+X(i)+'" cy="'+Y(v)+'" r="4" fill="#17634c"><title>Month '+i+': '+esc(money(v))+'</title></circle>').join("")+'<text x="150" y="23" font-size="16" fill="#182321">Start: '+esc(money(-r.setup))+'</text><text x="700" y="23" text-anchor="end" font-size="16" fill="#182321">End: '+esc(money(r.cash))+'</text>'+xTicks.map(i=>'<text x="'+X(i)+'" y="262" text-anchor="middle" font-size="16" fill="#52615d">M'+i+'</text>').join("")+'</svg>';
+ $("bridge").innerHTML='<table><thead><tr><th>Cost component</th><th class="num">Baseline</th><th class="num">Candidate</th><th class="num">Advantage</th></tr></thead><tbody>'+Object.keys(labels).map(k=>'<tr>'+td(labels[k])+td(money(baseParts[k]),"num")+td(money(r.parts[k]),"num")+td(money(baseParts[k]-r.parts[k]),"num "+signed(baseParts[k]-r.parts[k]))+'</tr>').join("")+'<tr><th>Total</th>'+td(money(r.baselineTco),"num")+td(money(r.tco),"num")+td(money(r.economicAdvantage),"num "+signed(r.economicAdvantage))+'</tr></tbody></table>';
+ const sens=detailedSensitivity(state,selected);
+ const maxSwing=Math.max(1,...sens.flatMap(x=>[Math.abs((x.low??x.base)-x.base),Math.abs((x.high??x.base)-x.base)]));
+ $("sensitivity").innerHTML='<div class="chart"><svg viewBox="0 0 760 310" role="img" aria-label="Sensitivity of cash NPV to individual changes. Exact values in the table."><line x1="485" x2="485" y1="32" y2="286" stroke="#52615d" stroke-width="1.5"/><text x="485" y="20" text-anchor="middle" font-size="16" fill="#52615d">Base NPV</text>'+sens.map((x,i)=>{const lo=(x.low??x.base)-x.base,hi=(x.high??x.base)-x.base,y=45+i*40,left=Math.min(0,lo,hi),right=Math.max(0,lo,hi);return '<text x="8" y="'+(y+16)+'" font-size="16" fill="#182321">'+esc(x.name)+'</text><rect x="'+(485+left/maxSwing*240)+'" y="'+y+'" width="'+(-left/maxSwing*240)+'" height="24" rx="3" fill="#b86767"/><rect x="485" y="'+y+'" width="'+(right/maxSwing*240)+'" height="24" rx="3" fill="#17634c"/>';}).join("")+'<text x="245" y="306" font-size="16" fill="#52615d">Lower NPV</text><text x="725" y="306" text-anchor="end" font-size="16" fill="#52615d">Higher NPV</text></svg></div><table><thead><tr><th>Assumption changed</th><th class="num">Lower input</th><th class="num">Base NPV</th><th class="num">Higher input</th><th class="num">Range</th></tr></thead><tbody>'+sens.map(x=>'<tr>'+td(x.name)+td(money(x.low),"num")+td(money(x.base),"num")+td(money(x.high),"num")+td(x.low===null||x.high===null?"N/A":money(Math.abs(x.high-x.low)),"num")+'</tr>').join("")+'</tbody></table>';
+ $("monthly").querySelector("tbody").innerHTML='<tr>'+td("0")+td("—")+td("—")+td("—")+td("—")+td(money(-r.setup),"num")+td(money(-r.setup),"num")+'</tr>'+r.rows.map(m=>'<tr>'+td(m.month)+td(fmt(m.volume))+td(fmt(m.adoption,1)+"%")+td(fmt(m.hours,1))+td(fmt(m.displaced,1))+td(money(m.cash),"num")+td(money(m.cumulative),"num")+'</tr>').join("");
+}
+function render(){drawEditor();drawResults();}
+function download(name,content,type){const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$("status").textContent="Prepared local file: "+name;}
+document.addEventListener("input",e=>{const key=e.target.dataset.key;if(!key)return;const previous=val(key),next=e.target.type==="number"?(e.target.value===""?null:Number(e.target.value)):e.target.value;assign(key,next);if(previous!==next&&state.provenance[key]){delete state.provenance[key];if(key===evidenceKey)drawEvidenceEditor();}drawResults();});
+document.addEventListener("change",e=>{const key=e.target.dataset.key;if(key&&key.endsWith(".name"))drawEditor();});
+$("tabs").addEventListener("click",e=>{const i=e.target.dataset.tab;if(i!==undefined){selected=Number(i);render();}});
+function replaceWorkspace(w){workspace=w;scenario="base";state=workspace.base;selected=2;render();}
+$("scenarioTabs").addEventListener("click",e=>{const k=e.target.dataset.scenario;if(k&&Object.hasOwn(workspace,k)){scenario=k;state=workspace[k];render();}});
+$("regenerate").onclick=()=>{try{detailedValidate(workspace.base);if(confirm("Replace both alternative scenarios and their evidence with new illustrative stress cases?")){const next=scenarioSet(workspace.base);next.optimistic.provenance={};next.pessimistic.provenance={};workspace.optimistic=next.optimistic;workspace.pessimistic=next.pessimistic;state=workspace[scenario];render();}}catch(e){$("status").textContent="Complete the base case first: "+e.message;}};
+$("blank").onclick=()=>{if(confirm("Replace all unsaved scenarios with blank cases?")){replaceWorkspace({base:blankCase(),pessimistic:blankCase(),optimistic:blankCase()});$("status").textContent="Blank workspace created. Enter every required numeric input; use zero only when justified."; }};
+$("reset").onclick=()=>{if(confirm("Replace all unsaved scenarios with the synthetic sample?")){replaceWorkspace(scenarioSet(detailedSample()));$("status").textContent="Synthetic workspace restored."; }};
+$("import").onclick=()=>$("file").click();
+$("file").onchange=async()=>{const file=$("file").files[0];if(!file)return;try{if(file.size>500000)throw Error("File exceeds 500 KB");const next=JSON.parse(await file.text());let w;if(next.schema==="agentic-transition-workspace-v3"){w=next.cases;for(const k of Object.keys(scenarioLabels))detailedValidate(w[k]);w={base:w.base,pessimistic:w.pessimistic,optimistic:w.optimistic};}else{let c=next.version===2?(validate(next),upgradeCase(next)):next;detailedValidate(c);w=scenarioSet(c);w.optimistic.provenance={};w.pessimistic.provenance={};}if(confirm("Replace the current unsaved workspace?")){replaceWorkspace(w);$("status").textContent="USD workspace imported. Review assumptions and evidence.";}}catch(e){$("status").textContent="Import rejected: "+e.message;}finally{$("file").value="";}};
+$("export").onclick=()=>{try{for(const k of Object.keys(scenarioLabels))detailedValidate(workspace[k]);download("business-case-workspace.json",JSON.stringify({schema:"agentic-transition-workspace-v3",cases:workspace},null,2),"application/json");}catch(e){$("status").textContent="Complete all three scenarios before exporting: "+e.message;}};
+$("forecast").onclick=()=>{if(!computed)return;const r=computed[selected];const snapshot={schema:"agentic-transition-draft-forecast-v3",status:"DRAFT_NOT_APPROVED",project:state.project,currency:state.currency,architecture:r.name,assumptions:clone(state),selectedIndex:selected,scenario,periods:r.rows.map(m=>({period:m.month,eligible:m.volume,adoption_percent:m.adoption,capacity_hours:m.hours,forecast_gross_labour_cash:m.displaced*state.options[selected].cashRate,incremental_cash_benefits:m.benefits,incremental_cash_expenses:m.expenses,net_cash:m.cash,expected_correct:m.correct})),upfront_cash_expense:r.setup};download("draft-benefit-forecast.json",JSON.stringify(snapshot,null,2),"application/json");};
+$("csv").onclick=()=>{if(!computed)return;const r=computed[selected];const keys=["month","volume","adoption","baseline","total","labour","model","tools","other","fixed","loss","correct","hours","displaced","benefits","expenses","cash","cumulative"];const rows=[keys.join(","),keys.map(k=>k==="month"?0:k==="expenses"?r.setup:k==="cash"||k==="cumulative"?-r.setup:"").join(","),...r.rows.map(m=>keys.map(k=>m[k]).join(","))];download("monthly-forecast-"+currency()+".csv",rows.join("\n")+"\n","text/csv");};
+$("print").onclick=()=>window.print();
+$("selftest").onclick=()=>{const t=extendedTests();$("testresults").innerHTML='<p><strong>'+t.filter(x=>x.pass).length+'/'+t.length+' checks passed</strong></p><ul>'+t.map(x=>'<li>'+esc((x.pass?"PASS: ":"FAIL: ")+x.name+(x.error?" — "+x.error:""))+'</li>').join("")+'</ul>';};
+render();
+</script>
+</body>
+</html>

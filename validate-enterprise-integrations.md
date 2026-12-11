@@ -45,16 +45,17 @@ The compact teaching contract here is implemented through explicit Python checks
 I would expose a narrow, application-owned capability to an agent rather than give it a general-purpose HTTP client.
 
 ```mermaid
-flowchart LR
-    A[Verified case and caller scope] --> B[Application-owned investigation adapter]
-    B --> C[Order read endpoint]
-    B --> D[Shipment read endpoint]
-    C --> E[Identity and field validation]
+%%{init: {"themeVariables": {"fontSize": "16px"}}}%%
+flowchart TD
+    A["Verified case and<br/>caller scope"] --> B["Application-owned<br/>investigation adapter"]
+    B --> C["Order read endpoint"]
+    B --> D["Shipment read endpoint"]
+    C --> E["Identity and field<br/>validation"]
     D --> E
-    E --> F[Canonical evidence and freshness decision]
-    F --> G[Fixed summary or bounded agent]
-    E --> H[Typed integration error]
-    H --> I[Controlled review or escalation]
+    E --> F["Canonical evidence<br/>and freshness decision"]
+    F --> G["Fixed summary or<br/>bounded agent"]
+    E --> H["Typed integration error"]
+    H --> I["Controlled review<br/>or escalation"]
 ```
 
 The implemented example covers the application scope checks, HTTP reads, response validation, canonical evidence and typed errors. The agent, review system and broader identity infrastructure are proposed downstream components.

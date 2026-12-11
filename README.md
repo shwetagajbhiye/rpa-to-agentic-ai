@@ -41,6 +41,7 @@ I explore those questions in this repository through practical resources, origin
 | [How to Measure the Business Value of Agentic AI Beyond FTE Savings](./measure-agentic-ai-business-value.md) | Distinguish released capacity from financial savings and measure quality, service, risk and commercial outcomes through a worked value assessment |
 | [The Economics of an AI Agent: From Token Costs to Break-even](./ai-agent-economics.md) | Calculate model, labour, tool and risk-adjusted economic costs, compare architectures and run a tested break-even calculator |
 | [How to Build an AI Benefits Realisation Framework](./ai-benefits-realisation-framework.md) | Establish benefit ownership, baseline contracts, attribution and verification with reusable registers and a three-period worked example |
+| [When a Successful AI Pilot Should NOT Be Scaled](./when-not-to-scale-ai-pilot.md) | Make evidence-led expansion decisions using scenario economics, governance gates, alternatives and a worked executive memorandum |
 
 ## What I am building
 
@@ -55,15 +56,7 @@ I explore those questions in this repository through practical resources, origin
 
 ## Coming next
 
-*Business Value and Economics of Agentic AI*
-
-Building intelligent systems is only part of enterprise transformation. I am now exploring how to measure their business value, understand their economics and make evidence-led decisions about scaling them.
-
-| Upcoming article | What you will learn |
-|---|---|
-| When a Successful AI Pilot Should NOT Be Scaled | Make investment decisions using economics, evidence and risk |
-
-*My focus is on connecting engineering decisions to sustainable enterprise value.*
+I will share the next set of topics after reviewing the completed business value and economics series.
 
 ## Hands-on engineering
 

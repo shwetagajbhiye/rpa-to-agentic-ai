@@ -206,16 +206,13 @@ After changing engine.js, sync the standalone HTML and run the checks:
 
 Required before public release: real desktop/mobile browser tests, keyboard accessibility and visual review, export/import and offline download tests, independent finance review against known cases, blank/custom scenario usability, test extreme inputs and numeric precision, decide tool-specific licensing and verify the actual Pages URL. No existing licence terms changed.
 
-## Scope and phased delivery
+## Current product direction
 
-| Phase | Required deliverables |
-|---|---|
-| 1. Prototype (this branch) | Core path-weighted engine; five operating models; growth/ramp; cash and economic forecasts; decision exhibits; local export/import; validation evidence |
-| 2. Release candidate (in progress) | Implemented in v0.3: blank case, editable optimistic/base/pessimistic scenarios, two model billing lines, itemised setup/recurring costs and field-level provenance. Outstanding: quick versus detailed UX, incomplete-draft saving, seasonality/stepwise costs or explicit overrides, independent finance review, offline and real-browser acceptance, formula-driven Excel companion |
-| 3. Benefits Workbench (in progress) | v0.1: draft import and local approval, project/portfolio reporting, evidence, variance, attribution and verification, forecast handoff tests. Pending: custom benefit definitions, calendar alignment, Excel companion and real-browser validation |
-| 4. Editorial and publishing | Rewrite articles #18 and #19 around tested tools; recalculate and revise #20; add tools to README; approve licence and configure GitHub Pages, then verify public rendering |
+The primary experience is one [developer calculator](../../docs/business-case-calculator/index.html) with a quick business case, optional detailed assumptions, cumulative pilot comparison and printable executive summary. It reuses the tested calculation core. The detailed Studio and separate benefits journal are retained only as optional engineering references. The separate benefits Excel workbook is cancelled. The existing Studio Excel workbook is an optional review artifact delivered outside GitHub; its binary is not in this repository.
 
-Existing Python economics and benefit CSV files remain teaching examples until the replacements are reviewed. Article #20's pull request remains open and must be reconciled with the new methodology before merge. No Pages settings or main-branch articles are modified in this review branch.
+Articles #18–20 and the README have been rewritten around one USD business case on the review branch. The earlier INR Python and CSV teaching fixtures remain unchanged for reproducibility and are explicitly labelled historical. The simplified tool has its own local case format, including incomplete drafts and a frozen original forecast. It does not require a transfer between products.
+
+Release gates: review the developer experience and articles, test real desktop/mobile browsers, actual file opening/saving and the executive print layout, obtain independent finance review where appropriate, resolve licensing and configure Pages if approved. No Pages settings, licence terms or main-branch files have been changed.
 
 References for further methodology and publication review:
 - FinOps Foundation, Unit Economics: https://www.finops.org/framework/capabilities/unit-economics/

@@ -18,6 +18,10 @@ I explore those questions in this repository through practical resources, origin
 
 **Transform the workforce, not just the workflow.**
 
+## Practical tool: AI Business Case Calculator
+
+**[Open the AI Business Case Calculator](./docs/business-case-calculator/index.html)** — download the raw HTML file and open it locally. One developer-friendly tool to estimate costs and benefits, track a pilot and print a concise decision summary for your Director of Automation. USD only; no installation or spreadsheet required. The example is fictional and the tool is in review. [How to use it](./ai-agent-economics.md).
+
 ## Start here
 
 | Resource | What you will learn |
@@ -39,8 +43,9 @@ I explore those questions in this repository through practical resources, origin
 | [How to Validate Enterprise Integrations Before Building an AI Agent](./validate-enterprise-integrations.md) | Build read-only API adapters, validate source contracts and scope, handle missing and stale evidence and execute mock HTTP integration tests |
 | [Your First FDE Project: A Seven-Day Challenge for RPA Developers](./seven-day-fde-project-challenge.md) | Build a small customer-facing engineering demonstration through daily deliverables, evaluation, operational documentation and an evidence-based self-assessment |
 | [How to Measure the Business Value of Agentic AI Beyond FTE Savings](./measure-agentic-ai-business-value.md) | Distinguish released capacity from financial savings and measure quality, service, risk and commercial outcomes through a worked value assessment |
-| [The Economics of an AI Agent: From Token Costs to Break-even](./ai-agent-economics.md) | Calculate model, labour, tool and risk-adjusted economic costs, compare architectures and run a tested break-even calculator |
-| [How to Build an AI Benefits Realisation Framework](./ai-benefits-realisation-framework.md) | Establish benefit ownership, baseline contracts, attribution and verification with reusable registers and a three-period worked example |
+| [The Economics of an AI Agent: From Token Costs to Break-even](./ai-agent-economics.md) | Estimate a business case using the developer calculator; distinguish capacity, economic value and cash |
+| [How to Prove Your AI Solution Delivers Value](./ai-benefits-realisation-framework.md) | Compare actual pilot outcomes with the original forecast using the same calculator |
+| [When a Successful AI Pilot Should NOT Be Scaled](./when-not-to-scale-ai-pilot.md) | Interpret pilot evidence and present a scale, redesign, pause or stop recommendation to leadership |
 
 ## What I am building
 
@@ -55,15 +60,7 @@ I explore those questions in this repository through practical resources, origin
 
 ## Coming next
 
-*Business Value and Economics of Agentic AI*
-
-Building intelligent systems is only part of enterprise transformation. I am now exploring how to measure their business value, understand their economics and make evidence-led decisions about scaling them.
-
-| Upcoming article | What you will learn |
-|---|---|
-| When a Successful AI Pilot Should NOT Be Scaled | Make investment decisions using economics, evidence and risk |
-
-*My focus is on connecting engineering decisions to sustainable enterprise value.*
+I am focusing on developer-friendly tools and practical engineering resources. The business-value series is designed around one shared calculator; further document intelligence topics will follow the next editorial review.
 
 ## Hands-on engineering
 

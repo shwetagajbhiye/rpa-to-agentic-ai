@@ -38,6 +38,7 @@ I explore those questions in this repository through practical resources, origin
 | [How a Forward Deployed Engineer Takes an AI Prototype to an Enterprise Pilot](./fde-prototype-to-enterprise-pilot.md) | Resolve enterprise delivery blockers, stage deployment, assess release evidence and prepare operational handover |
 | [How to Validate Enterprise Integrations Before Building an AI Agent](./validate-enterprise-integrations.md) | Build read-only API adapters, validate source contracts and scope, handle missing and stale evidence and execute mock HTTP integration tests |
 | [Your First FDE Project: A Seven-Day Challenge for RPA Developers](./seven-day-fde-project-challenge.md) | Build a small customer-facing engineering demonstration through daily deliverables, evaluation, operational documentation and an evidence-based self-assessment |
+| [How to Measure the Business Value of Agentic AI Beyond FTE Savings](./measure-agentic-ai-business-value.md) | Distinguish released capacity from financial savings and measure quality, service, risk and commercial outcomes through a worked value assessment |
 
 ## What I am building
 
@@ -58,7 +59,6 @@ Building intelligent systems is only part of enterprise transformation. I am now
 
 | Upcoming article | What you will learn |
 |---|---|
-| How to Measure the Business Value of Agentic AI Beyond FTE Savings | Measure capacity, quality, risk and operational outcomes |
 | The Economics of an AI Agent: From Token Costs to Break-even | Calculate total operating costs, unit economics and break-even |
 | How to Build an AI Benefits Realisation Framework | Establish baselines, benefit ownership and measurable outcomes |
 | When a Successful AI Pilot Should NOT Be Scaled | Make investment decisions using economics, evidence and risk |

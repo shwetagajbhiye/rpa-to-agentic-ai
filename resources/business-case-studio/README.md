@@ -1,10 +1,12 @@
 # AI Business Case Studio | product and methodology review
 
+> **Optional advanced reference.** Start with the [developer calculator](../../docs/business-case-calculator/index.html). This retained model is not a prerequisite. Its detailed Excel companion remains a separate review artifact; the simplified calculator is the primary experience.
+
 Status: v0.3 review prototype. Not a released enterprise financial product. The Agentic Transition, Shweta Gajbhiye.
 
 ## Try the standalone tool
 
-[HTML application](../../docs/business-case-calculator/index.html) (GitHub displays the source; use Download raw file, save as index.html and open in a current browser). The single HTML file embeds all calculation and interface code. No Python, model key, backend or internet connection is required after downloading it.
+[HTML application](../../docs/business-case-calculator/advanced.html) (GitHub displays the source; use Download raw file, save as index.html and open in a current browser). The single HTML file embeds all calculation and interface code. No Python, model key, backend or internet connection is required after downloading it.
 
 [Engine source](../../docs/business-case-calculator/engine.js) | [Verification script](../../docs/business-case-calculator/verify.cjs).
 

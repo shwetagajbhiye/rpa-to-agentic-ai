@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; img-src data:; object-src 'none'; base-uri 'none'; form-action 'none'"><title>Benefits Realisation Workbench | The Agentic Transition</title>
+<style>
+:root{color-scheme:light;--ink:#182321;--muted:#52615d;--green:#17634c;--line:#dce5e0;--bg:#f4f7f5}*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--bg)}header,main,footer{max-width:1280px;margin:auto;padding:24px}h1{font-size:clamp(30px,5vw,44px);letter-spacing:-.04em;line-height:1.12;margin:10px 0}h2{font-size:24px;line-height:1.25;letter-spacing:-.02em;margin:0 0 12px}h3{font-size:19px;margin:18px 0 10px}p{margin:8px 0 14px}.eyebrow{font-weight:650;color:var(--green)}.muted,small{color:var(--muted);font-size:16px}.panel{padding:22px;background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:16px}.notice{padding:12px 16px;background:#faf7ef;border-left:4px solid #ab8249}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}.field{display:flex;flex-direction:column;gap:5px;min-width:0}.field label{font-weight:550}.field input,.field select,.field textarea{width:100%;min-width:0;padding:9px;border:1px solid #bfcfc6;border-radius:7px;background:white;color:var(--ink);font:inherit}button{font:inherit;font-weight:600;padding:10px 14px;border:1px solid #cbd9d0;border-radius:8px;background:white;color:var(--ink);cursor:pointer}button.primary{background:var(--green);color:white;border-color:var(--green)}button:disabled{opacity:.5;cursor:not-allowed}:focus-visible{outline:3px solid #91c7af;outline-offset:3px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:16px}th,td{text-align:left;padding:10px;vertical-align:top;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}th{background:#f4f7f5}td.num,th.num{text-align:right;white-space:nowrap}.metric{border:1px solid var(--line);border-radius:10px;padding:14px}.metric strong{display:block;font-size:25px;letter-spacing:-.03em}.metric span{color:var(--muted)}.hidden{display:none!important}.error{color:#922d2d;background:#fff2ef;padding:12px;border:1px solid #e8b9b4;border-radius:8px}.warn{color:#925217}.positive{color:var(--green)}.negative{color:#922d2d}details{border-top:1px solid var(--line);padding-top:10px;margin-top:14px}summary{cursor:pointer;font-weight:650}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px}.chart{overflow:auto}.chart svg{display:block;min-width:780px;width:100%;height:auto}.hint{border-top:1px solid var(--line);padding-top:12px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}@media(max-width:650px){header,main,footer{padding:16px}.panel{padding:15px}}@media print{body{background:white}header,main,footer{padding:0}.actions,.editor,#status,#error,#selftest{display:none!important}.panel{break-inside:avoid;border:1px solid #aaa}.tablewrap{overflow:visible}table{font-size:12px}.chart svg{min-width:0}}
+</style></head>
+<body><header><div class="eyebrow">THE AGENTIC TRANSITION · SHWETA GAJBHIYE</div><h1>Benefits Realisation Workbench</h1><p>Track the business outcomes for which an enterprise invested. Preserve the original commitment, challenge attribution and make the evidence gaps visible.</p><p class="notice"><strong>Review prototype v0.1 · USD only.</strong> The initial example is synthetic, including its approvals. Review records are local declarations, not authenticated sign-offs. No automatic storage, network calls, registration or live enterprise data. Save the journal before closing. Use authorized evidence references, not sensitive source records.</p>
+<div class="actions"><button id="loadSample">Restore fictional example</button><button id="empty">Start empty portfolio</button><button id="draftImport" class="primary">Import Studio draft forecast</button><button id="journalImport">Import saved journal</button><input id="file" class="hidden" type="file" accept=".json,application/json"><button id="journalExport">Export journal JSON</button><button id="csvExport">Export project report CSV</button><button id="print">Print / save PDF</button></div><p id="status" role="status" class="muted"></p><div id="error" class="error hidden" role="alert"></div></header>
+<main><section class="panel"><h2>Read first: measurement and reporting assumptions</h2><p><strong>Forecast:</strong> import a v3 USD Business Case Studio draft. Recalculation checks every exported period and setup cost; record a local approval before reporting. Original targets remain fixed. Reforecasts are separate and can be recorded only before an observation is entered in this journal.</p><p><strong>Capacity:</strong> (eligible cases × original baseline minutes − actual total active minutes) / 60 gives observed hours. Replace baseline minutes with the approved period comparator for attributable hours. <strong>Quality:</strong> final correct cases / eligible cases × 100 minus the original or adjusted comparator rate, in percentage points. Zero eligible cases means quality is undefined. Rate changes are not added across months.</p><p><strong>Cash:</strong> gross incremental cash benefits minus incremental cash expenses, including setup in month zero. Record observed and attributable gross benefits/expenses separately. Gross paid labour displacement is a subset of gross cash benefit, never additive. No value is automatically assigned to released hours or expected risk loss.</p><p><strong>Verification:</strong> a local reviewer accepts the attributable estimate, with observation and attribution evidence and a comparator or finance reference. Corrections preserve the journal and clear the current period's verification. Blank is unavailable, zero is a supported zero. Mandatory controls remain separate. Portfolio rows are not summed across projects because populations and benefits may overlap.</p></section>
+<section class="panel"><h2>1. Portfolio view</h2><p class="muted">Select a project to review. Synthetic and user-supplied records are labelled separately. Each project's cutoff is capped by its own horizon; no cross-project financial totals.</p><div id="portfolio" class="tablewrap"></div><div class="grid editor" id="selection"></div></section>
+<div id="projectContent">
+<section class="panel"><h2>2. Original business case and approval record</h2><div id="approvalView"></div><div id="approvalEdit" class="editor"></div><details><summary>Original imported assumptions and monthly forecast (read-only view)</summary><pre id="originalJson"></pre></details></section>
+<div id="reportContent">
+<section class="panel"><h2>3. Project performance through reporting cutoff</h2><div id="context" class="muted"></div><div id="metrics" class="grid"></div><h3>Capacity: original forecast versus locally verified hours</h3><div class="chart" id="chart"></div><p class="muted">Missing verification is a gap, not a zero-height actual. Exact values, including adverse outcomes, are shown in the period table.</p><div class="tablewrap" id="periodTable"></div></section>
+<section class="panel"><h2>4. Cash reconciliation</h2><p class="muted">Gross labour cash is shown as a component only. The net attributed cash result becomes locally verified only after finance review. Complete cash coverage includes setup month zero.</p><div id="cashTable" class="tablewrap"></div></section>
+<section class="panel editor"><h2>5. Enter reporting evidence</h2><div class="grid" id="periodPicker"></div><div id="periodState"></div><details open><summary>Reforecast before first observation</summary><p class="muted">Leave an unchanged or unavailable target blank. Each saved reforecast replaces the current revised view, not the original forecast; previous revisions remain in the journal.</p><div id="reforecastForm"></div></details><details open><summary>Observed results and attribution</summary><p class="muted">Save a full observation revision. Leave unknown values blank; enter zero deliberately. Include all active effort and final dispositions, even manual fallback. Month zero records setup expenditure only.</p><div id="observationForm"></div></details><details open><summary>Record local verification</summary><p class="muted">Verification accepts the current attributable result, not an arbitrary replacement value. The reviewer must check the referenced evidence outside this tool.</p><div id="verificationForm"></div></details><details open><summary>Corrective action</summary><div id="actionForm"></div></details></section>
+<section class="panel"><h2>6. Evidence and review history</h2><p class="muted">Current evidence, reviewer references and actions remain traceable to journal entries. A downloadable journal is not a tamper-proof audit system.</p><div id="evidenceTable" class="tablewrap"></div><details><summary>All journal entries for this project</summary><pre id="history"></pre></details></section>
+</div></div>
+<section class="panel"><h2>Validation and scope</h2><p>This version supports the Studio-derived capacity, final correctness and net incremental cash measures. It does not yet provide user-defined service metrics, enterprise authentication, immutable audit storage, independent financial assurance, or an Excel benefits workbook. An approval reference is not proof of authorization.</p><button id="selftest">Run Workbench checks</button><div id="testresults" role="status"></div></section></main><footer>The Agentic Transition · Independent, vendor-neutral learning resource</footer>
+<script>
+function sample(){
+  const path=(share,minutes,correct,loss)=>({share,minutes,correct,loss});
+  // Fictional USD planning inputs, not currency conversions or market benchmarks.
+  const common={adoption:80,ramp:3,calls:2,input:2500,cached:0,output:500,inputPrice:2,cachedPrice:0.5,outputPrice:8,tools:0.05,otherVariable:0,fixed:600,setup:6000,cashPercent:0,cashRate:40,extraLabourRate:0,margin:0,gate:"Open",evidence:"Illustrative"};
+  return {version:2,project:"Order investigation (synthetic USD example)",currency:"USD",volume:1000,growth:0,horizon:12,discount:10,labour:30,fteHours:160,baseline:{minutes:12,correct:89.5,loss:20,variable:0,fixed:0},options:[
+    {...common,name:"Traditional RPA",adoption:60,calls:0,tools:0.04,fixed:300,setup:3000,paths:[path(55,0,96,20),path(25,5,95,20),path(20,14,89.5,20)]},
+    {...common,name:"AI copilot",adoption:80,calls:1,tools:0.03,fixed:350,setup:2500,paths:[path(0,0,100,20),path(85,8,95,20),path(15,14,89.5,20)]},
+    {...common,name:"Hybrid RPA + AI",paths:[path(20,0,95,20),path(65,7,96,20),path(15,16,89.5,20)]},
+    {...common,name:"Agentic AI",adoption:85,calls:5,input:6000,output:1000,tools:0.15,fixed:900,setup:10000,paths:[path(40,0,93,30),path(45,8,95,30),path(15,18,89.5,20)]}
+  ]};
+}
+
+function validate(s){
+  function n(v,min,max,key,integer=false){if(typeof v!=="number"||!Number.isFinite(v)||v<min||v>max||(integer&&!Number.isInteger(v)))throw Error("Invalid "+key);}
+  function label(v,key){if(typeof v!=="string"||!v.trim()||v.length>100)throw Error("Invalid "+key);}
+  function money(v,key){n(v,0,1e12,key);}
+  function rate(v,key){n(v,0,100,key);}
+  if(!s||s.version!==2)throw Error("Unsupported case schema");
+  label(s.project,"project");if(s.currency!=="USD")throw Error("Only USD cases (schema version 2) are supported; do not relabel old currency values.");
+  n(s.volume,0,1e9,"monthly volume",true);n(s.growth,-90,200,"annual growth");n(s.horizon,1,60,"horizon",true);n(s.discount,0,100,"discount rate");money(s.labour,"labour rate");n(s.fteHours,1,744,"productive FTE hours");
+  const b=s.baseline;n(b.minutes,0,10080,"baseline minutes");rate(b.correct,"baseline correctness");["loss","variable","fixed"].forEach(k=>money(b[k],"baseline "+k));
+  if(!Array.isArray(s.options)||s.options.length!==4)throw Error("Four candidate architectures required");
+  const names=new Set();for(const o of s.options){label(o.name,"architecture");if(names.has(o.name))throw Error("Duplicate architecture name");names.add(o.name);rate(o.adoption,"adoption");n(o.ramp,0,60,"ramp months",true);["calls","input","cached","output"].forEach(k=>n(o[k],0,1e9,k));["inputPrice","cachedPrice","outputPrice","tools","otherVariable","fixed","setup","cashRate","extraLabourRate","margin"].forEach(k=>money(o[k],k));rate(o.cashPercent,"cash conversion");if(!["Open","Pass","Fail"].includes(o.gate)||!["Illustrative","Estimated","Measured"].includes(o.evidence))throw Error("Invalid evidence or gate status");if(!Array.isArray(o.paths)||o.paths.length!==3)throw Error("Three processing paths required");let sum=0;for(const p of o.paths){rate(p.share,"path share");sum+=p.share;n(p.minutes,0,10080,"path minutes");rate(p.correct,"path correctness");money(p.loss,"residual loss per incorrect outcome");}if(Math.abs(sum-100)>1e-7)throw Error(o.name+": path shares must sum to 100%");}
+  return s;
+}
+
+function unit(s,o,adoption){
+  const b=s.baseline,a=adoption/100;
+  const minutes=o.paths.reduce((v,p)=>v+p.share/100*p.minutes,0);
+  const correct=o.paths.reduce((v,p)=>v+p.share/100*p.correct/100,0);
+  const loss=o.paths.reduce((v,p)=>v+p.share/100*(1-p.correct/100)*p.loss,0);
+  const tokens=o.calls*(o.input*o.inputPrice+o.cached*o.cachedPrice+o.output*o.outputPrice)/1e6;
+  return {minutes:(1-a)*b.minutes+a*minutes,correct:(1-a)*b.correct/100+a*correct,loss:(1-a)*(1-b.correct/100)*b.loss+a*loss,tokens:a*tokens,tools:a*o.tools,other:(1-a)*b.variable+a*o.otherVariable};
+}
+
+function project(s,o){
+  const b=s.baseline,baselineUnit=b.minutes*s.labour/60+b.variable+(1-b.correct/100)*b.loss;
+  const result={name:o.name,gate:o.gate,evidence:o.evidence,setup:o.setup,rows:[],baselineTco:0,tco:o.setup,cashBenefits:0,cashExpenses:o.setup,npv:-o.setup,cash:-o.setup,eligible:0,correct:0,released:0,displaced:0,parts:{labour:0,model:0,tools:0,other:0,fixed:0,loss:0,setup:o.setup}};
+  let lastNegative=o.setup>0?0:-1;
+  for(let m=1;m<=s.horizon;m++){
+    const volume=Math.round(s.volume*Math.pow(1+s.growth/100,(m-1)/12));
+    const adoption=o.adoption*(o.ramp?Math.min(1,m/o.ramp):1);
+    const u=unit(s,o,adoption);
+    const baseline=volume*baselineUnit+b.fixed,labour=volume*u.minutes*s.labour/60,model=volume*u.tokens,tools=volume*u.tools,other=volume*u.other,loss=volume*u.loss,tech=model+tools+other+o.fixed,baselineTech=volume*b.variable+b.fixed;
+    const total=labour+tech+loss,hrs=volume*(b.minutes-u.minutes)/60,displaced=Math.max(0,hrs)*o.cashPercent/100;
+    const deltaTech=tech-baselineTech,margin=volume*adoption/100*o.margin,extraLabour=Math.max(0,-hrs)*o.extraLabourRate;
+    const benefits=displaced*o.cashRate+Math.max(0,-deltaTech)+margin,expenses=Math.max(0,deltaTech)+extraLabour;
+    const cash=benefits-expenses;result.cash+=cash;result.npv+=cash/Math.pow(1+s.discount/100,m/12);
+    if(result.cash < -1e-7)lastNegative=m;
+    result.baselineTco+=baseline;result.tco+=total;result.cashBenefits+=benefits;result.cashExpenses+=expenses;result.eligible+=volume;result.correct+=volume*u.correct;result.released+=hrs;result.displaced+=displaced;
+    for(const [k,v] of Object.entries({labour,model,tools,other,fixed:o.fixed,loss}))result.parts[k]+=v;
+    result.rows.push({month:m,volume,adoption,baseline,total,labour,model,tools,other,fixed:o.fixed,loss,correct:volume*u.correct,hours:hrs,displaced,benefits,expenses,cash,cumulative:result.cash});
+  }
+  const u=unit(s,o,o.adoption),candidateUnit=u.minutes*s.labour/60+u.tokens+u.tools+u.other+u.loss,delta=baselineUnit-candidateUnit,fixed=o.fixed-b.fixed+o.setup/s.horizon;
+  result.economicAdvantage=result.baselineTco-result.tco;
+  result.roi=result.cashExpenses>0?result.cash/result.cashExpenses*100:null;
+  result.payback=lastNegative===s.horizon?null:lastNegative+1;
+  result.costPerCorrect=result.correct>0?result.tco/result.correct:null;
+  result.correctRate=result.eligible>0?result.correct/result.eligible*100:null;
+  result.parity=delta>1e-9?Math.max(0,Math.ceil(fixed/delta-1e-9)):Math.abs(delta)<=1e-9&&fixed<=0?0:null;
+  return result;
+}
+
+function calculate(s){validate(s);return s.options.map(o=>project(s,o));}
+
+function sensitivity(s,index){
+  const base=calculate(s)[index];
+  const drivers=[
+    ["Starting volume",x=>x.volume=Math.round(x.volume*0.8),x=>x.volume=Math.round(x.volume*1.2)],
+    ["Mature adoption",x=>x.options[index].adoption*=0.8,x=>x.options[index].adoption=Math.min(100,x.options[index].adoption*1.2)],
+    ["Review effort",x=>x.options[index].paths[1].minutes*=0.8,x=>x.options[index].paths[1].minutes*=1.2],
+    ["Token rates",x=>["inputPrice","cachedPrice","outputPrice"].forEach(k=>x.options[index][k]*=0.8),x=>["inputPrice","cachedPrice","outputPrice"].forEach(k=>x.options[index][k]*=1.2)],
+    ["Fixed operating cost",x=>x.options[index].fixed*=0.8,x=>x.options[index].fixed*=1.2],
+    ["Cash conversion",x=>x.options[index].cashPercent=Math.max(0,x.options[index].cashPercent-20),x=>x.options[index].cashPercent=Math.min(100,x.options[index].cashPercent+20)]
+  ];
+  return drivers.map(([name,lo,hi])=>{let a=JSON.parse(JSON.stringify(s)),b=JSON.parse(JSON.stringify(s));lo(a);hi(b);try{return {name,low:calculate(a)[index].npv,high:calculate(b)[index].npv,base:base.npv};}catch{return {name,low:null,high:null,base:base.npv};}}).sort((a,b)=>Math.abs((b.high??b.base)-(b.low??b.base))-Math.abs((a.high??a.base)-(a.low??a.base)));
+}
+
+function runTests(){
+  const results=[];const near=(a,b)=>{if(Math.abs(a-b)>1e-6*Math.max(1,Math.abs(b)))throw Error(a+" != "+b);};const eq=(a,b)=>{if(a!==b)throw Error(a+" != "+b);};
+  function test(name,fn){try{fn();results.push({name,pass:true});}catch(e){results.push({name,pass:false,error:e.message});}}
+  function one(change){const s=sample();s.horizon=1;s.options[0].ramp=0;change(s,s.options[0]);return [s,calculate(s)[0]];}
+  test("Zero adoption preserves baseline effort and quality",()=>{const [s,r]=one((s,o)=>o.adoption=0);near(r.released,0);near(r.correctRate,s.baseline.correct);near(r.rows[0].loss,s.volume*(1-s.baseline.correct/100)*s.baseline.loss);near(r.rows[0].model,0);});
+  test("Full adoption weights path quality and effort",()=>{const [s,r]=one((s,o)=>{o.adoption=100;o.paths=[{share:50,minutes:0,correct:90,loss:100},{share:30,minutes:10,correct:80,loss:200},{share:20,minutes:20,correct:100,loss:0}];});near(r.correctRate,89);near(r.rows[0].labour,3500);near(r.rows[0].loss,17000);});
+  test("Nonadoption retains baseline variable costs",()=>{const [s,r]=one((s,o)=>{s.baseline.variable=2;o.adoption=50;o.otherVariable=6;});near(r.rows[0].other,4000);});
+  test("Cached, uncached and output token pricing",()=>{const [s,r]=one((s,o)=>{o.adoption=100;o.calls=2;o.input=1000;o.cached=2000;o.output=500;o.inputPrice=200;o.cachedPrice=50;o.outputPrice=800;});near(r.rows[0].model,1400);});
+  test("Shares must add to 100",()=>{let s=sample();s.options[0].paths[0].share=0;let bad=false;try{calculate(s);}catch{bad=true;}eq(bad,true);});
+  test("Invalid negative, nonfinite and missing values rejected",()=>{for(const v of [-1,Infinity,NaN,undefined]){let s=sample();s.volume=v;let bad=false;try{calculate(s);}catch{bad=true;}eq(bad,true);}});
+  test("Zero volume still incurs fixed and setup",()=>{const [s,r]=one((s,o)=>s.volume=0);near(r.tco,s.options[0].fixed+s.options[0].setup);eq(r.costPerCorrect,null);eq(r.correctRate,null);});
+  test("Released capacity does not create cash automatically",()=>{const [s,r]=one((s,o)=>{o.cashPercent=0;o.margin=0;});eq(r.cashBenefits,0);if(r.released<=0)throw Error("Expected released capacity");});
+  test("Cash displacement limited to configured fraction",()=>{const [s,r]=one((s,o)=>o.cashPercent=25);near(r.displaced,r.released*.25);near(r.cashBenefits,r.displaced*s.options[0].cashRate);});
+  test("Slower process adds cash cost only at entered rate",()=>{const [s,r]=one((s,o)=>{o.adoption=100;o.paths.forEach(p=>p.minutes=24);o.extraLabourRate=500;});near(r.released,-200);near(r.cashExpenses,s.options[0].setup+s.options[0].fixed+1000*s.options[0].tools+100000);});
+  test("Cash reconciliation and NPV at zero discount",()=>{let s=sample();s.discount=0;let r=calculate(s)[2];near(r.cash,r.cashBenefits-r.cashExpenses);near(r.npv,r.cash);});
+  test("NPV discounts month-end flow",()=>{const [s,r]=one((s,o)=>{s.discount=12;});near(r.npv,-r.setup+r.rows[0].cash/Math.pow(1.12,1/12));});
+  test("Ramp affects coverage and model spend",()=>{let s=sample();s.horizon=3;let r=calculate(s)[2];near(r.rows[0].adoption,80/3);near(r.rows[2].adoption,80);near(r.rows[0].model*3,r.rows[2].model);});
+  test("Growth changes later volume",()=>{let s=sample();s.growth=100;s.horizon=13;let r=calculate(s)[0];eq(r.rows[12].volume,2000);});
+  test("Setup excluded from recurring cash, included once in TCO",()=>{let s=sample();let r=calculate(s)[2];near(r.tco,r.setup+r.rows.reduce((v,m)=>v+m.total,0));near(r.cash,-r.setup+r.rows.reduce((v,m)=>v+m.cash,0));});
+  test("Payback after last negative month",()=>{const [s,r]=one((s,o)=>{o.setup=100;o.fixed=0;o.tools=0;o.adoption=100;o.margin=1;});eq(r.payback,1);});
+  test("No payback with negative end balance",()=>{let r=calculate(sample())[2];eq(r.payback,null);});
+  test("Zero incremental expense produces undefined ROI",()=>{const [s,r]=one((s,o)=>{o.setup=0;o.fixed=0;o.tools=0;o.adoption=0;});eq(r.roi,null);eq(r.payback,0);});
+  test("Break-even exact simple boundary",()=>{const [s,r]=one((s,o)=>{s.baseline={minutes:12,correct:100,loss:0,variable:0,fixed:0};o.adoption=100;o.paths=[{share:100,minutes:6,correct:100,loss:0},{share:0,minutes:0,correct:100,loss:0},{share:0,minutes:0,correct:100,loss:0}];o.setup=0;o.fixed=300;o.tools=0;});eq(r.parity,100);});
+  test("Zero correct outcomes leaves unit cost undefined",()=>{const [s,r]=one((s,o)=>{o.adoption=100;o.paths.forEach(p=>p.correct=0);});eq(r.costPerCorrect,null);});
+  test("Cost composition reconciles with total",()=>{for(const r of calculate(sample()))near(Object.values(r.parts).reduce((a,b)=>a+b,0),r.tco);});
+  test("Scenario sensitivity does not mutate inputs",()=>{const s=sample(),before=JSON.stringify(s);eq(sensitivity(s,2).length,6);eq(JSON.stringify(s),before);});
+  test("Invalid evidence gate rejected",()=>{let s=sample();s.options[0].gate="Automatic";let bad=false;try{calculate(s);}catch{bad=true;}eq(bad,true);});
+  test("USD-only schema rejects legacy and non-USD inputs",()=>{for(const change of [s=>s.version=1,s=>s.currency="INR",s=>s.currency="EUR"]){const s=sample();change(s);let bad=false;try{calculate(s);}catch{bad=true;}eq(bad,true);}});
+  test("USD sample baseline hand calculation",()=>{near(calculate(sample())[2].baselineTco,97200);});
+  test("USD hybrid mature month independently calculated",()=>{const m=calculate(sample())[2].rows[2];near(m.adoption,80);near(m.labour,3980);near(m.model,14.4);near(m.tools,40);near(m.loss,1248);near(m.total,5882.4);near(m.cash,-654.4);near(m.hours,67.33333333333333);near(m.correct,937.6);});
+  test("USD sample annual horizon cost and cash reconcile to separate hand totals",()=>{const r=calculate(sample());const expected=[[71295,-6864],[82375.2,-7043.2],[79406.4,-13798.4],[91165.5,-23137.5]];r.forEach((v,i)=>{near(v.tco,expected[i][0]);near(v.cash,expected[i][1]);});});
+  return results;
+}
+
+
+function setupKeys(){return ["discovery","build","integration","evaluation","security","training","transition","other"];}
+
+function fixedKeys(){return ["licences","hosting","storage","monitoring","support","governance","other"];}
+
+function copyCase(s){return JSON.parse(JSON.stringify(s));}
+
+function upgradeCase(s){
+  const c=copyCase(s);c.version=3;
+  c.provenance=c.provenance||{};
+  for(const o of c.options){
+    if(!o.setupItems)o.setupItems=Object.fromEntries(setupKeys().map(k=>[k,k==="other"?o.setup:0]));
+    if(!o.fixedItems)o.fixedItems=Object.fromEntries(fixedKeys().map(k=>[k,k==="other"?o.fixed:0]));
+    if(!o.models)o.models=[{label:"Effective model 1",calls:o.calls,input:o.input,cached:o.cached,output:o.output,inputPrice:o.inputPrice,cachedPrice:o.cachedPrice,outputPrice:o.outputPrice},{label:"Effective model 2",calls:0,input:0,cached:0,output:0,inputPrice:0,cachedPrice:0,outputPrice:0}];
+  }
+  return c;
+}
+
+function blankCase(){
+  const s=upgradeCase(sample());s.project="";
+  for(const k of ["volume","growth","horizon","discount","labour","fteHours"])s[k]=null;
+  for(const k of Object.keys(s.baseline))s.baseline[k]=null;
+  for(const o of s.options){for(const k of ["adoption","ramp","tools","otherVariable","cashPercent","cashRate","extraLabourRate","margin"])o[k]=null;
+    for(const k of setupKeys())o.setupItems[k]=null;
+    for(const k of fixedKeys())o.fixedItems[k]=null;
+    for(const p of o.paths)for(const k of Object.keys(p))p[k]=null;
+    for(const m of o.models)for(const k of ["calls","input","cached","output","inputPrice","cachedPrice","outputPrice"])m[k]=null;
+    o.evidence="Estimated";o.gate="Open";
+  }return s;
+}
+
+function detailedSample(){
+  const s=upgradeCase(sample());
+  // Illustrative breakdowns sum to the previously reviewed totals.
+  const setup=[[300,900,600,300,250,250,200,200],[250,700,500,300,250,250,150,100],[600,1600,1400,800,600,400,300,300],[1000,2800,2300,1300,1000,600,500,500]];
+  const fixed=[[70,40,10,30,100,30,20],[70,50,10,40,120,40,20],[100,100,30,70,200,70,30],[150,150,50,100,300,100,50]];
+  s.options.forEach((o,i)=>{o.setupItems=Object.fromEntries(setupKeys().map((k,j)=>[k,setup[i][j]]));o.fixedItems=Object.fromEntries(fixedKeys().map((k,j)=>[k,fixed[i][j]]));});
+  return s;
+}
+
+function scenarioSet(s){
+  const base=copyCase(s),down=copyCase(s),up=copyCase(s);
+  down.volume=Math.round(s.volume*.8);up.volume=Math.round(s.volume*1.2);
+  for(const o of down.options){o.adoption*=.8;o.paths[1].minutes*=1.2;for(const k of fixedKeys())o.fixedItems[k]*=1.2;for(const k of setupKeys())o.setupItems[k]*=1.2;for(const m of o.models)for(const k of ["inputPrice","cachedPrice","outputPrice"])m[k]*=1.2;}
+  for(const o of up.options){o.adoption=Math.min(100,o.adoption*1.2);o.paths[1].minutes*=.8;for(const k of fixedKeys())o.fixedItems[k]*=.8;for(const k of setupKeys())o.setupItems[k]*=.8;for(const m of o.models)for(const k of ["inputPrice","cachedPrice","outputPrice"])m[k]*=.8;}
+  return {base,pessimistic:down,optimistic:up};
+}
+
+function detailedValidate(s){
+  if(!s||s.version!==3||s.currency!=="USD")throw Error("USD detailed case schema 3 required");
+  const n=(v,k,max=1e12)=>{if(typeof v!=="number"||!Number.isFinite(v)||v<0||v>max)throw Error("Complete valid input: "+k);return v;};
+  if(!s.provenance||typeof s.provenance!=="object"||Array.isArray(s.provenance))throw Error("Assumption provenance object required");
+  if(Object.keys(s.provenance).length>1000)throw Error("Too many evidence records");
+  for(const [key,v] of Object.entries(s.provenance)){if(!/^(?:volume|growth|horizon|discount|labour|fteHours|baseline\.[a-zA-Z]+|options\.[0-3]\.(?:[a-zA-Z]+|(?:setupItems|fixedItems)\.[a-zA-Z]+|paths\.[0-2]\.[a-zA-Z]+|models\.[0-1]\.[a-zA-Z]+))$/.test(key)||!v||!["Unknown","Illustrative","Estimated","Measured"].includes(v.status)||typeof v.owner!=="string"||typeof v.source!=="string"||v.owner.length>200||v.source.length>500)throw Error("Invalid assumption evidence record");}
+  const c=copyCase(s);c.version=2;
+  if(!Array.isArray(c.options)||c.options.length!==4)throw Error("Four architectures required");
+  for(const o of c.options){
+    o.setup=setupKeys().reduce((sum,k)=>sum+n(o.setupItems?.[k],"setup "+k),0);
+    o.fixed=fixedKeys().reduce((sum,k)=>sum+n(o.fixedItems?.[k],"fixed "+k),0);
+    if(!Array.isArray(o.models)||o.models.length!==2)throw Error("Two model lines required");
+    let token=0;
+    for(const m of o.models){
+      if(typeof m.label!=="string"||!m.label.trim()||m.label.length>100)throw Error("Model label required");
+      for(const k of ["calls","input","cached","output"])n(m[k],m.label+" "+k,1e9);
+      for(const k of ["inputPrice","cachedPrice","outputPrice"])n(m[k],m.label+" "+k);
+      token+=m.calls*(m.input*m.inputPrice+m.cached*m.cachedPrice+m.output*m.outputPrice)/1e6;
+    }
+    // Core engine receives one equivalent cost per assisted case. No double counting.
+    o.calls=1;o.input=1e6;o.cached=0;o.output=0;o.inputPrice=token;o.cachedPrice=0;o.outputPrice=0;
+  }
+  return validate(c);
+}
+
+function detailedCalculate(s){return calculate(detailedValidate(s));}
+
+function detailedSensitivity(s,index){
+  const base=detailedCalculate(s)[index],drivers=[
+    ["Starting volume",x=>x.volume=Math.round(x.volume*.8),x=>x.volume=Math.round(x.volume*1.2)],
+    ["Mature adoption",x=>x.options[index].adoption*=.8,x=>x.options[index].adoption=Math.min(100,x.options[index].adoption*1.2)],
+    ["Review effort",x=>x.options[index].paths[1].minutes*=.8,x=>x.options[index].paths[1].minutes*=1.2],
+    ["Token rates",x=>x.options[index].models.forEach(m=>["inputPrice","cachedPrice","outputPrice"].forEach(k=>m[k]*=.8)),x=>x.options[index].models.forEach(m=>["inputPrice","cachedPrice","outputPrice"].forEach(k=>m[k]*=1.2))],
+    ["Fixed operating cost",x=>fixedKeys().forEach(k=>x.options[index].fixedItems[k]*=.8),x=>fixedKeys().forEach(k=>x.options[index].fixedItems[k]*=1.2)],
+    ["Cash conversion",x=>x.options[index].cashPercent=Math.max(0,x.options[index].cashPercent-20),x=>x.options[index].cashPercent=Math.min(100,x.options[index].cashPercent+20)]
+  ];
+  return drivers.map(([name,lo,hi])=>{const a=copyCase(s),b=copyCase(s);lo(a);hi(b);try{return {name,low:detailedCalculate(a)[index].npv,high:detailedCalculate(b)[index].npv,base:base.npv};}catch{return {name,low:null,high:null,base:base.npv};}}).sort((a,b)=>Math.abs((b.high??b.base)-(b.low??b.base))-Math.abs((a.high??a.base)-(a.low??a.base)));
+}
+
+function extendedTests(){
+ const results=runTests();const near=(a,b)=>{if(Math.abs(a-b)>1e-7*Math.max(1,Math.abs(b)))throw Error(a+" != "+b);};const eq=(a,b)=>{if(a!==b)throw Error(a+" != "+b);};function test(name,fn){try{fn();results.push({name,pass:true});}catch(e){results.push({name,pass:false,error:e.message});}}
+ test("Detailed cost categories preserve all reviewed USD totals",()=>{const a=calculate(sample()),b=detailedCalculate(detailedSample());b.forEach((v,i)=>{near(v.tco,a[i].tco);near(v.cash,a[i].cash);near(v.npv,a[i].npv);});});
+ test("Multiple model lines add billable charges without duplication",()=>{const s=detailedSample();s.options[2].models[1]={label:"Verifier",calls:1,input:1000,cached:2000,output:500,inputPrice:2,cachedPrice:.5,outputPrice:8};const r=detailedCalculate(s)[2];near(r.parts.model,158.4+8800*.007);});
+ test("Setup item changes affect month zero once",()=>{const s=detailedSample();s.options[2].setupItems.security+=123;const r=detailedCalculate(s)[2];near(r.setup,6123);near(r.tco,79529.4);near(r.cash,-13921.4);});
+ test("Fixed item changes affect every month",()=>{const s=detailedSample();s.options[2].fixedItems.support+=10;const r=detailedCalculate(s)[2];near(r.parts.fixed,7320);near(r.cash,-13918.4);});
+ test("Blank case cannot produce numbers until completed",()=>{let bad=false;try{detailedCalculate(blankCase());}catch{bad=true;}eq(bad,true);});
+ test("Blank numeric field is not silently zero",()=>{const s=detailedSample();s.options[2].setupItems.security=null;let bad=false;try{detailedCalculate(s);}catch{bad=true;}eq(bad,true);});
+ test("Scenario copies are independent",()=>{const s=detailedSample(),set=scenarioSet(s);set.optimistic.options[2].paths[1].minutes=100;eq(set.base.options[2].paths[1].minutes,7);eq(s.options[2].paths[1].minutes,7);});
+ test("Scenario ranges calculate with shared methodology",()=>{const set=scenarioSet(detailedSample());eq(set.pessimistic.volume,800);eq(set.optimistic.volume,1200);for(const c of Object.values(set))eq(detailedCalculate(c).length,4);});
+ test("Provenance is not a financial override",()=>{const s=detailedSample();s.provenance["labour"]={owner:"Finance",source:"Illustration",status:"Measured"};near(detailedCalculate(s)[2].tco,79406.4);});
+ test("Malformed provenance rejected",()=>{const s=detailedSample();s.provenance["labour"]={owner:"Finance",source:"",status:"Verified"};let bad=false;try{detailedCalculate(s);}catch{bad=true;}eq(bad,true);});
+ test("Detailed sensitivity does not change saved case",()=>{const s=detailedSample(),before=JSON.stringify(s);eq(detailedSensitivity(s,2).length,6);eq(JSON.stringify(s),before);});
+ return results;
+}
+
+if (typeof module !== 'undefined' && module.exports) module.exports={sample,validate,calculate,sensitivity,runTests,detailedSample,blankCase,scenarioSet,detailedValidate,detailedCalculate,detailedSensitivity,extendedTests,upgradeCase,setupKeys,fixedKeys};
+
+</script>
+<script>
+function wbCopy(v){return JSON.parse(JSON.stringify(v));}
+
+function wbNeed(ok,message){if(!ok)throw Error(message);}
+
+function wbText(v,name,max=300){wbNeed(typeof v==="string"&&v.trim().length>0&&v.length<=max,name+" required (max "+max+")");return v.trim();}
+
+function wbNumber(v,name,min=-1e15,max=1e15,integer=false){wbNeed(typeof v==="number"&&Number.isFinite(v)&&v>=min&&v<=max&&(!integer||Number.isInteger(v)),name+" invalid");return v;}
+
+function wbOptional(v,name,min=-1e15,max=1e15,integer=false){return v===null?null:wbNumber(v,name,min,max,integer);}
+
+function wbEqual(a,b){return typeof a==="number"&&Number.isFinite(a)&&Math.abs(a-b)<=1e-8*Math.max(1,Math.abs(b));}
+
+function wbDraft(s,index=2,scenario="base"){
+ const r=detailedCalculate(s)[index];
+ return {schema:"agentic-transition-draft-forecast-v3",status:"DRAFT_NOT_APPROVED",project:s.project,currency:"USD",architecture:r.name,assumptions:wbCopy(s),selectedIndex:index,scenario,periods:r.rows.map(m=>({period:m.month,eligible:m.volume,adoption_percent:m.adoption,capacity_hours:m.hours,forecast_gross_labour_cash:m.displaced*s.options[index].cashRate,incremental_cash_benefits:m.benefits,incremental_cash_expenses:m.expenses,net_cash:m.cash,expected_correct:m.correct})),upfront_cash_expense:r.setup};
+}
+
+function wbValidateDraft(d){
+ wbNeed(d&&d.schema==="agentic-transition-draft-forecast-v3"&&d.status==="DRAFT_NOT_APPROVED"&&d.currency==="USD","Only Studio v3 USD draft forecasts accepted");
+ wbNumber(d.selectedIndex,"Selected architecture",0,3,true);wbNeed(["base","pessimistic","optimistic"].includes(d.scenario),"Invalid scenario");
+ const canonical=wbDraft(d.assumptions,d.selectedIndex,d.scenario);
+ wbNeed(d.project===canonical.project&&d.architecture===canonical.architecture,"Project or architecture differs from assumptions");
+ wbNeed(Array.isArray(d.periods)&&d.periods.length===canonical.periods.length,"Forecast horizon mismatch");
+ wbNeed(wbEqual(d.upfront_cash_expense,canonical.upfront_cash_expense),"Setup forecast does not reconcile");
+ canonical.periods.forEach((row,i)=>{for(const k of Object.keys(row))wbNeed(k==="period"?d.periods[i]?.[k]===row[k]:wbEqual(d.periods[i]?.[k],row[k]),"Forecast mismatch at period "+row.period+" / "+k);});
+ return canonical;
+}
+
+function wbOriginal(p,n){
+ if(n===0)return {capacity:null,quality:null,cash:-p.draft.upfront_cash_expense,labourCash:0,benefits:0,expenses:p.draft.upfront_cash_expense,eligible:null};
+ const f=p.draft.periods[n-1];return {capacity:f.capacity_hours,quality:f.eligible?f.expected_correct/f.eligible*100-p.draft.assumptions.baseline.correct:null,cash:f.net_cash,labourCash:f.forecast_gross_labour_cash,benefits:f.incremental_cash_benefits,expenses:f.incremental_cash_expenses,eligible:f.eligible};
+}
+
+function wbObs(p,n,v){
+ wbNeed(v&&typeof v==="object","Observation required");
+ const keys=["eligible","assisted","minutes","correct","comparatorMinutes","comparatorCorrect","observedBenefits","observedExpenses","attributedBenefits","attributedExpenses","labourCash"];
+ const o={};for(const k of keys){let max=k==="comparatorCorrect"?100:k==="comparatorMinutes"?10080:1e15;o[k]=wbOptional(v[k],k,0,max,["eligible","assisted","correct"].includes(k));}
+ for(const k of ["observationRef","comparatorRef","attributionRef","financeRef"]){wbNeed(typeof v[k]==="string"&&v[k].length<=300,k+" invalid");o[k]=v[k].trim();}
+ wbNeed(["Open","Pass","Fail"].includes(v.gate),"Invalid control status");o.gate=v.gate;
+ if(n===0){for(const k of keys.slice(0,6))wbNeed(o[k]===null,"Month zero is cash only");wbNeed([o.observedBenefits,o.attributedBenefits,o.labourCash].every(x=>x===null||x===0),"Month zero has setup expense only");}
+ if(o.assisted!==null||o.correct!==null||o.minutes!==null)wbNeed(o.eligible!==null,"Eligible count required for observed workload");
+ if(o.assisted!==null)wbNeed(o.assisted<=o.eligible,"Assisted cases exceed eligible");
+ if(o.correct!==null)wbNeed(o.correct<=o.eligible,"Correct cases exceed eligible");
+ if(o.eligible===0)wbNeed(o.minutes===null||o.minutes===0,"Zero volume cannot have case handling minutes");
+ if(o.attributedBenefits!==null)wbNeed(o.observedBenefits!==null&&o.attributedBenefits<=o.observedBenefits,"Attributed benefits must be within observed gross benefits");
+ if(o.attributedExpenses!==null)wbNeed(o.observedExpenses!==null&&o.attributedExpenses<=o.observedExpenses,"Attributed expense must be within observed incremental expense");
+ if(o.labourCash!==null)wbNeed(o.attributedBenefits!==null&&o.labourCash<=o.attributedBenefits,"Labour cash is a subset of gross attributed benefits, not additive");
+ return o;
+}
+
+function wbMetrics(p,n,o){
+ const b=p.draft.assumptions.baseline;
+ if(!o)return {capacity:{observed:null,attributed:null},quality:{observed:null,attributed:null},cash:{observed:null,attributed:null}};
+ const effort=n>0&&o.eligible!==null&&o.minutes!==null;
+ const quality=n>0&&o.eligible>0&&o.correct!==null;
+ return {capacity:{observed:effort?(o.eligible*b.minutes-o.minutes)/60:null,attributed:effort&&o.comparatorMinutes!==null?(o.eligible*o.comparatorMinutes-o.minutes)/60:null},quality:{observed:quality?100*o.correct/o.eligible-b.correct:null,attributed:quality&&o.comparatorCorrect!==null?100*o.correct/o.eligible-o.comparatorCorrect:null},cash:{observed:o.observedBenefits!==null&&o.observedExpenses!==null?o.observedBenefits-o.observedExpenses:null,attributed:o.attributedBenefits!==null&&o.attributedExpenses!==null?o.attributedBenefits-o.attributedExpenses:null}};
+}
+
+function wbReplay(events){
+ wbNeed(Array.isArray(events)&&events.length<=20000,"Invalid workspace journal");
+ const projects=new Map();
+ for(const e of events){
+  wbNeed(e&&typeof e==="object"&&typeof e.id==="string"&&/^P[1-9][0-9]{0,5}$/.test(e.id),"Invalid project identifier");
+  if(e.type==="ADD"){
+   wbNeed(!projects.has(e.id)&&projects.size<50,"Duplicate project or portfolio limit");
+   wbNeed(["Synthetic","User-supplied"].includes(e.mode),"Specify source mode");
+   const d=wbValidateDraft(e.draft);projects.set(e.id,{id:e.id,mode:e.mode,draft:d,approval:null,periods:{},actions:{}});continue;
+  }
+  const p=projects.get(e.id);wbNeed(p,"Unknown project");
+  if(e.type==="APPROVE"){
+   wbNeed(!p.approval,"Original approval is frozen; create a new project/version instead");
+   p.approval={owner:wbText(e.owner,"Accountable benefit owner"),ref:wbText(e.ref,"Approval reference"),date:wbText(e.date,"Approval date",10)};
+   wbNeed(/^\d{4}-\d{2}-\d{2}$/.test(e.date)&&!Number.isNaN(Date.parse(e.date))&&new Date(e.date).toISOString().slice(0,10)===e.date,"Invalid approval date");continue;
+  }
+  wbNeed(p.approval,"Record approval before reporting");
+  const n=wbNumber(e.period,"Period",0,p.draft.periods.length,true);
+  const row=p.periods[n]||(p.periods[n]={reforecasts:[],observation:null,verified:{},revision:0});
+  if(e.type==="REFORECAST"){
+   wbNeed(!row.observation,"Reforecast must be entered before the first observation; original retained");
+   const val={capacity:wbOptional(e.values?.capacity,"Reforecast capacity"),quality:wbOptional(e.values?.quality,"Reforecast quality",-100,100),cash:wbOptional(e.values?.cash,"Reforecast cash")};
+   if(n===0)wbNeed(val.capacity===null&&val.quality===null,"Month zero is cash only");
+   wbNeed(Object.values(val).some(v=>v!==null),"Enter at least one reforecast");
+   row.reforecasts.push({values:val,owner:wbText(e.owner,"Reforecast owner"),ref:wbText(e.ref,"Reforecast reference")});continue;
+  }
+  if(e.type==="OBSERVE"){
+   row.observation=wbObs(p,n,e.values);row.verified={};row.revision++;continue;
+  }
+  if(e.type==="VERIFY"){
+   wbNeed(["capacity","quality","cash"].includes(e.metric),"Unknown metric");const o=row.observation;
+   const v=wbMetrics(p,n,o)[e.metric].attributed;
+   wbNeed(o&&v!==null,"No attributable result to review");
+   wbNeed(o.observationRef&&o.attributionRef&&(e.metric==="cash"?o.financeRef:o.comparatorRef),"Missing observation, attribution or required comparator/finance evidence");
+   row.verified[e.metric]={value:v,reviewer:wbText(e.reviewer,"Designated reviewer"),ref:wbText(e.ref,"Verification reference"),revision:row.revision};continue;
+  }
+  if(e.type==="ACTION"){
+   wbNeed(["Open","Closed"].includes(e.status),"Invalid action status");
+   p.actions[n]={owner:wbText(e.owner,"Action owner"),action:wbText(e.action,"Action",500),due:wbText(e.due,"Due date",10),status:e.status};wbNeed(/^\d{4}-\d{2}-\d{2}$/.test(e.due)&&!Number.isNaN(Date.parse(e.due))&&new Date(e.due).toISOString().slice(0,10)===e.due,"Invalid due date");continue;
+  }
+  throw Error("Unknown journal event");
+ }
+ return [...projects.values()];
+}
+
+function wbSummary(p,through){
+ wbNumber(through,"Reporting cutoff",0,p.draft.periods.length,true);
+ const rows=[];for(let n=0;n<=through;n++){
+  const original=wbOriginal(p,n),r=p.periods[n]||{},metrics=wbMetrics(p,n,r.observation);
+  rows.push({n,original,reforecast:r.reforecasts?.at(-1)?.values||{},metrics,verified:r.verified||{},gate:r.observation?.gate||"Open",revision:r.revision||0,action:p.actions[n]||null});
+ }
+ const sum=(list,fn)=>list.reduce((a,b)=>a+fn(b),0);
+ const capacity=rows.filter(r=>r.n>0),cv=capacity.filter(r=>r.verified.capacity),cash=rows.filter(r=>r.verified.cash);
+ return {rows,capacityPlan:sum(capacity,r=>r.original.capacity),capacityVerified:cv.length?sum(cv,r=>r.verified.capacity.value):null,capacityCoverage:cv.length+"/"+capacity.length,cashPlan:sum(rows,r=>r.original.cash),cashVerified:cash.length===rows.length?sum(cash,r=>r.verified.cash.value):null,cashPartial:cash.length?sum(cash,r=>r.verified.cash.value):null,cashCoverage:cash.length+"/"+rows.length,qualityCoverage:capacity.filter(r=>r.verified.quality).length+"/"+capacity.length,gates:rows.filter(r=>r.n>0&&r.gate!=="Pass").length,actions:Object.values(p.actions).filter(a=>a.status==="Open").length};
+}
+
+function wbEmptyObservation(){return {eligible:null,assisted:null,minutes:null,correct:null,comparatorMinutes:null,comparatorCorrect:null,observedBenefits:null,observedExpenses:null,attributedBenefits:null,attributedExpenses:null,labourCash:null,observationRef:"",comparatorRef:"",attributionRef:"",financeRef:"",gate:"Open"};}
+
+function wbExample(){
+ const id="P1",draft=wbDraft(detailedSample()),events=[{type:"ADD",id,mode:"Synthetic",draft},{type:"APPROVE",id,owner:"SIM operations owner",ref:"SIM-APPROVAL-01",date:"2026-07-01"}];
+ const obs=(period,values)=>events.push({type:"OBSERVE",id,period,values:{...wbEmptyObservation(),observationRef:"SIM-OBS-"+period,comparatorRef:"SIM-CMP-"+period,attributionRef:"SIM-ATTR-"+period,financeRef:"SIM-FIN-"+period,...values}});
+ const review=(period,metric)=>events.push({type:"VERIFY",id,period,metric,reviewer:metric==="cash"?"SIM finance reviewer":"SIM quality/operations reviewer",ref:"SIM-REVIEW-"+period+"-"+metric});
+ obs(0,{observedBenefits:0,attributedBenefits:0,labourCash:0,observedExpenses:6200,attributedExpenses:6200});review(0,"cash");
+ events.push({type:"REFORECAST",id,period:1,values:{capacity:18,quality:1,cash:-650},owner:"SIM operations owner",ref:"SIM-REFORECAST-01"});
+ obs(1,{eligible:800,assisted:200,minutes:9600,correct:718,comparatorMinutes:12,comparatorCorrect:89.5,observedBenefits:0,observedExpenses:650,attributedBenefits:0,attributedExpenses:650,labourCash:0,gate:"Pass"});review(1,"capacity");review(1,"cash");
+ obs(2,{eligible:1000,assisted:500,minutes:10000,correct:920,comparatorMinutes:12,comparatorCorrect:89.5,observedBenefits:400,observedExpenses:700,attributedBenefits:320,attributedExpenses:700,labourCash:320,gate:"Pass"});review(2,"capacity");review(2,"quality");review(2,"cash");
+ events.push({type:"REFORECAST",id,period:3,values:{capacity:60,quality:3,cash:-100},owner:"SIM operations owner",ref:"SIM-REFORECAST-03"});
+ obs(3,{eligible:1200,assisted:900,minutes:9600,correct:1128,comparatorMinutes:11,comparatorCorrect:91,observedBenefits:600,observedExpenses:750,attributedBenefits:480,attributedExpenses:750,labourCash:480,financeRef:"",gate:"Open"});review(3,"capacity");review(3,"quality");
+ events.push({type:"ACTION",id,period:3,owner:"SIM finance owner",action:"Reconcile payroll displacement and obtain local control sign-off",due:"2026-10-15",status:"Open"});
+ return events;
+}
+
+function wbTests(){
+ const results=[];function test(name,fn){try{fn();results.push({name,pass:true});}catch(e){results.push({name,pass:false,error:e.message});}}const eq=(a,b)=>wbNeed(a===b,a+" != "+b),near=(a,b)=>wbNeed(wbEqual(a,b),a+" != "+b),reject=fn=>{let bad=false;try{fn();}catch{bad=true;}wbNeed(bad,"Expected rejection");};
+ test("Exact Studio draft accepted and setup reconciled",()=>near(wbValidateDraft(wbDraft(detailedSample())).upfront_cash_expense,6000));
+ test("Tampered forecast rejected",()=>{let d=wbDraft(detailedSample());d.periods[0].net_cash+=1;reject(()=>wbValidateDraft(d));});
+ test("Non-USD and legacy drafts rejected",()=>{let d=wbDraft(detailedSample());d.currency="INR";reject(()=>wbValidateDraft(d));d.currency="USD";d.schema="agentic-transition-draft-forecast-v2";reject(()=>wbValidateDraft(d));});
+ test("Sample verified zero differs from missing",()=>{let p=wbReplay(wbExample())[0];eq(p.periods[1].verified.capacity.value,0);eq(p.periods[1].verified.quality,undefined);});
+ test("Adjusted comparator removes unrelated capacity gain",()=>{let p=wbReplay(wbExample())[0],r=wbMetrics(p,3,p.periods[3].observation);near(r.capacity.observed,80);near(r.capacity.attributed,60);near(r.quality.observed,4.5);near(r.quality.attributed,3);});
+ test("Incomplete cash never shown as fully verified",()=>{let s=wbSummary(wbReplay(wbExample())[0],3);eq(s.cashVerified,null);near(s.cashPartial,-7230);eq(s.cashCoverage,"3/4");});
+ test("Verified negative net cash retained",()=>near(wbReplay(wbExample())[0].periods[2].verified.cash.value,-380));
+ test("Approval required and frozen",()=>{let a=wbExample();reject(()=>wbReplay([a[0],a[2]]));reject(()=>wbReplay([...a,a[1]]));});
+ test("Retrospective reforecast rejected",()=>{let a=wbExample();reject(()=>wbReplay([...a,{type:"REFORECAST",id:"P1",period:3,values:{capacity:99,quality:null,cash:null},owner:"X",ref:"Y"}]));});
+ test("Correction invalidates old verification",()=>{let a=wbExample(),p=wbReplay(a)[0];a.push({type:"OBSERVE",id:"P1",period:2,values:{...p.periods[2].observation,minutes:11000}});let r=wbReplay(a)[0].periods[2];eq(Object.keys(r.verified).length,0);eq(r.revision,2);});
+ test("Missing finance reference blocks cash verification",()=>{let a=wbExample();reject(()=>wbReplay([...a,{type:"VERIFY",id:"P1",period:3,metric:"cash",reviewer:"X",ref:"Y"}]));});
+ test("Invalid denominators and negative cash components rejected",()=>{let p=wbReplay(wbExample())[0],v=p.periods[1].observation;for(const patch of [{correct:801},{assisted:801},{observedExpenses:-1},{labourCash:1}])reject(()=>wbObs(p,1,{...v,...patch}));});
+ test("Zero eligible cases gives undefined quality",()=>{let p=wbReplay(wbExample())[0],o=wbObs(p,1,{...wbEmptyObservation(),eligible:0,assisted:0,correct:0,minutes:0,comparatorMinutes:12,comparatorCorrect:89.5});eq(wbMetrics(p,1,o).quality.attributed,null);});
+ test("Setup is included once at month zero",()=>{let p=wbReplay(wbExample())[0];near(wbOriginal(p,0).cash,-6000);near(wbSummary(p,0).cashVerified,-6200);});
+ test("Original forecasts survive revisions",()=>{let p=wbReplay(wbExample())[0];near(wbOriginal(p,3).capacity,67.33333333333333);near(p.periods[3].reforecasts[0].values.capacity,60);});
+ test("Complete cash coverage is required through cutoff",()=>{let s=wbSummary(wbReplay(wbExample())[0],2);near(s.cashVerified,-7230);eq(s.cashCoverage,"3/3");});
+ test("Portfolio projects remain independent",()=>{let a=wbExample(),p=wbReplay([...a,{...a[0],id:"P2",mode:"User-supplied"}]);eq(p.length,2);eq(p[1].approval,null);eq(p[0].periods[3].verified.capacity.value,60);});
+ test("Journal replay survives JSON round trip",()=>eq(JSON.stringify(wbReplay(wbExample())),JSON.stringify(wbReplay(wbCopy(wbExample())))));
+ return results;
+}
+
+</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const esc=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+let events=wbExample(),projects=wbReplay(events),selected="P1",cutoff=3,period=3,importKind="draft";
+const fmt=(v,d=2)=>v===null||v===undefined?"—":new Intl.NumberFormat("en-US",{maximumFractionDigits:d,minimumFractionDigits:d}).format(v);
+const usd=v=>v===null||v===undefined?"—":new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",minimumFractionDigits:2,maximumFractionDigits:2}).format(v);
+const display=(metric,v)=>metric==="cash"?usd(v):fmt(v);
+const td=(v,c="")=>'<td class="'+c+'">'+esc(v)+'</td>';
+const table=(headers,rows)=>'<table><thead><tr>'+headers.map(h=>'<th>'+esc(h)+'</th>').join("")+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.join("")+'</tr>').join("")+'</tbody></table>';
+const field=(id,label,value="",type="text",help="")=>'<div class="field"><label for="'+id+'">'+esc(label)+'</label><input id="'+id+'" type="'+type+'" '+(type==="number"?'step="any" inputmode="decimal"':'maxlength="500"')+' value="'+esc(value??"")+'">'+(help?'<small>'+esc(help)+'</small>':'')+'</div>';
+const select=(id,label,choices,value)=>'<div class="field"><label for="'+id+'">'+esc(label)+'</label><select id="'+id+'">'+choices.map(([k,v])=>'<option value="'+esc(k)+'" '+(String(k)===String(value)?'selected':'')+'>'+esc(v)+'</option>').join("")+'</select></div>';
+const num=id=>$(id).value.trim()===""?null:Number($(id).value);
+const str=id=>$(id).value.trim();
+function current(){return projects.find(p=>p.id===selected);}
+function message(t,error=false){$("status").textContent=error?"":t;$("error").textContent=error?t:"";$("error").classList[error?"remove":"add"]("hidden");}
+function append(e){try{const next=[...events,e],result=wbReplay(next);events=next;projects=result;render();message("Recorded "+e.type.toLowerCase()+" in the local journal.");return true;}catch(e){message(e.message,true);return false;}}
+function render(){
+ if(!current()&&projects.length)selected=projects[0].id;const p=current();
+ $("portfolio").innerHTML=projects.length?table(["Project","Source","Architecture","Approval","Reporting cutoff","Verified capacity / coverage","Verified net cash / coverage","Open controls / actions"],projects.map(x=>{let n=Math.min(cutoff,x.draft.periods.length),a=x.approval?wbSummary(x,n):null;return [td(x.id+" · "+x.draft.project),td(x.mode),td(x.draft.architecture),td(x.approval?"Recorded":"Draft"),td("Month "+n),td(a?fmt(a.capacityVerified)+" hrs · "+a.capacityCoverage:"—"),td(a?usd(a.cashVerified)+" · "+a.cashCoverage:"—"),td(a?a.gates+" / "+a.actions:"—")];})):"<p>No projects yet. Import a Studio draft to begin.</p>";
+ $("projectContent").classList[p?"remove":"add"]("hidden");$("csvExport").disabled=!p?.approval;$("print").disabled=!p?.approval;
+ if(!p){$("selection").innerHTML="";return;}
+ cutoff=Math.max(0,Math.min(cutoff,p.draft.periods.length));period=Math.max(0,Math.min(period,cutoff));
+ const choices=Array.from({length:p.draft.periods.length+1},(_,i)=>[i,i===0?"Month 0 · setup":"Month "+i]);
+ $("selection").innerHTML=select("projectSelect","Project",projects.map(x=>[x.id,x.id+" · "+x.draft.project]),selected)+select("cutoffSelect","Reporting cutoff",choices,cutoff);
+ $("projectSelect").onchange=()=>{selected=$("projectSelect").value;render();};$("cutoffSelect").onchange=()=>{cutoff=Number($("cutoffSelect").value);render();};
+ $("originalJson").textContent=JSON.stringify(p.draft,null,2);
+ $("approvalView").innerHTML='<p><strong>'+esc(p.mode)+' · '+esc(p.draft.architecture)+' · '+esc(p.draft.scenario)+' · '+p.draft.periods.length+' months</strong></p><p>Original setup '+esc(usd(p.draft.upfront_cash_expense))+'. '+(p.approval?'Local approval recorded: '+esc(p.approval.owner)+' · '+esc(p.approval.ref)+' · '+esc(p.approval.date):'Draft only. Review assumptions and obtain the appropriate external approval before recording it here.')+'</p>';
+ $("approvalEdit").innerHTML=p.approval?"":'<div class="grid">'+field("approveOwner","Accountable benefit owner")+field("approveRef","External approval reference")+field("approveDate","Approval date","","date")+'</div><div class="actions"><button class="primary" id="approve">Record approval and freeze original forecast</button></div>';
+ if(!p.approval)$("approve").onclick=()=>{if(confirm("Record the external approval as a local declaration? The original forecast cannot be replaced."))append({type:"APPROVE",id:selected,owner:str("approveOwner"),ref:str("approveRef"),date:str("approveDate")});};
+ $("reportContent").classList[p.approval?"remove":"add"]("hidden");if(!p.approval)return;
+ const a=wbSummary(p,cutoff),r=p.periods[period]||{},o=r.observation||wbEmptyObservation();
+ $("context").textContent=p.id+" · "+p.draft.project+" · "+p.mode+" · through month "+cutoff+" · approval is locally recorded";
+ const metrics=[["Original capacity target",fmt(a.capacityPlan)+" hrs"],["Locally verified capacity",a.capacityVerified===null?"Not verified":fmt(a.capacityVerified)+" hrs"],["Capacity review coverage",a.capacityCoverage],["Original net cash forecast",usd(a.cashPlan)],["Complete locally verified net cash",a.cashVerified===null?"Incomplete":usd(a.cashVerified)],["Partial verified cash · "+a.cashCoverage,usd(a.cashPartial)],["Quality review coverage",a.qualityCoverage],["Periods with open / failed controls",String(a.gates)],["Open corrective actions",String(a.actions)]];
+ $("metrics").innerHTML=metrics.map(([k,v])=>'<div class="metric"><span>'+esc(k)+'</span><strong>'+esc(v)+'</strong></div>').join("");
+ const cr=a.rows.filter(x=>x.n>0),hi=Math.max(1,...cr.flatMap(x=>[x.original.capacity,x.verified.capacity?.value??0])),lo=Math.min(0,...cr.flatMap(x=>[x.original.capacity,x.verified.capacity?.value??0])),scale=(v)=>210-(v-lo)/(hi-lo)*150,step=650/Math.max(1,cr.length),bw=Math.min(24,step*.35),width=Math.max(780,130+cr.length*54),plot=width-130,dx=plot/Math.max(1,cr.length);
+ $("chart").innerHTML=cr.length?'<svg viewBox="0 0 '+width+' 280" role="img" aria-label="Capacity forecast and locally verified hours; detailed values are in the period table"><line x1="105" x2="'+(width-25)+'" y1="'+scale(0)+'" y2="'+scale(0)+'" stroke="#52615d"/>'+[lo,hi].map(v=>'<text x="98" y="'+(scale(v)+5)+'" text-anchor="end" font-size="16" fill="#52615d">'+esc(fmt(v,1))+' h</text>').join("")+cr.map((x,i)=>{let c=105+(i+.5)*dx,base=x.original.capacity,ver=x.verified.capacity?.value;const bar=(v,xx,color)=>'<rect x="'+xx+'" y="'+Math.min(scale(0),scale(v))+'" width="'+bw+'" height="'+Math.max(1,Math.abs(scale(v)-scale(0)))+'" fill="'+color+'"><title>'+esc(fmt(v))+' hours</title></rect>';return bar(base,c-bw-2,"#8faaa0")+(ver===undefined?'<text x="'+(c+3)+'" y="'+(scale(0)-8)+'" font-size="16" fill="#925217">?</text>':bar(ver,c+2,"#17634c"))+'<text x="'+c+'" y="241" text-anchor="middle" font-size="16" fill="#182321">M'+x.n+'</text>';}).join("")+'<rect x="110" y="258" width="14" height="14" fill="#8faaa0"/><text x="132" y="270" font-size="16" fill="#182321">Original target</text><rect x="310" y="258" width="14" height="14" fill="#17634c"/><text x="332" y="270" font-size="16" fill="#182321">Locally verified · ? missing</text></svg>':"<p>Setup month only; no capacity target.</p>";
+ $("periodTable").innerHTML=table(["Period","Measure","Original target","Reforecast","Observed","Attributed","Locally verified","Variance to original*","Controls"],a.rows.flatMap(x=>["capacity","quality","cash"].filter(k=>x.n!==0||k==="cash").map(k=>{const v=x.verified[k]?.value;return [td("M"+x.n),td({capacity:"Capacity (hrs)",quality:"Correctness (pp)",cash:"Net cash (USD)"}[k]),td(display(k,x.original[k]),"num"),td(display(k,x.reforecast[k]),"num"),td(display(k,x.metrics[k].observed),"num"),td(display(k,x.metrics[k].attributed),"num"),td(display(k,v),"num"),td(display(k,v===undefined||x.original[k]===null?null:v-x.original[k]),"num"),td(x.n===0?"N/A":x.gate)];})))+'<p class="muted">* Verified amount minus original target. Positive variance means greater benefit / less net expense. Rate improvements are not totalled across periods.</p>';
+ $("cashTable").innerHTML=table(["Period","Original gross benefit","Original expense","Observed gross benefit","Observed expense","Attributed gross benefit","Attributed expense","Labour subset","Locally verified net"],a.rows.map(x=>{let v=p.periods[x.n]?.observation||{};return [td("M"+x.n),td(usd(x.original.benefits),"num"),td(usd(x.original.expenses),"num"),td(usd(v.observedBenefits),"num"),td(usd(v.observedExpenses),"num"),td(usd(v.attributedBenefits),"num"),td(usd(v.attributedExpenses),"num"),td(usd(v.labourCash),"num"),td(usd(x.verified.cash?.value),"num")];}));
+ $("periodPicker").innerHTML=select("periodSelect","Period to report",choices.slice(0,cutoff+1),period);$("periodSelect").onchange=()=>{period=Number($("periodSelect").value);render();};
+ $("periodState").textContent="Month "+period+" · observation revision "+(r.revision||0)+" · locally verified: "+(Object.keys(r.verified||{}).join(", ")||"none");
+ const rf=r.reforecasts?.at(-1)?.values||{};
+ $("reforecastForm").innerHTML='<div class="grid">'+(period?field("rfCapacity","Reforecast capacity (hrs)",rf.capacity,"number")+field("rfQuality","Reforecast quality improvement (pp)",rf.quality,"number"):"")+field("rfCash","Reforecast net cash (USD)",rf.cash,"number")+field("rfOwner","Owner")+field("rfRef","Reforecast approval/reference")+'</div><div class="actions"><button id="saveRf" '+(r.observation?"disabled":"")+'>Record reforecast</button></div>'+(r.observation?'<p class="muted">Closed: an observation already exists. Original and prior reforecasts are retained.</p>':"");
+ $("saveRf").onclick=()=>append({type:"REFORECAST",id:selected,period,values:{capacity:period?num("rfCapacity"):null,quality:period?num("rfQuality"):null,cash:num("rfCash")},owner:str("rfOwner"),ref:str("rfRef")});
+ const operations=[["eligible","Eligible cases"],["assisted","Assisted cases"],["minutes","Total active human minutes"],["correct","Final correct cases"],["comparatorMinutes","Adjusted manual minutes / eligible case"],["comparatorCorrect","Adjusted comparator correct (%)"]];
+ const cash=[["observedBenefits","Observed incremental gross cash benefit (USD)"],["observedExpenses","Observed incremental expense (USD)"],["attributedBenefits","Attributable gross cash benefit (USD)"],["attributedExpenses","Attributable incremental expense (USD)"],["labourCash","Of attributable benefit: paid labour displacement (USD)"]];
+ const numeric=[...(period?operations:[]),...cash],refs=[["observationRef","Observation evidence reference"],["comparatorRef","Comparator evidence reference"],["attributionRef","Attribution rationale / evidence"],["financeRef","Finance evidence reference"]];
+ $("observationForm").innerHTML='<div class="grid">'+numeric.map(([k,n])=>field("obs-"+k,n,o[k],"number")).join("")+refs.map(([k,n])=>field("obs-"+k,n,o[k])).join("")+select("obs-gate","Mandatory control status (declared)",["Open","Pass","Fail"].map(x=>[x,x]),o.gate)+'</div><div class="actions"><button class="primary" id="saveObs">Save observation revision</button></div>';
+ $("saveObs").onclick=()=>{const values=wbEmptyObservation();numeric.forEach(([k])=>values[k]=num("obs-"+k));refs.forEach(([k])=>values[k]=str("obs-"+k));values.gate=$("obs-gate").value;if(!r.observation||confirm("Save a correction? Current verification for this period will be cleared; history remains."))append({type:"OBSERVE",id:selected,period,values});};
+ $("verificationForm").innerHTML='<div class="grid">'+select("verMetric","Measure to verify",(period?["capacity","quality","cash"]:["cash"]).map(k=>[k,k]),period?"capacity":"cash")+field("verReviewer","Designated reviewer")+field("verRef","External verification reference")+'</div><div class="actions"><button id="saveVer">Accept current attributable estimate</button></div>';
+ $("saveVer").onclick=()=>append({type:"VERIFY",id:selected,period,metric:$("verMetric").value,reviewer:str("verReviewer"),ref:str("verRef")});
+ const act=p.actions[period]||{};
+ $("actionForm").innerHTML='<div class="grid">'+field("actOwner","Action owner",act.owner)+field("actText","Corrective action",act.action)+field("actDue","Due date",act.due,"date")+select("actStatus","Action state",["Open","Closed"].map(x=>[x,x]),act.status||"Open")+'</div><div class="actions"><button id="saveAct">Record action</button></div>';
+ $("saveAct").onclick=()=>append({type:"ACTION",id:selected,period,owner:str("actOwner"),action:str("actText"),due:str("actDue"),status:$("actStatus").value});
+ $("evidenceTable").innerHTML=table(["Period","Revision","Observation / comparator","Attribution / finance","Reviewer evidence","Action"],a.rows.map(x=>{const v=p.periods[x.n]?.observation||{};return [td("M"+x.n),td(x.revision),td([v.observationRef,v.comparatorRef].filter(Boolean).join(" / ")||"—"),td([v.attributionRef,v.financeRef].filter(Boolean).join(" / ")||"—"),td(Object.entries(x.verified).map(([k,z])=>k+": "+z.reviewer+" · "+z.ref).join("; ")||"—"),td(x.action?x.action.status+" · "+x.action.owner+" · "+x.action.action+" · "+x.action.due:"—")];}));
+ $("history").textContent=JSON.stringify(events.filter(e=>e.id===p.id).map(e=>e.type==="ADD"?{type:e.type,id:e.id,mode:e.mode,details:"Original draft shown above"}:e),null,2);
+}
+function download(name,content,type){const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);message("Prepared local file: "+name);}
+function replaceJournal(next){const ps=wbReplay(next);events=next;projects=ps;selected=ps[0]?.id||"";cutoff=3;period=3;render();}
+$("loadSample").onclick=()=>{if(confirm("Replace the current unsaved portfolio with the fictional example?")){replaceJournal(wbExample());message("Synthetic example restored.");}};
+$("empty").onclick=()=>{if(confirm("Clear the current unsaved portfolio?")){replaceJournal([]);message("Empty portfolio ready.");}};
+$("draftImport").onclick=()=>{importKind="draft";$("file").click();};
+$("journalImport").onclick=()=>{importKind="journal";$("file").click();};
+$("file").onchange=async()=>{const file=$("file").files[0];if(!file)return;try{if(file.size>5_000_000)throw Error("File exceeds 5 MB");const data=JSON.parse(await file.text());if(importKind==="draft"){const d=wbValidateDraft(data);if(!confirm("Import this recalculated draft as a new project? No approval is granted."))return;const id="P"+(Math.max(0,...projects.map(p=>Number(p.id.slice(1))))+1);const mode=confirm("Is this a fictional or training forecast? OK = Synthetic, Cancel = User-supplied (not independently validated).")?"Synthetic":"User-supplied";if(append({type:"ADD",id,mode,draft:d})){selected=id;cutoff=Math.min(3,d.periods.length);period=cutoff;render();message("Forecast reconciled and imported as draft.");}}else{wbNeed(data.schema==="agentic-transition-benefits-journal-v1"&&data.currency==="USD","Unsupported journal format");wbReplay(data.events);if(confirm("Replace the current unsaved portfolio with the imported journal?")){replaceJournal(data.events);message("Journal replayed. Approval and verification remain local declarations.");}}}catch(e){message(e.message,true);}finally{$("file").value="";}};
+$("journalExport").onclick=()=>download("benefits-journal.json",JSON.stringify({schema:"agentic-transition-benefits-journal-v1",currency:"USD",events},null,2),"application/json");
+function csvCell(v){if(v===null||v===undefined)return "";let s=String(v);if(typeof v==="string"&&/^[\s]*[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';}
+$("csvExport").onclick=()=>{const p=current();if(!p?.approval)return;const a=wbSummary(p,cutoff),rows=[["project_id","project","source_mode","period","metric","unit","original","reforecast","observed","attributed","locally_verified","variance_to_original","reviewer","verification_ref","control_status","approval_ref"]];for(const x of a.rows)for(const k of ["capacity","quality","cash"]){if(x.n===0&&k!=="cash")continue;const v=x.verified[k];rows.push([p.id,p.draft.project,p.mode,x.n,k,k==="cash"?"USD":k==="quality"?"percentage points":"hours",x.original[k],x.reforecast[k],x.metrics[k].observed,x.metrics[k].attributed,v?.value,v&&x.original[k]!==null?v.value-x.original[k]:null,v?.reviewer,v?.ref,x.n===0?"N/A":x.gate,p.approval.ref]);}download("benefits-report-"+p.id+".csv",rows.map(row=>row.map(csvCell).join(",")).join("\n")+"\n","text/csv");};
+$("print").onclick=()=>window.print();
+$("selftest").onclick=()=>{const t=wbTests();$("testresults").innerHTML='<p><strong>'+t.filter(x=>x.pass).length+'/'+t.length+' checks passed</strong></p><ul>'+t.map(x=>'<li>'+esc((x.pass?"PASS: ":"FAIL: ")+x.name+(x.error?" — "+x.error:""))+'</li>').join("")+'</ul>';};
+render();
+</script></body></html>

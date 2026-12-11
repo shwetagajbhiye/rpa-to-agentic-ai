@@ -1,7 +1,7 @@
 // Run with Node.js 20+: node docs/benefits-tracker/verify.cjs
 const fs=require("node:fs"),path=require("node:path"),assert=require("node:assert/strict");
 const read=p=>fs.readFileSync(path.join(__dirname,p),"utf8");
-const studio=read("../business-case-calculator/engine.js"),studioHtml=read("../business-case-calculator/index.html"),workbench=read("engine.js"),html=read("index.html");
+const studio=read("../business-case-calculator/engine.js"),studioHtml=read("../business-case-calculator/advanced.html"),workbench=read("engine.js"),html=read("index.html");
 const scripts=h=>[...h.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(x=>x[1]);
 assert.equal(scripts(html).length,3);
 assert.ok(scripts(html)[0].includes(studio));

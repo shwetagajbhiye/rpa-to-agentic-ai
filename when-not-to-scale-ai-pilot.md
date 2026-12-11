@@ -40,7 +40,13 @@ Use the calculator to save separate hypothetical cases and challenge demand, eff
 
 These are independently editable stress cases, not probability forecasts. Quality, coverage and loss assumptions are held constant only to isolate these three drivers. A real change in case mix or design needs fresh evaluation.
 
-At the stated zero conversion, each alternative consumes incremental cash. Better operational economics do not remove the need for a funded outcome. The proposed annual cost and cash outcomes are reproducible by entering these inputs in the same calculator.
+At the stated zero conversion, each alternative consumes incremental cash. Better operational economics do not remove the need for a funded outcome. The following results were calculated using the same engine. Reproduce them by entering these inputs in the calculator.
+
+| Scenario | Annual economic advantage | Annual net cash | Released capacity |
+|---|---:|---:|---:|
+| Downside | $4,338.88 | -$15,478.72 | 410.67 h |
+| Base | $17,793.60 | -$13,798.40 | 740.67 h |
+| Upside | $30,808.32 | -$12,118.08 | 1056.00 h |
 
 ## 3. Mandatory gates come first
 

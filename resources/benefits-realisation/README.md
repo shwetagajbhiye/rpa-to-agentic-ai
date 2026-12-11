@@ -1,5 +1,7 @@
 # AI benefits realisation resources
 
+> **Historical teaching templates.** The earlier worked CSV example uses INR. For the current USD developer workflow, use the [single calculator and pilot tracker](../../docs/business-case-calculator/index.html). These legacy templates are retained as optional references, not required materials.
+
 Companion to [How to Build an AI Benefits Realisation Framework](../../ai-benefits-realisation-framework.md).
 
 ## Start here

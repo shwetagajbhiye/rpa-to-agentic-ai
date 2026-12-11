@@ -1,5 +1,7 @@
 # AI agent economics teaching example
 
+> **Historical Python teaching example.** The earlier INR fixtures are retained for reproducibility. Use the [current USD developer calculator](../../docs/business-case-calculator/index.html) for new business cases. This is an optional technical reference, not a prerequisite.
+
 Companion to [The Economics of an AI Agent: From Token Costs to Break-even](../../ai-agent-economics.md).
 
 Compare manual, hybrid and agent-led processing using synthetic monthly volume, adoption, human effort, token charges, tool costs, fixed expenses, setup allocation and expected residual loss. The results are modeled economic costs, not realized cash savings or forecasts.

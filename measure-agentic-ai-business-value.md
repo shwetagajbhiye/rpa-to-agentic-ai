@@ -1,5 +1,7 @@
 # How to Measure the Business Value of Agentic AI Beyond FTE Savings
 
+*The monetary examples use fictional USD planning assumptions, not exchange-rate conversions. This article's original operating case is a separate illustrative scenario; articles #18–20 use the more detailed adoption-ramp example in the [AI Business Case Calculator](./docs/business-case-calculator/index.html).*
+
 *The value of intelligent automation should be measured by the outcomes it improves, not simply the hours it removes.*
 
 **Shweta Gajbhiye**
@@ -137,7 +139,7 @@ Assisted workload = 1,000 × 8 / 60 = 133.33 hours
 Released capacity = 200 - 133.33 = 66.67 hours per month
 ```
 
-At an illustrative loaded labour rate of INR 600 per hour, the released capacity has an indicative labour-cost equivalent of INR 40,000 per month, using the unrounded hours.
+At an illustrative loaded labour rate of USD 30 per hour, the released capacity has an indicative labour-cost equivalent of USD 2,000 per month, using the unrounded hours.
 
 If the organization defines one FTE as 160 productive hours per month for this exercise, the released capacity is approximately 0.42 FTE equivalent.
 
@@ -151,13 +153,13 @@ Neither figure represents a staffing decision or actual expenditure reduction.
 | Reduce paid overtime | Verified payroll expenditure reduction attributable to the intervention |
 | Avoid an otherwise necessary hire | Approved staffing counterfactual, demand evidence and finance agreement |
 
-Suppose 20 of the 66.67 released hours displace paid overtime at an incremental rate of INR 750 per hour. The illustrative avoided expenditure would be INR 15,000, if the overtime would otherwise have occurred and the reduction is verified.
+Suppose 20 of the 66.67 released hours displace paid overtime at an incremental rate of USD 40 per hour. The illustrative avoided expenditure would be USD 800, if the overtime would otherwise have occurred and the reduction is verified.
 
-I would not add INR 15,000 to the full INR 40,000 capacity equivalent and call the sum cash savings. The overtime reduction uses part of the same released capacity.
+I would not add USD 800 to the full USD 2,000 capacity equivalent and call the sum cash savings. The overtime reduction uses part of the same released capacity.
 
 In the original hypothetical comparison, no actual staffing or expenditure change has been established. Therefore the realized cash saving is unverified.
 
-Suppose the solution also introduces INR 15,000 in monthly operating expenditure, excluding one-time delivery costs. If there is no evidenced reduction in expenditure or incremental margin, the additional spend is real in the modeled scenario while the released capacity remains non-cash value. A complete business case needs to assess both.
+Suppose the solution also introduces USD 654.40 in monthly operating expenditure, excluding one-time delivery costs. If there is no evidenced reduction in expenditure or incremental margin, the additional spend is real in the modeled scenario while the released capacity remains non-cash value. A complete business case needs to assess both.
 
 The next article in this series will examine unit economics and break-even in more detail.
 
@@ -212,16 +214,16 @@ Suppose the seven fewer missed delivery-risk cases in the fictional comparison c
 For a planning sensitivity, assume:
 
 - Three of those seven cases represent delays that planners could actually prevent.
-- Each successful intervention avoids an incremental charge of INR 2,000.
-- Each intervention requires INR 500 of additional direct effort or expense not already included in the workload calculation.
+- Each successful intervention avoids an incremental charge of USD 100.
+- Each intervention requires USD 25 of additional direct effort or expense not already included in the workload calculation.
 
 The hypothetical net avoided loss would be:
 
 ```text
-3 × (2,000 - 500) = INR 4,500
+3 × (100 - 25) = USD 225
 ```
 
-If only one case were preventable, the same assumptions would produce INR 1,500. If none were preventable, there would be no avoided loss from this mechanism.
+If only one case were preventable, the same assumptions would produce USD 75. If none were preventable, there would be no avoided loss from this mechanism.
 
 These are scenario estimates, not realized benefits. A real assessment would need case-level evidence of the intervention, the counterfactual loss and any incremental cost. Avoid double-counting intervention effort if it is already included in the handling-time measure.
 
@@ -257,13 +259,13 @@ Here is how I would summarize the fictional distribution scenario.
 | Value item | Illustrative change | Classification |
 |---|---|---|
 | Released planner capacity | 66.67 hours per month | Operational capacity; not cash |
-| Labour-cost equivalent | INR 40,000 per month | Indicative capacity valuation; not additive to released hours |
+| Labour-cost equivalent | USD 2,000 per month | Indicative capacity valuation; not additive to released hours |
 | Correct alert/no-alert decisions | +3.7 percentage points | Quality outcome |
 | Missed genuine risks | 15 to 8 | Risk and quality outcome |
 | Service-window attainment | +15 percentage points | Service outcome |
 | Median elapsed investigation time | 90 to 50 minutes | Service outcome |
-| Avoided delivery-related charges | INR 4,500 in one sensitivity | Conditional forecast; unverified |
-| Additional operating expenditure | INR 15,000 per month assumed | Modeled cost |
+| Avoided delivery-related charges | USD 225 in one sensitivity | Conditional forecast; unverified |
+| Additional operating expenditure | USD 654.40 per month assumed | Modeled cost |
 | Realized cash savings | Not established | Requires finance validation |
 
 The scorecard should not sum every row. Several rows express overlapping aspects of the same outcome in different units.

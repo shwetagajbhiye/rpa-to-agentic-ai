@@ -1,0 +1,23 @@
+name: Calculator acceptance
+on:
+  pull_request:
+    paths:
+      - 'docs/business-case-calculator/**'
+      - '.github/workflows/calculator-acceptance.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  chromium:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --ignore-scripts playwright@1.51.1
+      - run: npx playwright install --with-deps chromium
+      - run: sudo apt-get update && sudo apt-get install -y poppler-utils
+      - run: node docs/business-case-calculator/verify-quick.cjs
+      - run: node docs/business-case-calculator/verify-browser.cjs

@@ -1,0 +1,497 @@
+{
+  "schema": "agentic-transition-draft-forecast-v3",
+  "status": "DRAFT_NOT_APPROVED",
+  "project": "Order investigation (synthetic USD example)",
+  "currency": "USD",
+  "architecture": "Hybrid RPA + AI",
+  "assumptions": {
+    "version": 3,
+    "project": "Order investigation (synthetic USD example)",
+    "currency": "USD",
+    "volume": 1000,
+    "growth": 0,
+    "horizon": 12,
+    "discount": 10,
+    "labour": 30,
+    "fteHours": 160,
+    "baseline": {
+      "minutes": 12,
+      "correct": 89.5,
+      "loss": 20,
+      "variable": 0,
+      "fixed": 0
+    },
+    "options": [
+      {
+        "adoption": 60,
+        "ramp": 3,
+        "calls": 0,
+        "input": 2500,
+        "cached": 0,
+        "output": 500,
+        "inputPrice": 2,
+        "cachedPrice": 0.5,
+        "outputPrice": 8,
+        "tools": 0.04,
+        "otherVariable": 0,
+        "fixed": 300,
+        "setup": 3000,
+        "cashPercent": 0,
+        "cashRate": 40,
+        "extraLabourRate": 0,
+        "margin": 0,
+        "gate": "Open",
+        "evidence": "Illustrative",
+        "name": "Traditional RPA",
+        "paths": [
+          {
+            "share": 55,
+            "minutes": 0,
+            "correct": 96,
+            "loss": 20
+          },
+          {
+            "share": 25,
+            "minutes": 5,
+            "correct": 95,
+            "loss": 20
+          },
+          {
+            "share": 20,
+            "minutes": 14,
+            "correct": 89.5,
+            "loss": 20
+          }
+        ],
+        "setupItems": {
+          "discovery": 300,
+          "build": 900,
+          "integration": 600,
+          "evaluation": 300,
+          "security": 250,
+          "training": 250,
+          "transition": 200,
+          "other": 200
+        },
+        "fixedItems": {
+          "licences": 70,
+          "hosting": 40,
+          "storage": 10,
+          "monitoring": 30,
+          "support": 100,
+          "governance": 30,
+          "other": 20
+        },
+        "models": [
+          {
+            "label": "Effective model 1",
+            "calls": 0,
+            "input": 2500,
+            "cached": 0,
+            "output": 500,
+            "inputPrice": 2,
+            "cachedPrice": 0.5,
+            "outputPrice": 8
+          },
+          {
+            "label": "Effective model 2",
+            "calls": 0,
+            "input": 0,
+            "cached": 0,
+            "output": 0,
+            "inputPrice": 0,
+            "cachedPrice": 0,
+            "outputPrice": 0
+          }
+        ]
+      },
+      {
+        "adoption": 80,
+        "ramp": 3,
+        "calls": 1,
+        "input": 2500,
+        "cached": 0,
+        "output": 500,
+        "inputPrice": 2,
+        "cachedPrice": 0.5,
+        "outputPrice": 8,
+        "tools": 0.03,
+        "otherVariable": 0,
+        "fixed": 350,
+        "setup": 2500,
+        "cashPercent": 0,
+        "cashRate": 40,
+        "extraLabourRate": 0,
+        "margin": 0,
+        "gate": "Open",
+        "evidence": "Illustrative",
+        "name": "AI copilot",
+        "paths": [
+          {
+            "share": 0,
+            "minutes": 0,
+            "correct": 100,
+            "loss": 20
+          },
+          {
+            "share": 85,
+            "minutes": 8,
+            "correct": 95,
+            "loss": 20
+          },
+          {
+            "share": 15,
+            "minutes": 14,
+            "correct": 89.5,
+            "loss": 20
+          }
+        ],
+        "setupItems": {
+          "discovery": 250,
+          "build": 700,
+          "integration": 500,
+          "evaluation": 300,
+          "security": 250,
+          "training": 250,
+          "transition": 150,
+          "other": 100
+        },
+        "fixedItems": {
+          "licences": 70,
+          "hosting": 50,
+          "storage": 10,
+          "monitoring": 40,
+          "support": 120,
+          "governance": 40,
+          "other": 20
+        },
+        "models": [
+          {
+            "label": "Effective model 1",
+            "calls": 1,
+            "input": 2500,
+            "cached": 0,
+            "output": 500,
+            "inputPrice": 2,
+            "cachedPrice": 0.5,
+            "outputPrice": 8
+          },
+          {
+            "label": "Effective model 2",
+            "calls": 0,
+            "input": 0,
+            "cached": 0,
+            "output": 0,
+            "inputPrice": 0,
+            "cachedPrice": 0,
+            "outputPrice": 0
+          }
+        ]
+      },
+      {
+        "adoption": 80,
+        "ramp": 3,
+        "calls": 2,
+        "input": 2500,
+        "cached": 0,
+        "output": 500,
+        "inputPrice": 2,
+        "cachedPrice": 0.5,
+        "outputPrice": 8,
+        "tools": 0.05,
+        "otherVariable": 0,
+        "fixed": 600,
+        "setup": 6000,
+        "cashPercent": 0,
+        "cashRate": 40,
+        "extraLabourRate": 0,
+        "margin": 0,
+        "gate": "Open",
+        "evidence": "Illustrative",
+        "name": "Hybrid RPA + AI",
+        "paths": [
+          {
+            "share": 20,
+            "minutes": 0,
+            "correct": 95,
+            "loss": 20
+          },
+          {
+            "share": 65,
+            "minutes": 7,
+            "correct": 96,
+            "loss": 20
+          },
+          {
+            "share": 15,
+            "minutes": 16,
+            "correct": 89.5,
+            "loss": 20
+          }
+        ],
+        "setupItems": {
+          "discovery": 600,
+          "build": 1600,
+          "integration": 1400,
+          "evaluation": 800,
+          "security": 600,
+          "training": 400,
+          "transition": 300,
+          "other": 300
+        },
+        "fixedItems": {
+          "licences": 100,
+          "hosting": 100,
+          "storage": 30,
+          "monitoring": 70,
+          "support": 200,
+          "governance": 70,
+          "other": 30
+        },
+        "models": [
+          {
+            "label": "Effective model 1",
+            "calls": 2,
+            "input": 2500,
+            "cached": 0,
+            "output": 500,
+            "inputPrice": 2,
+            "cachedPrice": 0.5,
+            "outputPrice": 8
+          },
+          {
+            "label": "Effective model 2",
+            "calls": 0,
+            "input": 0,
+            "cached": 0,
+            "output": 0,
+            "inputPrice": 0,
+            "cachedPrice": 0,
+            "outputPrice": 0
+          }
+        ]
+      },
+      {
+        "adoption": 85,
+        "ramp": 3,
+        "calls": 5,
+        "input": 6000,
+        "cached": 0,
+        "output": 1000,
+        "inputPrice": 2,
+        "cachedPrice": 0.5,
+        "outputPrice": 8,
+        "tools": 0.15,
+        "otherVariable": 0,
+        "fixed": 900,
+        "setup": 10000,
+        "cashPercent": 0,
+        "cashRate": 40,
+        "extraLabourRate": 0,
+        "margin": 0,
+        "gate": "Open",
+        "evidence": "Illustrative",
+        "name": "Agentic AI",
+        "paths": [
+          {
+            "share": 40,
+            "minutes": 0,
+            "correct": 93,
+            "loss": 30
+          },
+          {
+            "share": 45,
+            "minutes": 8,
+            "correct": 95,
+            "loss": 30
+          },
+          {
+            "share": 15,
+            "minutes": 18,
+            "correct": 89.5,
+            "loss": 20
+          }
+        ],
+        "setupItems": {
+          "discovery": 1000,
+          "build": 2800,
+          "integration": 2300,
+          "evaluation": 1300,
+          "security": 1000,
+          "training": 600,
+          "transition": 500,
+          "other": 500
+        },
+        "fixedItems": {
+          "licences": 150,
+          "hosting": 150,
+          "storage": 50,
+          "monitoring": 100,
+          "support": 300,
+          "governance": 100,
+          "other": 50
+        },
+        "models": [
+          {
+            "label": "Effective model 1",
+            "calls": 5,
+            "input": 6000,
+            "cached": 0,
+            "output": 1000,
+            "inputPrice": 2,
+            "cachedPrice": 0.5,
+            "outputPrice": 8
+          },
+          {
+            "label": "Effective model 2",
+            "calls": 0,
+            "input": 0,
+            "cached": 0,
+            "output": 0,
+            "inputPrice": 0,
+            "cachedPrice": 0,
+            "outputPrice": 0
+          }
+        ]
+      }
+    ],
+    "provenance": {}
+  },
+  "selectedIndex": 2,
+  "scenario": "base",
+  "periods": [
+    {
+      "period": 1,
+      "eligible": 1000,
+      "adoption_percent": 26.666666666666664,
+      "capacity_hours": 22.444444444444432,
+      "forecast_gross_labour_cash": 0,
+      "incremental_cash_benefits": 0,
+      "incremental_cash_expenses": 618.1333333333333,
+      "net_cash": -618.1333333333333,
+      "expected_correct": 909.2000000000002
+    },
+    {
+      "period": 2,
+      "eligible": 1000,
+      "adoption_percent": 53.33333333333333,
+      "capacity_hours": 44.88888888888892,
+      "forecast_gross_labour_cash": 0,
+      "incremental_cash_benefits": 0,
+      "incremental_cash_expenses": 636.2666666666667,
+      "net_cash": -636.2666666666667,
+      "expected_correct": 923.4
+    },
+    {
+      "period": 3,
+      "eligible": 1000,
+      "adoption_percent": 80,
+      "capacity_hours": 67.33333333333334,
+      "forecast_gross_labour_cash": 0,
+      "incremental_cash_benefits": 0,
+      "incremental_cash_expenses": 654.4,
+      "net_cash": -654.4,
+      "expected_correct": 937.6
+    },
+    {
+      "period": 4,
+      "eligible": 1000,
+      "adoption_percent": 80,
+      "capacity_hours": 67.33333333333334,
+      "forecast_gross_labour_cash": 0,
+      "incremental_cash_benefits": 0,
+      "incremental_cash_expenses": 654.4,
+      "net_cash": -654.4,
+      "expected_correct": 937.6
+    },
+    {
+      "period": 5,
+      "eligible": 1000,
+      "adoption_percent": 80,
+      "capacity_hours": 67.33333333333334,
+      "forecast_gross_labour_cash": 0,
+      "incremental_cash_benefits": 0,
+      "incremental_cash_expenses": 654.4,
+      "net_cash": -654.4,
+      "expected_correct": 937.6
+    },
+    {
+      "period": 6,
+      "eligible": 1000,
+      "adoption_percent": 80,
+      "capacity_hours": 67.33333333333334,
+      "forecast_gross_labour_cash": 0,
+      "incremental_cash_benefits": 0,
+      "incremental_cash_expenses": 654.4,
+      "net_cash": -654.4,
+      "expected_correct": 937.6
+    },
+    {
+      "period": 7,
+      "eligible": 1000,
+      "adoption_percent": 80,
+      "capacity_hours": 67.33333333333334,
+      "forecast_gross_labour_cash": 0,
+      "incremental_cash_benefits": 0,
+      "incremental_cash_expenses": 654.4,
+      "net_cash": -654.4,
+      "expected_correct": 937.6
+    },
+    {
+      "period": 8,
+      "eligible": 1000,
+      "adoption_percent": 80,
+      "capacity_hours": 67.33333333333334,
+      "forecast_gross_labour_cash": 0,
+      "incremental_cash_benefits": 0,
+      "incremental_cash_expenses": 654.4,
+      "net_cash": -654.4,
+      "expected_correct": 937.6
+    },
+    {
+      "period": 9,
+      "eligible": 1000,
+      "adoption_percent": 80,
+      "capacity_hours": 67.33333333333334,
+      "forecast_gross_labour_cash": 0,
+      "incremental_cash_benefits": 0,
+      "incremental_cash_expenses": 654.4,
+      "net_cash": -654.4,
+      "expected_correct": 937.6
+    },
+    {
+      "period": 10,
+      "eligible": 1000,
+      "adoption_percent": 80,
+      "capacity_hours": 67.33333333333334,
+      "forecast_gross_labour_cash": 0,
+      "incremental_cash_benefits": 0,
+      "incremental_cash_expenses": 654.4,
+      "net_cash": -654.4,
+      "expected_correct": 937.6
+    },
+    {
+      "period": 11,
+      "eligible": 1000,
+      "adoption_percent": 80,
+      "capacity_hours": 67.33333333333334,
+      "forecast_gross_labour_cash": 0,
+      "incremental_cash_benefits": 0,
+      "incremental_cash_expenses": 654.4,
+      "net_cash": -654.4,
+      "expected_correct": 937.6
+    },
+    {
+      "period": 12,
+      "eligible": 1000,
+      "adoption_percent": 80,
+      "capacity_hours": 67.33333333333334,
+      "forecast_gross_labour_cash": 0,
+      "incremental_cash_benefits": 0,
+      "incremental_cash_expenses": 654.4,
+      "net_cash": -654.4,
+      "expected_correct": 937.6
+    }
+  ],
+  "upfront_cash_expense": 6000
+}

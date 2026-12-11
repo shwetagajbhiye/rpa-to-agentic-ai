@@ -60,7 +60,18 @@ I explore those questions in this repository through practical resources, origin
 
 ## Coming next
 
-I am focusing on developer-friendly tools and practical engineering resources. The business-value series is designed around one shared calculator; further document intelligence topics will follow the next editorial review.
+*Hybrid Document Intelligence*
+
+I am exploring how to combine traditional document automation, AI extraction and deterministic validation in one reliable engineering implementation.
+
+| Upcoming article | What you will learn |
+|---|---|
+| From OCR to LLMs: Rethinking Intelligent Document Processing | Choose between traditional extraction, multimodal AI and hybrid architectures |
+| Build Your First AI-Powered Invoice Extraction Pipeline | Process three synthetic invoice cases through structured extraction and routing |
+| Never Trust an LLM-Extracted Invoice Without Validation | Validate fields, types, currency, arithmetic and business evidence with tested Python |
+| How to Build a Vendor-Neutral Document Extraction Architecture | Separate extraction providers from business logic using a replaceable, tested adapter |
+
+*The four articles will build on one offline, runnable example with synthetic fixtures and a mock extraction provider.*
 
 ## Hands-on engineering
 

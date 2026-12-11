@@ -1,6 +1,6 @@
 # AI Business Case Studio | product and methodology review
 
-Status: v0.2 review prototype. Not a released enterprise financial product. The Agentic Transition, Shweta Gajbhiye.
+Status: v0.3 review prototype. Not a released enterprise financial product. The Agentic Transition, Shweta Gajbhiye.
 
 ## Try the standalone tool
 
@@ -8,7 +8,7 @@ Status: v0.2 review prototype. Not a released enterprise financial product. The 
 
 [Engine source](../../docs/business-case-calculator/engine.js) | [Verification script](../../docs/business-case-calculator/verify.cjs).
 
-The case opens with a conspicuously labelled fictional sample. Change the baseline, then edit each alternative by its tab. Use USD for every monetary input. Schema version 2 rejects legacy case files and currencies other than USD; independently establish USD values rather than relabelling old amounts. Complete the detailed consumption inputs, save the case as JSON and export monthly data or a draft forecast. Print or save the result to PDF through the browser.
+The workspace opens with a conspicuously labelled fictional sample. Select Start blank case to clear numeric assumptions. Complete the base case, explicitly entering zero only where appropriate, and use Rebuild downside/upside to initialise the other cases. Change the baseline, then edit each alternative by its tab. Use USD for every monetary input. Detailed case schema 3 accepts USD only; valid USD schema 2 cases can be imported and upgraded without currency conversion. Non-USD and older schema 1 cases are rejected. Complete the detailed consumption inputs, save a completed three-case workspace as JSON and export monthly data or a draft forecast. Print or save the result to PDF through the browser.
 
 The page makes no network calls, uses no automatic storage or analytics, and requires no registration. Hosting would still involve ordinary page retrieval from GitHub Pages. Local files may contain sensitive inputs: use only information authorized for your device and environment.
 
@@ -78,15 +78,60 @@ All four forecasts have zero gross incremental cash benefit in the sample. Their
 
 The annual economic and net cash totals were cross-checked with separate exact rational arithmetic in Python, independently of the JavaScript engine. That checks numerical reconciliation, not empirical inputs or independent professional financial assurance.
 
+## v0.3: detailed costs, scenario workspace and evidence
+
+All totals in the v0.2 worked base case remain unchanged. The new cost decomposition is a fictional allocation of those previously reviewed totals, not a supplier quotation.
+
+| One-time setup cost category | RPA | Copilot | Hybrid | Agentic |
+|---|---:|---:|---:|---:|
+| Discovery | $300 | $250 | $600 | $1,000 |
+| Build | $900 | $700 | $1,600 | $2,800 |
+| Integration | $600 | $500 | $1,400 | $2,300 |
+| Evaluation | $300 | $300 | $800 | $1,300 |
+| Security | $250 | $250 | $600 | $1,000 |
+| Training | $250 | $250 | $400 | $600 |
+| Transition | $200 | $150 | $300 | $500 |
+| Other | $200 | $100 | $300 | $500 |
+| Total | $3,000 | $2,500 | $6,000 | $10,000 |
+
+| Monthly fixed expense | RPA | Copilot | Hybrid | Agentic |
+|---|---:|---:|---:|---:|
+| Licences | $70 | $70 | $100 | $150 |
+| Hosting | $40 | $50 | $100 | $150 |
+| Storage | $10 | $10 | $30 | $50 |
+| Monitoring | $30 | $40 | $70 | $100 |
+| Support | $100 | $120 | $200 | $300 |
+| Governance | $30 | $40 | $70 | $100 |
+| Other | $20 | $20 | $30 | $50 |
+| Total | $300 | $350 | $600 | $900 |
+
+In a real assessment, use effort estimates and quotes for setup and billing or support forecasts for recurring costs. Do not include labour already captured in the processing paths. Include retained existing fixed costs in the candidate's future expense. Setup is charged once at month zero; fixed expenses recur every month. Model line 2 starts at zero; it can represent a second model or separate effective billing category. Avoid overlapping charges.
+
+### Scenario construction
+
+Each scenario is independently editable and uses the same calculation engine. The initial pessimistic stress case reduces initial volume and adoption by 20% and increases review minutes, setup, fixed operating costs and token prices by 20%. The initial optimistic stress case makes the opposite changes, capping adoption at 100%. Path quality, fallback shares, cash conversion and other inputs are unchanged unless the user edits them. These are sensitivity hypotheses, not probabilities or guaranteed rankings. Rebuilding alternative scenarios replaces their prior assumptions and evidence records. Compare equivalent architecture slots across scenarios; keep labels and decision scope consistent.
+
+| Synthetic hybrid scenario | 12-month net cash | Cash NPV |
+|---|---:|---:|
+| Pessimistic | -$16,243.25 | -$15,790.01 |
+| Base | -$13,798.40 | -$13,406.65 |
+| Optimistic | -$11,376.08 | -$11,044.61 |
+
+The sample keeps cash conversion at zero, so even the optimistic case has negative cash impact. Scenario outputs must not be treated as customer financial forecasts.
+
+### Evidence and blank cases
+
+The evidence register lets users select a numeric assumption and attach a source, owner and maturity (Unknown, Illustrative, Estimated or Measured). These are self-declarations; a source reference does not establish its accuracy. All synthetic inputs initially have no field-level evidence records. The live snapshot exposes all inputs and recorded evidence before the results. Clearing an input blocks financial calculations; zero is accepted only as an explicit numeric value. A blank workspace requires completion of all required fields across the four architectures in the active case. For portability, complete the base case and initialise the other two scenarios, then export the completed workspace.
+
 ## Product principles
 
 - Neutral comparison: the existing process, traditional RPA, copilot, hybrid and agentic architectures are editable hypotheses, not predefined winners.
 - The unit is an eligible business case, including non-adoption, errors and fallback; not a successful model call.
 - Economic value, cash impact, capacity and quality remain separate. Cash conversion defaults to zero. No automatic release or investment recommendation.
-- Each assumption requires a source, owner and evidence maturity for a real business case. The current interface captures a scenario-level maturity declaration, not field-level provenance.
+- Each assumption requires a source, owner and evidence maturity for a real business case. The current interface supports a source/reference, accountable owner and declared maturity for each numeric input. Unrecorded fields remain unassessed; editing a value clears its associated record.
 - Mandatory control status is self-reported, not an actual release approval. Keep critical outcome and authorization checks outside monetary trade-offs.
 
-## Calculation contract v2
+## Calculation contract v3
 
 All monetary inputs and outputs use USD. Values are forecasts, not observed results. Financial amounts use JavaScript double precision; the UI rounds for display, exports preserve calculated precision. Mature economic parity is an approximate integer threshold, not cash payback. Validate actual finance cases independently.
 
@@ -106,7 +151,7 @@ Use probabilities as fractions in the equations; UI percentages are converted. I
 
 ### Economic cost
 
-Model charge per assisted case = billable calls × (uncached input tokens × input price + cached input tokens × cached price + output tokens × output price) / 1,000,000. Token quantities and rates use matching categories; calls and tokens are billable averages including retries. No automatic model pricing lookup.
+For each of two model billing lines, charge per assisted case = billable calls × (uncached input tokens × input price + cached input tokens × cached price + output tokens × output price) / 1,000,000. Total model charge is the sum of both lines. Token quantities and rates use matching categories; calls and tokens are billable averages including retries. No automatic model pricing lookup.
 
 Per-period technology cost includes model charges, metered tools, baseline per-case cost for non-assisted cases, alternative per-case technology costs for assisted cases (including retained legacy costs), and total future fixed monthly technology expense.
 
@@ -141,13 +186,13 @@ Before the results, a live assumptions snapshot records every input for all four
 
 ## Forecast interoperability
 
-Case export uses schema version 2 with the complete editable inputs. Import validates the supported fields, bounds, adoption rates and path shares before replacing the current case. The draft forecast export uses schema agentic-transition-draft-forecast-v2, status DRAFT_NOT_APPROVED, the selected alternative, complete assumptions, monthly population and capacity/cash/quality projections and month-zero setup. It is NOT an approved business case or a verified benefits ledger. The future Workbench will explicitly accept and version an approved baseline; it does not yet consume this export.
+Workspace export uses agentic-transition-workspace-v3 with three complete detailed USD cases. Import validates supported numeric fields, provenance records, bounds and path shares. A complete USD schema 2 case can also be imported; its aggregate costs enter the Other cost categories and its token inputs populate the first model line. A complete schema 3 case can be imported directly. Alternative scenarios are then initialized from it. Incomplete workspaces cannot yet be exported; this is a usability limitation. The draft forecast export uses schema agentic-transition-draft-forecast-v3, status DRAFT_NOT_APPROVED, the selected alternative, complete assumptions, monthly population and capacity/cash/quality projections and month-zero setup. It is NOT an approved business case or a verified benefits ledger. The future Workbench will explicitly accept and version an approved baseline; it does not yet consume this export.
 
 CSV export provides numeric monthly forecast records, including month zero. CSV is not an Excel formula workbook. Browser print is not a controlled executive approval record.
 
 ## Verification and release checklist
 
-Executed on the committed calculation source in a V8 JavaScript environment: 27 deterministic regression checks passed. The HTML was checked for engine embedding and JavaScript syntax; a simulated DOM exercise verified comparison rendering, chart generation, zero-adoption quality, invalid input blocking, reset, architecture tabs and self-test wiring. This is not real browser execution or independent financial assurance.
+Executed on the committed calculation source in a V8 JavaScript environment: 38 deterministic regression checks passed (27 previous checks and 11 detailed-model checks). The HTML was checked for engine embedding and JavaScript syntax; a simulated DOM exercise verified comparison rendering, chart generation, zero-adoption quality, invalid input blocking, reset, architecture tabs, scenario selection, blank-case blocking, assumption evidence invalidation and self-test wiring. This is not real browser execution or independent financial assurance.
 
 Reproduce locally with Node.js 20+:
 
@@ -164,7 +209,7 @@ Required before public release: real desktop/mobile browser tests, keyboard acce
 | Phase | Required deliverables |
 |---|---|
 | 1. Prototype (this branch) | Core path-weighted engine; five operating models; growth/ramp; cash and economic forecasts; decision exhibits; local export/import; validation evidence |
-| 2. Release candidate | Quick versus detailed UX; blank case; editable optimistic/base/pessimistic scenarios; model-by-model billing and cost categories; seasonality/stepwise costs or explicit manual overrides; field-level provenance; review of cash assumptions; offline and browser acceptance; formula-driven Excel companion |
+| 2. Release candidate (in progress) | Implemented in v0.3: blank case, editable optimistic/base/pessimistic scenarios, two model billing lines, itemised setup/recurring costs and field-level provenance. Outstanding: quick versus detailed UX, incomplete-draft saving, seasonality/stepwise costs or explicit overrides, independent finance review, offline and real-browser acceptance, formula-driven Excel companion |
 | 3. Benefits Workbench | Project/portfolio reporting; approved forecast import; actual evidence, variance, attribution, verification and overlapping-benefit controls; Excel companion; test forecast handoff and revisions |
 | 4. Editorial and publishing | Rewrite articles #18 and #19 around tested tools; recalculate and revise #20; add tools to README; approve licence and configure GitHub Pages, then verify public rendering |
 

@@ -1,0 +1,1 @@
+benefit_id,definition_version,period_id,window_start,window_end,eligible_count,assisted_count,original_forecast,reforecast,observed_change,attributable_estimate,verified_value,unit,comparator_ref,observation_ref,attribution_ref,verification_ref,status,owner_action,notes

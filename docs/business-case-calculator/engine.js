@@ -110,4 +110,107 @@ function runTests(){
   return results;
 }
 
-if (typeof module !== 'undefined' && module.exports) module.exports={sample,validate,calculate,sensitivity,runTests};
+
+function setupKeys(){return ["discovery","build","integration","evaluation","security","training","transition","other"];}
+
+function fixedKeys(){return ["licences","hosting","storage","monitoring","support","governance","other"];}
+
+function copyCase(s){return JSON.parse(JSON.stringify(s));}
+
+function upgradeCase(s){
+  const c=copyCase(s);c.version=3;
+  c.provenance=c.provenance||{};
+  for(const o of c.options){
+    if(!o.setupItems)o.setupItems=Object.fromEntries(setupKeys().map(k=>[k,k==="other"?o.setup:0]));
+    if(!o.fixedItems)o.fixedItems=Object.fromEntries(fixedKeys().map(k=>[k,k==="other"?o.fixed:0]));
+    if(!o.models)o.models=[{label:"Effective model 1",calls:o.calls,input:o.input,cached:o.cached,output:o.output,inputPrice:o.inputPrice,cachedPrice:o.cachedPrice,outputPrice:o.outputPrice},{label:"Effective model 2",calls:0,input:0,cached:0,output:0,inputPrice:0,cachedPrice:0,outputPrice:0}];
+  }
+  return c;
+}
+
+function blankCase(){
+  const s=upgradeCase(sample());s.project="";
+  for(const k of ["volume","growth","horizon","discount","labour","fteHours"])s[k]=null;
+  for(const k of Object.keys(s.baseline))s.baseline[k]=null;
+  for(const o of s.options){for(const k of ["adoption","ramp","tools","otherVariable","cashPercent","cashRate","extraLabourRate","margin"])o[k]=null;
+    for(const k of setupKeys())o.setupItems[k]=null;
+    for(const k of fixedKeys())o.fixedItems[k]=null;
+    for(const p of o.paths)for(const k of Object.keys(p))p[k]=null;
+    for(const m of o.models)for(const k of ["calls","input","cached","output","inputPrice","cachedPrice","outputPrice"])m[k]=null;
+    o.evidence="Estimated";o.gate="Open";
+  }return s;
+}
+
+function detailedSample(){
+  const s=upgradeCase(sample());
+  // Illustrative breakdowns sum to the previously reviewed totals.
+  const setup=[[300,900,600,300,250,250,200,200],[250,700,500,300,250,250,150,100],[600,1600,1400,800,600,400,300,300],[1000,2800,2300,1300,1000,600,500,500]];
+  const fixed=[[70,40,10,30,100,30,20],[70,50,10,40,120,40,20],[100,100,30,70,200,70,30],[150,150,50,100,300,100,50]];
+  s.options.forEach((o,i)=>{o.setupItems=Object.fromEntries(setupKeys().map((k,j)=>[k,setup[i][j]]));o.fixedItems=Object.fromEntries(fixedKeys().map((k,j)=>[k,fixed[i][j]]));});
+  return s;
+}
+
+function scenarioSet(s){
+  const base=copyCase(s),down=copyCase(s),up=copyCase(s);
+  down.volume=Math.round(s.volume*.8);up.volume=Math.round(s.volume*1.2);
+  for(const o of down.options){o.adoption*=.8;o.paths[1].minutes*=1.2;for(const k of fixedKeys())o.fixedItems[k]*=1.2;for(const k of setupKeys())o.setupItems[k]*=1.2;for(const m of o.models)for(const k of ["inputPrice","cachedPrice","outputPrice"])m[k]*=1.2;}
+  for(const o of up.options){o.adoption=Math.min(100,o.adoption*1.2);o.paths[1].minutes*=.8;for(const k of fixedKeys())o.fixedItems[k]*=.8;for(const k of setupKeys())o.setupItems[k]*=.8;for(const m of o.models)for(const k of ["inputPrice","cachedPrice","outputPrice"])m[k]*=.8;}
+  return {base,pessimistic:down,optimistic:up};
+}
+
+function detailedValidate(s){
+  if(!s||s.version!==3||s.currency!=="USD")throw Error("USD detailed case schema 3 required");
+  const n=(v,k,max=1e12)=>{if(typeof v!=="number"||!Number.isFinite(v)||v<0||v>max)throw Error("Complete valid input: "+k);return v;};
+  if(!s.provenance||typeof s.provenance!=="object"||Array.isArray(s.provenance))throw Error("Assumption provenance object required");
+  if(Object.keys(s.provenance).length>1000)throw Error("Too many evidence records");
+  for(const [key,v] of Object.entries(s.provenance)){if(!/^(?:volume|growth|horizon|discount|labour|fteHours|baseline\.[a-zA-Z]+|options\.[0-3]\.(?:[a-zA-Z]+|(?:setupItems|fixedItems)\.[a-zA-Z]+|paths\.[0-2]\.[a-zA-Z]+|models\.[0-1]\.[a-zA-Z]+))$/.test(key)||!v||!["Unknown","Illustrative","Estimated","Measured"].includes(v.status)||typeof v.owner!=="string"||typeof v.source!=="string"||v.owner.length>200||v.source.length>500)throw Error("Invalid assumption evidence record");}
+  const c=copyCase(s);c.version=2;
+  if(!Array.isArray(c.options)||c.options.length!==4)throw Error("Four architectures required");
+  for(const o of c.options){
+    o.setup=setupKeys().reduce((sum,k)=>sum+n(o.setupItems?.[k],"setup "+k),0);
+    o.fixed=fixedKeys().reduce((sum,k)=>sum+n(o.fixedItems?.[k],"fixed "+k),0);
+    if(!Array.isArray(o.models)||o.models.length!==2)throw Error("Two model lines required");
+    let token=0;
+    for(const m of o.models){
+      if(typeof m.label!=="string"||!m.label.trim()||m.label.length>100)throw Error("Model label required");
+      for(const k of ["calls","input","cached","output"])n(m[k],m.label+" "+k,1e9);
+      for(const k of ["inputPrice","cachedPrice","outputPrice"])n(m[k],m.label+" "+k);
+      token+=m.calls*(m.input*m.inputPrice+m.cached*m.cachedPrice+m.output*m.outputPrice)/1e6;
+    }
+    // Core engine receives one equivalent cost per assisted case. No double counting.
+    o.calls=1;o.input=1e6;o.cached=0;o.output=0;o.inputPrice=token;o.cachedPrice=0;o.outputPrice=0;
+  }
+  return validate(c);
+}
+
+function detailedCalculate(s){return calculate(detailedValidate(s));}
+
+function detailedSensitivity(s,index){
+  const base=detailedCalculate(s)[index],drivers=[
+    ["Starting volume",x=>x.volume=Math.round(x.volume*.8),x=>x.volume=Math.round(x.volume*1.2)],
+    ["Mature adoption",x=>x.options[index].adoption*=.8,x=>x.options[index].adoption=Math.min(100,x.options[index].adoption*1.2)],
+    ["Review effort",x=>x.options[index].paths[1].minutes*=.8,x=>x.options[index].paths[1].minutes*=1.2],
+    ["Token rates",x=>x.options[index].models.forEach(m=>["inputPrice","cachedPrice","outputPrice"].forEach(k=>m[k]*=.8)),x=>x.options[index].models.forEach(m=>["inputPrice","cachedPrice","outputPrice"].forEach(k=>m[k]*=1.2))],
+    ["Fixed operating cost",x=>fixedKeys().forEach(k=>x.options[index].fixedItems[k]*=.8),x=>fixedKeys().forEach(k=>x.options[index].fixedItems[k]*=1.2)],
+    ["Cash conversion",x=>x.options[index].cashPercent=Math.max(0,x.options[index].cashPercent-20),x=>x.options[index].cashPercent=Math.min(100,x.options[index].cashPercent+20)]
+  ];
+  return drivers.map(([name,lo,hi])=>{const a=copyCase(s),b=copyCase(s);lo(a);hi(b);try{return {name,low:detailedCalculate(a)[index].npv,high:detailedCalculate(b)[index].npv,base:base.npv};}catch{return {name,low:null,high:null,base:base.npv};}}).sort((a,b)=>Math.abs((b.high??b.base)-(b.low??b.base))-Math.abs((a.high??a.base)-(a.low??a.base)));
+}
+
+function extendedTests(){
+ const results=runTests();const near=(a,b)=>{if(Math.abs(a-b)>1e-7*Math.max(1,Math.abs(b)))throw Error(a+" != "+b);};const eq=(a,b)=>{if(a!==b)throw Error(a+" != "+b);};function test(name,fn){try{fn();results.push({name,pass:true});}catch(e){results.push({name,pass:false,error:e.message});}}
+ test("Detailed cost categories preserve all reviewed USD totals",()=>{const a=calculate(sample()),b=detailedCalculate(detailedSample());b.forEach((v,i)=>{near(v.tco,a[i].tco);near(v.cash,a[i].cash);near(v.npv,a[i].npv);});});
+ test("Multiple model lines add billable charges without duplication",()=>{const s=detailedSample();s.options[2].models[1]={label:"Verifier",calls:1,input:1000,cached:2000,output:500,inputPrice:2,cachedPrice:.5,outputPrice:8};const r=detailedCalculate(s)[2];near(r.parts.model,158.4+8800*.007);});
+ test("Setup item changes affect month zero once",()=>{const s=detailedSample();s.options[2].setupItems.security+=123;const r=detailedCalculate(s)[2];near(r.setup,6123);near(r.tco,79529.4);near(r.cash,-13921.4);});
+ test("Fixed item changes affect every month",()=>{const s=detailedSample();s.options[2].fixedItems.support+=10;const r=detailedCalculate(s)[2];near(r.parts.fixed,7320);near(r.cash,-13918.4);});
+ test("Blank case cannot produce numbers until completed",()=>{let bad=false;try{detailedCalculate(blankCase());}catch{bad=true;}eq(bad,true);});
+ test("Blank numeric field is not silently zero",()=>{const s=detailedSample();s.options[2].setupItems.security=null;let bad=false;try{detailedCalculate(s);}catch{bad=true;}eq(bad,true);});
+ test("Scenario copies are independent",()=>{const s=detailedSample(),set=scenarioSet(s);set.optimistic.options[2].paths[1].minutes=100;eq(set.base.options[2].paths[1].minutes,7);eq(s.options[2].paths[1].minutes,7);});
+ test("Scenario ranges calculate with shared methodology",()=>{const set=scenarioSet(detailedSample());eq(set.pessimistic.volume,800);eq(set.optimistic.volume,1200);for(const c of Object.values(set))eq(detailedCalculate(c).length,4);});
+ test("Provenance is not a financial override",()=>{const s=detailedSample();s.provenance["labour"]={owner:"Finance",source:"Illustration",status:"Measured"};near(detailedCalculate(s)[2].tco,79406.4);});
+ test("Malformed provenance rejected",()=>{const s=detailedSample();s.provenance["labour"]={owner:"Finance",source:"",status:"Verified"};let bad=false;try{detailedCalculate(s);}catch{bad=true;}eq(bad,true);});
+ test("Detailed sensitivity does not change saved case",()=>{const s=detailedSample(),before=JSON.stringify(s);eq(detailedSensitivity(s,2).length,6);eq(JSON.stringify(s),before);});
+ return results;
+}
+
+if (typeof module !== 'undefined' && module.exports) module.exports={sample,validate,calculate,sensitivity,runTests,detailedSample,blankCase,scenarioSet,detailedValidate,detailedCalculate,detailedSensitivity,extendedTests,upgradeCase,setupKeys,fixedKeys};

@@ -37,6 +37,7 @@ I explore those questions in this repository through practical resources, origin
 | [What Does a Forward Deployed Engineer Actually Do?](./what-does-a-forward-deployed-engineer-do.md) | Understand customer-facing engineering, deployment responsibilities, product feedback and evidence for an RPA-to-FDE transition |
 | [How a Forward Deployed Engineer Takes an AI Prototype to an Enterprise Pilot](./fde-prototype-to-enterprise-pilot.md) | Resolve enterprise delivery blockers, stage deployment, assess release evidence and prepare operational handover |
 | [How to Validate Enterprise Integrations Before Building an AI Agent](./validate-enterprise-integrations.md) | Build read-only API adapters, validate source contracts and scope, handle missing and stale evidence and execute mock HTTP integration tests |
+| [Your First FDE Project: A Seven-Day Challenge for RPA Developers](./seven-day-fde-project-challenge.md) | Build a small customer-facing engineering demonstration through daily deliverables, evaluation, operational documentation and an evidence-based self-assessment |
 
 ## What I am building
 
@@ -51,15 +52,7 @@ I explore those questions in this repository through practical resources, origin
 
 ## Coming next
 
-*Forward Deployed Engineering and Enterprise AI Delivery*
-
-Building an AI agent is only part of the challenge. I am now exploring what it takes to translate engineering capabilities into solutions that work within real enterprise environments.
-
-| Upcoming article | What you will learn |
-|---|---|
-| Your First FDE Project: A Seven-Day Challenge for RPA Developers | Develop demonstrable engineering capabilities through a practical project |
-
-*My focus is on bridging the gap between building AI technology and delivering enterprise outcomes.*
+I will share the next set of topics after reviewing the completed Forward Deployed Engineering and enterprise delivery series.
 
 ## Hands-on engineering
 

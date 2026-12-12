@@ -62,16 +62,16 @@ I explore those questions in this repository through practical resources, origin
 
 *Hybrid Document Intelligence*
 
-I am exploring how to combine traditional document automation, AI extraction and deterministic validation in one reliable engineering implementation.
+I am exploring how RPA professionals can redesign document processing workflows, understand the capabilities and limitations of AI extraction, and make evidence-led engineering decisions.
 
 | Upcoming article | What you will learn |
 |---|---|
-| From OCR to LLMs: Rethinking Intelligent Document Processing | Choose between traditional extraction, multimodal AI and hybrid architectures |
-| Build Your First AI-Powered Invoice Extraction Pipeline | Process three synthetic invoice cases through structured extraction and routing |
-| Never Trust an LLM-Extracted Invoice Without Validation | Validate fields, types, currency, arithmetic and business evidence with tested Python |
-| How to Build a Vendor-Neutral Document Extraction Architecture | Separate extraction providers from business logic using a replaceable, tested adapter |
+| From OCR to LLMs: Rethinking Intelligent Document Processing | Understand traditional OCR, IDP, multimodal AI and hybrid designs, and map existing RPA skills to the new architecture |
+| How to Redesign an Existing RPA Document Processing Workflow for AI | Work through a before-and-after invoice workflow; decide what to retain, replace, simplify or introduce |
+| Never Trust an LLM-Extracted Invoice Without Validation | Identify plausible but incorrect fields, define business invariants and design meaningful validation cases |
+| How to Evaluate and Select the Right Document Intelligence Technology | Compare extraction approaches using representative evaluation evidence, document complexity, integration, privacy, latency and cost |
 
-*The four articles will build on one offline, runnable example with synthetic fixtures and a mock extraction provider.*
+*The series uses one fictional invoice-processing scenario, guided design exercises and small illustrative examples. Substantial reusable extraction components, datasets and evaluation harnesses will be linked from companion engineering resources once publicly available.*
 
 ## Hands-on engineering
 
@@ -81,7 +81,7 @@ I am exploring how to combine traditional document automation, AI extraction and
 | Build an AI Agent That Knows Its Limits | Tool permissions, guardrails and human approval |
 | Build an AI Agent That Handles Process Exceptions | Enterprise integration, investigation and evaluation |
 
-Each implementation will include source code, architecture diagrams, setup instructions, automated tests and documented limitations.
+These are guided learning projects, with design explanations, exercises and small runnable examples where useful. I will link to canonical reusable components and complete reference implementations from companion engineering resources once published, rather than maintain duplicate code. Existing examples remain available.
 
 ## My guiding principles
 

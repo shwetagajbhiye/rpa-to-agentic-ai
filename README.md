@@ -48,6 +48,7 @@ I explore those questions in this repository through practical resources, origin
 | [When a Successful AI Pilot Should NOT Be Scaled](./when-not-to-scale-ai-pilot.md) | Interpret pilot evidence and present a scale, redesign, pause or stop recommendation to leadership |
 | [From OCR to LLMs: Rethinking Intelligent Document Processing](./ocr-to-llms-document-intelligence.md) | Choose between native parsing, OCR, IDP and multimodal extraction, preserve evidence and translate RPA skills into AI engineering capabilities |
 | [How to Redesign an Existing RPA Document Processing Workflow for AI](./redesign-rpa-document-workflow-for-ai.md) | Diagnose extraction failures, redesign an existing bot, preserve controls and plan a bounded AI migration using three worked invoice cases |
+| [Never Trust an LLM-Extracted Invoice Without Validation](./validate-llm-extracted-invoices.md) | Distinguish JSON validity, arithmetic consistency, source grounding and authority using three invoice cases and sixteen executed Python checks |
 
 ## What I am building
 
@@ -68,7 +69,6 @@ I am exploring how RPA professionals can redesign document processing workflows,
 
 | Upcoming article | What you will learn |
 |---|---|
-| Never Trust an LLM-Extracted Invoice Without Validation | Identify plausible but incorrect fields, define business invariants and design meaningful validation cases |
 | How to Evaluate and Select the Right Document Intelligence Technology | Compare extraction approaches using representative evaluation evidence, document complexity, integration, privacy, latency and cost |
 
 *The series uses one fictional invoice-processing scenario (DOC-01, DOC-02 and DOC-03), guided design exercises and small illustrative examples. Substantial reusable extraction components, datasets and evaluation harnesses will be linked from companion engineering resources once publicly available.*

@@ -47,6 +47,7 @@ I explore those questions in this repository through practical resources, origin
 | [How to Prove Your AI Solution Delivers Value](./ai-benefits-realisation-framework.md) | Compare actual pilot outcomes with the original forecast using the same calculator |
 | [When a Successful AI Pilot Should NOT Be Scaled](./when-not-to-scale-ai-pilot.md) | Interpret pilot evidence and present a scale, redesign, pause or stop recommendation to leadership |
 | [From OCR to LLMs: Rethinking Intelligent Document Processing](./ocr-to-llms-document-intelligence.md) | Choose between native parsing, OCR, IDP and multimodal extraction, preserve evidence and translate RPA skills into AI engineering capabilities |
+| [How to Redesign an Existing RPA Document Processing Workflow for AI](./redesign-rpa-document-workflow-for-ai.md) | Diagnose extraction failures, redesign an existing bot, preserve controls and plan a bounded AI migration using three worked invoice cases |
 
 ## What I am building
 
@@ -67,7 +68,6 @@ I am exploring how RPA professionals can redesign document processing workflows,
 
 | Upcoming article | What you will learn |
 |---|---|
-| How to Redesign an Existing RPA Document Processing Workflow for AI | Work through a before-and-after invoice workflow; decide what to retain, replace, simplify or introduce |
 | Never Trust an LLM-Extracted Invoice Without Validation | Identify plausible but incorrect fields, define business invariants and design meaningful validation cases |
 | How to Evaluate and Select the Right Document Intelligence Technology | Compare extraction approaches using representative evaluation evidence, document complexity, integration, privacy, latency and cost |
 

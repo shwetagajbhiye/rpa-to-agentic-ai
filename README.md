@@ -49,6 +49,7 @@ I explore those questions in this repository through practical resources, origin
 | [From OCR to LLMs: Rethinking Intelligent Document Processing](./ocr-to-llms-document-intelligence.md) | Choose between native parsing, OCR, IDP and multimodal extraction, preserve evidence and translate RPA skills into AI engineering capabilities |
 | [How to Redesign an Existing RPA Document Processing Workflow for AI](./redesign-rpa-document-workflow-for-ai.md) | Diagnose extraction failures, redesign an existing bot, preserve controls and plan a bounded AI migration using three worked invoice cases |
 | [Never Trust an LLM-Extracted Invoice Without Validation](./validate-llm-extracted-invoices.md) | Distinguish JSON validity, arithmetic consistency, source grounding and authority using three invoice cases and sixteen executed Python checks |
+| [How to Evaluate and Select the Right Document Intelligence Technology](./evaluate-document-intelligence-technology.md) | Compare extraction alternatives using representative evaluation design, control gates, USD operating economics and a guided FDE decision exercise |
 
 ## What I am building
 
@@ -63,15 +64,9 @@ I explore those questions in this repository through practical resources, origin
 
 ## Coming next
 
-*Hybrid Document Intelligence*
+*Confidence, Decision Thresholds and Exception Routing*
 
-I am exploring how RPA professionals can redesign document processing workflows, understand the capabilities and limitations of AI extraction, and make evidence-led engineering decisions.
-
-| Upcoming article | What you will learn |
-|---|---|
-| How to Evaluate and Select the Right Document Intelligence Technology | Compare extraction approaches using representative evaluation evidence, document complexity, integration, privacy, latency and cost |
-
-*The series uses one fictional invoice-processing scenario (DOC-01, DOC-02 and DOC-03), guided design exercises and small illustrative examples. Substantial reusable extraction components, datasets and evaluation harnesses will be linked from companion engineering resources once publicly available.*
+I will explore how developers interpret extraction confidence, distinguish uncertainty from missing evidence, choose decision thresholds and design meaningful human-review and acceptance tests. The learning series continues the fictional DOC-01, DOC-02 and DOC-03 invoice cases. Reusable routing components and evaluation harnesses remain companion engineering resources. The individual topics are subject to editorial review.
 
 ## Hands-on engineering
 
